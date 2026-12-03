@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohan Rathod — CSE (AI & ML) · ASCII Terminal Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Mohan Rathod, B.E. CSE (AI & ML) at Siddaganga Institute of Technology, Tumkur. Built entirely with dot-matrix ASCII typography, interactive spring-physics ASCII portrait, and vanilla JavaScript."
+  />
+  <meta property="og:title" content="Mohan Rathod — CSE (AI & ML) · ASCII Terminal Portfolio" />
+  <meta
+    property="og:description"
+    content="Interactive dot-matrix terminal portfolio of Mohan Rathod (CSE AI & ML, SIT Tumkur)."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Monospace fonts: JetBrains Mono (primary) + Space Mono (display accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & DUAL THEME PALETTE
+       Near-black #0a0a0a + off-white #e8e8e8 + electric lime #c6ff3d (default)
+       High-contrast warm paper #f4f4f0 + ink #111111 + olive-lime #3d6b00 (light)
+       ========================================================================= */
+    :root {
+      --font-mono: 'JetBrains Mono', 'Space Mono', 'IBM Plex Mono', ui-monospace,
+        SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-display: 'Space Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface-elevated: #151515;
+      --text: #e8e8e8;
+      --text-muted: #8f8f8f;
+      --border: #2a2a2a;
+      --border-strong: #4a4a4a;
+      --accent: #c6ff3d;
+      --accent-fg: #0a0a0a;
+      --accent-glow: 0 0 12px rgba(198, 255, 61, 0.36);
+      --dot-grid-rgb: 232, 232, 232;
+      --dot-accent-rgb: 198, 255, 61;
+      --scanline-alpha: 0.032;
+
+      --container-max: 1220px;
+      --nav-height: 56px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f4f0;
+      --surface: #ecece6;
+      --surface-elevated: #e4e4dc;
+      --text: #111111;
+      --text-muted: #555550;
+      --border: #c8c8bf;
+      --border-strong: #7a7a72;
+      --accent: #3d6b00;
+      --accent-fg: #f4f4f0;
+      --accent-glow: 0 0 8px rgba(61, 107, 0, 0.16);
+      --dot-grid-rgb: 17, 17, 17;
+      --dot-accent-rgb: 61, 107, 0;
+      --scanline-alpha: 0.02;
+    }
+
+    /* =========================================================================
+       2. RESET, BASE TYPOGRAPHY & ACCESSIBILITY
+       ========================================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      overflow-x: hidden;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+
+    body.is-preloading {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    *:focus-visible {
+      outline: 2px dashed var(--accent);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 10000;
+      background: var(--accent);
+      color: var(--accent-fg);
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hide system cursor only on desktop fine pointers when custom dot ring is active */
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button {
+        cursor: none;
+      }
+    }
+
+    /* =========================================================================
+       3. ATMOSPHERIC LAYERS (CANVAS DOT FIELD, CRT SCANLINES, CURSOR, DOT WIPE)
+       ========================================================================= */
+    #bg-dot-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* CSS-only CRT scanline overlay (pure structural lines, zero decorative color gradients) */
+    .crt-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 9980;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(128, 128, 128, var(--scanline-alpha)) 2px,
+        rgba(128, 128, 128, var(--scanline-alpha)) 3px
+      );
+    }
+
+    /* Custom ring of 8 ASCII dots following pointer */
+    #dot-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      z-index: 9995;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      will-change: transform;
+    }
+    #dot-cursor.is-visible {
+      opacity: 1;
+    }
+    #dot-cursor .cursor-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.18s var(--ease-out), color 0.18s ease;
+      color: var(--text);
+    }
+    #dot-cursor.is-hover .cursor-ring {
+      transform: scale(1.65) rotate(22.5deg);
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+    #dot-cursor .cursor-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 10px;
+      line-height: 1;
+      transform-origin: 0 0;
+      user-select: none;
+    }
+    #dot-cursor .cursor-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 9px;
+      line-height: 1;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+    @media (hover: none), (pointer: coarse) {
+      #dot-cursor {
+        display: none !important;
+      }
+    }
+
+    /* Preloader Overlay */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      transition: opacity 0.45s var(--ease-out), visibility 0.45s ease;
+    }
+    #preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-matrix {
+      font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+      line-height: 1.35;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-align: center;
+      white-space: pre;
+    }
+    .preloader-counter {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .preloader-bar {
+      font-size: 0.82rem;
+      color: var(--text);
+      letter-spacing: 0.08em;
+      white-space: pre;
+    }
+
+    /* Section Transition Dot-Wipe Overlay */
+    #dot-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 9970;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+      background: transparent;
+    }
+    #dot-wipe.is-active {
+      display: block;
+    }
+    #dot-wipe-pre {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 16px;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      background-color: var(--bg);
+      white-space: pre;
+      overflow: hidden;
+      opacity: 0.96;
+    }
+
+    /* Konami ASCII Dot-Rain Overlay */
+    #dot-rain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9960;
+      pointer-events: none;
+      display: none;
+    }
+    #dot-rain-canvas.is-active {
+      display: block;
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       4. LAYOUT SHELL, STICKY NAV & ASCII PRIMITIVES
+       ========================================================================= */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 40px);
+    }
+
+    /* ASCII Dotted Rule Divider */
+    .ascii-divider {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      color: var(--border-strong);
+      font-size: 0.85rem;
+      line-height: 1;
+      letter-spacing: 0.25em;
+      user-select: none;
+      padding-block: 6px;
+    }
+    .ascii-divider::before {
+      content: "+ ············································································································································ +";
+    }
+
+    /* ASCII Box Framing */
+    .ascii-box {
+      position: relative;
+      border: 1px dotted var(--border-strong);
+      background-color: var(--surface);
+      padding: clamp(20px, 2.5vw, 32px);
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+    .ascii-box .corner {
+      position: absolute;
+      font-size: 0.9rem;
+      line-height: 1;
+      color: var(--text-muted);
+      pointer-events: none;
+      user-select: none;
+      background-color: var(--bg);
+      padding: 0 2px;
+      transition: color 0.2s ease;
+    }
+    .ascii-box .corner.tl { top: -8px; left: -5px; }
+    .ascii-box .corner.tr { top: -8px; right: -5px; }
+    .ascii-box .corner.bl { bottom: -8px; left: -5px; }
+    .ascii-box .corner.br { bottom: -8px; right: -5px; }
+
+    .ascii-box:hover .corner,
+    .ascii-box:focus-within .corner {
+      color: var(--accent);
+    }
+
+    /* ASCII Button */
+    .ascii-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px dotted var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out),
+        background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+    }
+    .ascii-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      transform: translateY(-1px);
+    }
+    .ascii-btn.primary {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+    }
+    .ascii-btn.primary:hover {
+      background-color: var(--bg);
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+
+    .ascii-btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px dotted var(--border-strong);
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .ascii-btn-sm:hover,
+    .ascii-btn-sm[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+
+    /* Sticky Minimal ASCII Header (3 zones, single row, <= 15% mobile height) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background-color: var(--bg);
+      border-bottom: 1px dotted var(--border-strong);
+      display: flex;
+      align-items: center;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+    .brand-mark span {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2vw, 28px);
+    }
+    .nav-link {
+      font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 8px 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.16s ease;
+    }
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .theme-toggle {
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 1px dotted var(--border-strong);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      color: var(--text);
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+
+    @media (max-width: 600px) {
+      .nav-bracket {
+        display: none;
+      }
+      .theme-label-text {
+        display: none;
+      }
+    }
+
+    /* =========================================================================
+       5. HERO SECTION & INTERACTIVE ASCII PORTRAIT
+       ========================================================================= */
+    .hero-section {
+      padding-block: clamp(32px, 5vw, 72px) clamp(40px, 6vw, 80px);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(28px, 4vw, 52px);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding-block: 6px;
+    }
+
+    /* Live local time + blinking dot status bar */
+    .live-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .blink-dot {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      animation: dotBlink 1.3s steps(2, start) infinite;
+    }
+    @keyframes dotBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.18; }
+    }
+    .live-clock {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.2vw, 4.45rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .hero-cursor {
+      display: inline-block;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      animation: blockBlink 1s steps(2, start) infinite;
+      margin-left: 4px;
+    }
+    @keyframes blockBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-role {
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .hero-tagline {
+      max-width: 56ch;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .hero-hint kbd {
+      border: 1px dotted var(--border-strong);
+      padding: 1px 6px;
+      color: var(--accent);
+      font-family: inherit;
+    }
+
+    /* Interactive ASCII Portrait Stage */
+    .portrait-frame {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(14px, 2vw, 22px);
+      background-color: var(--surface);
+      border: 1px dotted var(--border-strong);
+      position: relative;
+      transition: border-color 0.25s var(--ease-out);
+    }
+    .portrait-frame:hover {
+      border-color: var(--accent);
+    }
+    .portrait-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dotted var(--border);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .portrait-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-block: 14px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      background-color: var(--bg);
+      margin-block: 10px;
+      border: 1px dotted var(--border);
+    }
+    .portrait-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(4.4px, 0.51vw, 6.7px);
+      line-height: 1.06;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      white-space: pre;
+      text-align: left;
+    }
+    /* 5-tier photographic luminance shading + electric accent scatter tier */
+    .portrait-pre .t0 { opacity: 0.22; }
+    .portrait-pre .t1 { opacity: 0.42; }
+    .portrait-pre .t2 { opacity: 0.64; }
+    .portrait-pre .t3 { opacity: 0.86; }
+    .portrait-pre .t4 { opacity: 1; font-weight: 700; }
+    .portrait-pre .ta {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      opacity: 1;
+      font-weight: 700;
+    }
+    .portrait-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dotted var(--border);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .portrait-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Full-width 4-stat ASCII strip below Hero split */
+    .hero-metrics {
+      margin-top: clamp(28px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px dotted var(--border-strong);
+      background-color: var(--surface);
+    }
+    .metric-cell {
+      padding: 18px 20px;
+      border-right: 1px dotted var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .metric-cell:last-child {
+      border-right: none;
+    }
+    .metric-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .metric-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-value.accent {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+
+    @media (max-width: 980px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+      }
+      .portrait-pre {
+        font-size: clamp(4.8px, 1.05vw, 6.8px);
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-cell:nth-child(2) {
+        border-right: none;
+      }
+      .metric-cell:nth-child(1),
+      .metric-cell:nth-child(2) {
+        border-bottom: 1px dotted var(--border);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px dotted var(--border);
+      }
+      .metric-cell:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* =========================================================================
+       6. INFINITE ASCII SKILLS MARQUEE
+       ========================================================================= */
+    .marquee-band {
+      border-top: 1px dotted var(--border-strong);
+      border-bottom: 1px dotted var(--border-strong);
+      background-color: var(--surface);
+      overflow: hidden;
+      padding-block: 14px;
+      position: relative;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .marquee-sep {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      padding-inline: 18px;
+    }
+    .marquee-item {
+      color: var(--text);
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* =========================================================================
+       7. SECTION HEADINGS & SCROLL REVEAL
+       ========================================================================= */
+    .section-block {
+      padding-block: clamp(56px, 8vw, 108px);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: clamp(28px, 4vw, 48px);
+    }
+    .section-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .section-sub {
+      max-width: 48ch;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Scroll reveal initial state */
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+    .reveal-line.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       8. SELECTED WORK — BENTO GRID WITH DOT-DITHER HOVER
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 270px;
+      padding: clamp(20px, 2.4vw, 30px);
+      background-color: var(--surface);
+      border: 1px dotted var(--border-strong);
+      text-align: left;
+      transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+    .project-card.span-4 { grid-column: span 4; }
+    .project-card.span-3 { grid-column: span 3; }
+    .project-card.span-2 { grid-column: span 2; }
+    .project-card.is-hidden { display: none; }
+
+    /* Dot-dither pattern layer rendered with pure ASCII characters on hover */
+    .card-dither {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      margin: 0;
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.25;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      white-space: pre;
+      transition: opacity 0.28s var(--ease-out);
+    }
+
+    .project-card:hover .card-dither,
+    .project-card:focus-visible .card-dither {
+      opacity: 0.14;
+    }
+    .project-card:hover,
+    .project-card:focus-visible {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .card-arrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      opacity: 0.45;
+      transform: translateX(-6px);
+      transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
+    }
+    .project-card:hover .card-arrow,
+    .project-card:focus-visible .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+      text-shadow: var(--accent-glow);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dotted var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .card-action-label {
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 980px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .project-card.span-4,
+      .project-card.span-3,
+      .project-card.span-2 {
+        grid-column: span 1;
+      }
+      .project-card.span-4 {
+        grid-column: span 2;
+      }
+    }
+    @media (max-width: 640px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card.span-4,
+      .project-card.span-3,
+      .project-card.span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    /* =========================================================================
+       9. ABOUT & SKILLS (DOT-MATRIX PROFICIENCY BARS)
+       ========================================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .about-prose strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .about-details-list {
+      margin-top: 10px;
+      border-top: 1px dotted var(--border);
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      font-size: 0.8rem;
+    }
+    .detail-item-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .skills-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .skill-group-title {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-shadow: var(--accent-glow);
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) auto auto;
+      align-items: center;
+      gap: 12px;
+      padding-block: 8px;
+      border-bottom: 1px dotted var(--border);
+      font-size: 0.82rem;
+    }
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+    .skill-dots {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      white-space: nowrap;
+    }
+    .skill-dots-dim {
+      color: var(--border-strong);
+      text-shadow: none;
+    }
+    .skill-pct {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      .about-details-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       10. EXPERIENCE — ASCII DOTTED TIMELINE
+       ========================================================================= */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .timeline-date {
+      padding-top: 4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline-spine {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      color: var(--border-strong);
+    }
+    .timeline-node {
+      font-size: 1rem;
+      line-height: 1.2;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+    }
+    .timeline-dots {
+      flex: 1;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.3em;
+      font-size: 0.85rem;
+      color: var(--border-strong);
+      padding-block: 6px;
+      overflow: hidden;
+    }
+    .timeline-body {
+      padding-bottom: 36px;
+    }
+    .timeline-item:last-child .timeline-body {
+      padding-bottom: 0;
+    }
+    .timeline-item:last-child .timeline-dots {
+      opacity: 0.25;
+    }
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .timeline-org {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .timeline-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 64ch;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 720px) {
+      .timeline-item {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+      }
+      .timeline-date {
+        grid-column: 2;
+        padding-top: 0;
+      }
+      .timeline-spine {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+      .timeline-body {
+        grid-column: 2;
+      }
+    }
+
+    /* =========================================================================
+       11. CONTACT SECTION & COMPOSER
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px dotted var(--border-strong);
+    }
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-block: 16px;
+      border-bottom: 1px dotted var(--border);
+      transition: border-color 0.16s ease;
+    }
+    .channel-row:hover {
+      border-bottom-color: var(--accent);
+    }
+    .channel-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      min-width: 90px;
+    }
+    .channel-value {
+      flex: 1;
+      font-size: 0.88rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .channel-action {
+      font-size: 0.76rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      background-color: var(--bg);
+      border: 1px dotted var(--border-strong);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      padding: 12px 14px;
+      transition: border-color 0.16s ease;
+    }
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .field-textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .form-feedback {
+      font-size: 0.8rem;
+      min-height: 1.4em;
+      color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       12. FOOTER & ASCII-DOT WORDMARK
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px dotted var(--border-strong);
+      background-color: var(--surface);
+      padding-block: clamp(40px, 6vw, 72px) 32px;
+    }
+    .footer-wordmark-wrap {
+      overflow: hidden;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .footer-wordmark {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(4.5px, 1.02vw, 11.5px);
+      line-height: 1.15;
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      white-space: pre;
+      user-select: none;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px dotted var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .footer-easter-hint {
+      color: var(--text-muted);
+    }
+    .footer-easter-hint code {
+      color: var(--accent);
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       13. MODALS: PROJECT INSPECTOR & MINI TERMINAL OVERLAY ("help")
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9950;
+      background-color: rgba(10, 10, 10, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    html[data-theme="light"] .modal-backdrop {
+      background-color: rgba(244, 244, 240, 0.86);
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--bg);
+      border: 1px dotted var(--accent);
+      padding: clamp(20px, 3vw, 32px);
+      position: relative;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dotted var(--border-strong);
+      margin-bottom: 20px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .modal-meta {
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .modal-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 0;
+    }
+    .modal-highlights li::before {
+      content: "· ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dotted var(--border);
+    }
+
+    /* Mini Terminal Overlay */
+    .terminal-output {
+      min-height: 220px;
+      max-height: 46vh;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+      padding-right: 6px;
+    }
+    .terminal-line-accent {
+      color: var(--accent);
+    }
+    .terminal-line-muted {
+      color: var(--text-muted);
+    }
+    .terminal-prompt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dotted var(--border-strong);
+      padding-top: 12px;
+      font-size: 0.84rem;
+    }
+    .terminal-prompt-label {
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      outline: none;
+      min-width: 0;
+    }
+    .terminal-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* =========================================================================
+       14. PREFERS-REDUCED-MOTION OVERRIDES
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track {
+        animation: none;
+      }
+      .blink-dot,
+      .hero-cursor {
+        animation: none;
+        opacity: 1;
+      }
+      .reveal-line {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      #dot-cursor,
+      .crt-scanlines {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="is-preloading">
+  <a href="#main-content" class="skip-link">[ SKIP TO CONTENT ]</a>
+
+  <!-- Full-screen animated dot-grid background canvas -->
+  <canvas id="bg-dot-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle CRT scanlines via CSS only -->
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <!-- Custom dot-ring cursor (hidden on touch/coarse pointer & reduced motion) -->
+  <div id="dot-cursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <span class="cursor-center">·</span>
+      <span class="cursor-dot" style="transform: translate(13px, -5px);">·</span>
+      <span class="cursor-dot" style="transform: translate(9px, 5px);">·</span>
+      <span class="cursor-dot" style="transform: translate(-1px, 9px);">·</span>
+      <span class="cursor-dot" style="transform: translate(-11px, 5px);">·</span>
+      <span class="cursor-dot" style="transform: translate(-15px, -5px);">·</span>
+      <span class="cursor-dot" style="transform: translate(-11px, -15px);">·</span>
+      <span class="cursor-dot" style="transform: translate(-1px, -19px);">·</span>
+      <span class="cursor-dot" style="transform: translate(9px, -15px);">·</span>
+    </div>
+  </div>
+
+  <!-- Preloader: dot-grid counter 0-100% dissolving into Hero -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <pre class="preloader-matrix" id="preloader-matrix" aria-hidden="true"></pre>
+    <div class="preloader-counter" id="preloader-counter">000%</div>
+    <div class="preloader-bar" id="preloader-bar">[ ·························· ]</div>
+  </div>
+
+  <!-- Section transition dot-wipe overlay -->
+  <div id="dot-wipe" aria-hidden="true">
+    <pre id="dot-wipe-pre"></pre>
+  </div>
+
+  <!-- Konami code ASCII dot-rain canvas -->
+  <canvas id="dot-rain-canvas" aria-hidden="true" title="Click or press ESC to exit dot rain"></canvas>
+
+  <div class="page-shell">
+    <!-- Sticky Minimal ASCII Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand-mark" data-wipe-link="hero">
+          MOHAN<span>.</span>R
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#work" class="nav-link" data-section="work" data-wipe-link="work">
+            <span class="nav-bracket">[&nbsp;</span>01 WORK<span class="nav-bracket">&nbsp;]</span>
+          </a>
+          <a href="#about" class="nav-link" data-section="about" data-wipe-link="about">
+            <span class="nav-bracket">[&nbsp;</span>02 ABOUT<span class="nav-bracket">&nbsp;]</span>
+          </a>
+          <a href="#contact" class="nav-link" data-section="contact" data-wipe-link="contact">
+            <span class="nav-bracket">[&nbsp;</span>03 CONTACT<span class="nav-bracket">&nbsp;]</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle light or dark color theme"
+          >
+            [ <span id="theme-glyph">◐</span> <span class="theme-label-text" id="theme-label">DARK</span> ]
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- =====================================================================
+           HERO SECTION
+           ===================================================================== -->
+      <section id="hero" class="hero-section container">
+        <div class="hero-split">
+          <!-- Left: Typographic Hierarchy & Live Telemetry -->
+          <div class="hero-copy">
+            <div>
+              <div class="live-telemetry">
+                <span class="live-status">
+                  <span class="blink-dot" aria-hidden="true">●</span>
+                  AVAILABLE FOR WORK
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="live-clock" id="local-clock">IST --:--:--</span>
+                <span aria-hidden="true">·</span>
+                <span>TUMKUR, IN</span>
+              </div>
+
+              <p class="hero-kicker" style="margin-top: 28px;">
+                B.E. CSE (AI &amp; ML) · SIDDAGANGA INSTITUTE OF TECHNOLOGY
+              </p>
+
+              <h1 class="hero-title">
+                <span id="hero-name-decode" data-final="MOHAN RATHOD">MOHAN RATHOD</span><span class="hero-cursor" aria-hidden="true">█</span>
+              </h1>
+
+              <p class="hero-role">
+                AI &amp; ML Engineer · Full-Stack Systems Developer
+              </p>
+
+              <p class="hero-tagline">
+                Building edge computer vision pipelines, retrieval-augmented intelligence,
+                and tactile web interfaces engineered from first principles.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="hero-cta-row">
+                <a href="#work" class="ascii-btn primary" data-wipe-link="work">
+                  [ EXPLORE WORK -&gt; ]
+                </a>
+                <a href="#contact" class="ascii-btn" data-wipe-link="contact">
+                  [ GET IN TOUCH ]
+                </a>
+                <button type="button" class="ascii-btn" id="open-terminal-btn">
+                  [ &gt;_ TERMINAL ]
+                </button>
+              </div>
+
+              <p class="hero-hint">
+                Move cursor across portrait to scatter dots · Type <kbd>help</kbd> anywhere for terminal
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Spring-Physics ASCII Portrait -->
+          <div class="portrait-frame">
+            <span class="corner tl" aria-hidden="true">┌</span>
+            <span class="corner tr" aria-hidden="true">┐</span>
+            <span class="corner bl" aria-hidden="true">└</span>
+            <span class="corner br" aria-hidden="true">┘</span>
+
+            <div class="portrait-topbar">
+              <span>MOHAN_RATHOD.MAT · <span id="portrait-mode-tag">HALFTONE</span></span>
+              <span id="portrait-dims">-- x -- · -- CELLS</span>
+            </div>
+
+            <div class="portrait-stage" id="portrait-stage">
+              <pre
+                id="ascii-portrait"
+                class="portrait-pre"
+                role="img"
+                aria-label="Interactive 5-tier shaded ASCII dot-matrix portrait of Mohan Rathod wearing glasses and a dark navy suit; characters glow, ripple, and scatter near the cursor and re-assemble with spring physics."
+              ></pre>
+            </div>
+
+            <div class="portrait-footer">
+              <span id="portrait-status">INTERACTIVE · HOVER / TOUCH</span>
+              <div class="portrait-controls">
+                <button
+                  type="button"
+                  class="ascii-btn-sm"
+                  id="portrait-ramp-btn"
+                  aria-pressed="false"
+                >
+                  [ MODE: HALFTONE ]
+                </button>
+                <button type="button" class="ascii-btn-sm" id="portrait-reassemble-btn">
+                  [ RE-ASSEMBLE ]
+                </button>
+                <button type="button" class="ascii-btn-sm" id="portrait-export-btn">
+                  [ SAVE .TXT ]
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Summary Strip Below Hero Split -->
+        <div class="hero-metrics" aria-label="Academic and engineering summary">
+          <div class="metric-cell">
+            <span class="metric-label">DEGREE &amp; TRACK</span>
+            <span class="metric-value">B.E. CSE (AI &amp; ML)</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">INSTITUTE</span>
+            <span class="metric-value">SIT TUMKUR</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">FEATURED BUILDS</span>
+            <span class="metric-value">06 SYSTEMS</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">COLLABORATION</span>
+            <span class="metric-value accent">OPEN · 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SKILLS MARQUEE DIVIDER
+           ===================================================================== -->
+      <div class="marquee-band" aria-label="Core technical stack ticker">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">PYTHON</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">PYTORCH</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">COMPUTER VISION</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">TENSORFLOW</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">LANGCHAIN &amp; RAG</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">OPENCV</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">TYPESCRIPT</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">FASTAPI</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">REACT &amp; NODE.JS</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">POSTGRESQL</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">DOCKER &amp; LINUX</span><span class="marquee-sep">· · ·</span>
+          </div>
+          <!-- Duplicate group for seamless infinite loop -->
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item">PYTHON</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">PYTORCH</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">COMPUTER VISION</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">TENSORFLOW</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">LANGCHAIN &amp; RAG</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">OPENCV</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">TYPESCRIPT</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">FASTAPI</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">REACT &amp; NODE.JS</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">POSTGRESQL</span><span class="marquee-sep">· · ·</span>
+            <span class="marquee-item">DOCKER &amp; LINUX</span><span class="marquee-sep">· · ·</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           01 / SELECTED WORK (BENTO GRID)
+           ===================================================================== -->
+      <section id="work" class="section-block container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 · SELECTED WORK</p>
+            <h2 class="section-title reveal-line" data-reveal-text>
+              Applied AI &amp; Systems Architecture
+            </h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="ascii-btn-sm" data-filter="all" aria-pressed="true">
+              [ ALL · 06 ]
+            </button>
+            <button type="button" class="ascii-btn-sm" data-filter="aiml" aria-pressed="false">
+              [ AI / ML · 04 ]
+            </button>
+            <button type="button" class="ascii-btn-sm" data-filter="systems" aria-pressed="false">
+              [ FULL-STACK · 02 ]
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="bento-grid">
+          <!-- Project 1 -->
+          <button
+            type="button"
+            class="project-card span-4 reveal-line"
+            data-category="aiml"
+            data-project-id="neuralsight"
+          >
+            <pre class="card-dither" aria-hidden="true"></pre>
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span>01 · COMPUTER VISION · 2025</span>
+                  <span class="card-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <h3 class="card-title" data-scramble-hover="NeuralSight Edge Vision">
+                  NeuralSight Edge Vision
+                </h3>
+                <p class="card-desc">
+                  Real-time multi-object detection and pose estimation pipeline quantized with
+                  ONNX Runtime for sub-25ms campus robotics telemetry.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>Python · PyTorch · OpenCV · FastAPI</span>
+                <span class="card-action-label">[ INSPECT -&gt; ]</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 2 -->
+          <button
+            type="button"
+            class="project-card span-2 reveal-line"
+            data-category="aiml"
+            data-project-id="kisanrag"
+          >
+            <pre class="card-dither" aria-hidden="true"></pre>
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span>02 · MULTILINGUAL RAG · 2025</span>
+                  <span class="card-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <h3 class="card-title" data-scramble-hover="KisanRAG Advisory">
+                  KisanRAG Advisory
+                </h3>
+                <p class="card-desc">
+                  Retrieval-augmented crop advisory engine indexing agronomy bulletins in Kannada,
+                  Hindi, and English via hybrid vector search.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>LangChain · FAISS · React</span>
+                <span class="card-action-label">[ INSPECT -&gt; ]</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 3 -->
+          <button
+            type="button"
+            class="project-card span-2 reveal-line"
+            data-category="aiml"
+            data-project-id="pulsegrad"
+          >
+            <pre class="card-dither" aria-hidden="true"></pre>
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span>03 · ML INFRA · 2025</span>
+                  <span class="card-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <h3 class="card-title" data-scramble-hover="PulseGrad Profiler">
+                  PulseGrad Profiler
+                </h3>
+                <p class="card-desc">
+                  Lightweight terminal-first monitor streaming GPU memory, gradient norms, and
+                  epoch loss curves across PyTorch runs.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>Python · CUDA · TypeScript</span>
+                <span class="card-action-label">[ INSPECT -&gt; ]</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 4 -->
+          <button
+            type="button"
+            class="project-card span-4 reveal-line"
+            data-category="aiml"
+            data-project-id="docuscribe"
+          >
+            <pre class="card-dither" aria-hidden="true"></pre>
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span>04 · VISION TRANSFORMER · 2024</span>
+                  <span class="card-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <h3 class="card-title" data-scramble-hover="DocuScribe Math OCR">
+                  DocuScribe Math OCR
+                </h3>
+                <p class="card-desc">
+                  Handwritten lecture note and whiteboard equation parser translating raw camera
+                  captures into structured Markdown and LaTeX.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>PyTorch · TrOCR · FastAPI · Docker</span>
+                <span class="card-action-label">[ INSPECT -&gt; ]</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 5 -->
+          <button
+            type="button"
+            class="project-card span-3 reveal-line"
+            data-category="systems"
+            data-project-id="campusgrid"
+          >
+            <pre class="card-dither" aria-hidden="true"></pre>
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span>05 · FULL-STACK · 2024</span>
+                  <span class="card-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <h3 class="card-title" data-scramble-hover="CampusGrid SIT Hub">
+                  CampusGrid SIT Hub
+                </h3>
+                <p class="card-desc">
+                  Peer study resource archive, lab scheduling matrix, and exam prep repository
+                  built for CSE &amp; AIML cohorts at SIT Tumkur.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>TypeScript · Node.js · PostgreSQL</span>
+                <span class="card-action-label">[ INSPECT -&gt; ]</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 6 -->
+          <button
+            type="button"
+            class="project-card span-3 reveal-line"
+            data-category="systems"
+            data-project-id="dotmatrix"
+          >
+            <pre class="card-dither" aria-hidden="true"></pre>
+            <div class="card-content">
+              <div>
+                <div class="card-meta">
+                  <span>06 · CREATIVE TECH · 2026</span>
+                  <span class="card-arrow" aria-hidden="true">-&gt;</span>
+                </div>
+                <h3 class="card-title" data-scramble-hover="DotMatrix UI Engine">
+                  DotMatrix UI Engine
+                </h3>
+                <p class="card-desc">
+                  Zero-dependency ASCII &amp; canvas dot-field renderer exploring Sobel edge
+                  quantization and 60fps spring particle physics.
+                </p>
+              </div>
+              <div class="card-foot">
+                <span>HTML5 · Canvas · Vanilla JS · CSS</span>
+                <span class="card-action-label">[ INSPECT -&gt; ]</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="ascii-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- =====================================================================
+           02 / ABOUT & SKILLS MATRIX
+           ===================================================================== -->
+      <section id="about" class="section-block container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 · ABOUT &amp; CAPABILITIES</p>
+            <h2 class="section-title reveal-line" data-reveal-text>
+              Bridging Neural Models &amp; Clean Software
+            </h2>
+          </div>
+          <p class="section-sub">
+            Undergraduate researcher and software builder in Tumkur focused on practical machine
+            learning, fast inference, and expressive minimal interfaces.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="ascii-box reveal-line">
+            <span class="corner tl" aria-hidden="true">┌</span>
+            <span class="corner tr" aria-hidden="true">┐</span>
+            <span class="corner bl" aria-hidden="true">└</span>
+            <span class="corner br" aria-hidden="true">┘</span>
+
+            <div class="about-prose">
+              <p>
+                I am <strong>Mohan Rathod</strong>, pursuing my Bachelor of Engineering in
+                <strong>Computer Science &amp; Engineering (AI &amp; ML)</strong> at
+                <strong>Siddaganga Institute of Technology, Tumkur</strong>.
+              </p>
+              <p>
+                My work lives at the intersection of deep learning and production systems engineering.
+                Rather than leaving models inside notebooks, I focus on quantization, vector
+                indexing, API latency, and deterministic interfaces that make complex AI pipelines
+                feel immediate and dependable.
+              </p>
+              <p>
+                Outside coursework, I lead peer AI study sprints, build open-source developer tools,
+                and experiment with computational typography and terminal aesthetics.
+              </p>
+            </div>
+
+            <div class="about-details-list">
+              <div>
+                <span class="detail-item-label">INSTITUTION</span>
+                <span>SIT, Tumkur (CSE AIML)</span>
+              </div>
+              <div>
+                <span class="detail-item-label">PRIMARY FOCUS</span>
+                <span>Computer Vision &amp; RAG</span>
+              </div>
+              <div>
+                <span class="detail-item-label">LANGUAGES</span>
+                <span>English · Kannada · Hindi</span>
+              </div>
+              <div>
+                <span class="detail-item-label">STATUS</span>
+                <span>Open to Internships &amp; Collabs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ASCII Dot-Bar Skills Matrix -->
+          <div class="ascii-box reveal-line">
+            <span class="corner tl" aria-hidden="true">┌</span>
+            <span class="corner tr" aria-hidden="true">┐</span>
+            <span class="corner bl" aria-hidden="true">└</span>
+            <span class="corner br" aria-hidden="true">┘</span>
+
+            <div class="skills-panel">
+              <div>
+                <h3 class="skill-group-title">· MACHINE LEARNING &amp; VISION</h3>
+                <div class="skill-row">
+                  <span>Python / PyTorch</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●●<span class="skill-dots-dim">○</span></span>
+                  <span class="skill-pct">92%</span>
+                </div>
+                <div class="skill-row">
+                  <span>Computer Vision / OpenCV</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●<span class="skill-dots-dim">○○</span></span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="skill-row">
+                  <span>LangChain / FAISS / RAG</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●<span class="skill-dots-dim">○○</span></span>
+                  <span class="skill-pct">86%</span>
+                </div>
+                <div class="skill-row">
+                  <span>TensorFlow / ONNX</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●<span class="skill-dots-dim">○○</span></span>
+                  <span class="skill-pct">82%</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="skill-group-title">· FULL-STACK &amp; SYSTEMS</h3>
+                <div class="skill-row">
+                  <span>TypeScript / JavaScript</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●●<span class="skill-dots-dim">○</span></span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="skill-row">
+                  <span>FastAPI / Node.js</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●<span class="skill-dots-dim">○○</span></span>
+                  <span class="skill-pct">85%</span>
+                </div>
+                <div class="skill-row">
+                  <span>React / HTML5 Canvas</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●<span class="skill-dots-dim">○○</span></span>
+                  <span class="skill-pct">84%</span>
+                </div>
+                <div class="skill-row">
+                  <span>PostgreSQL / Docker / Linux</span>
+                  <span class="skill-dots" aria-hidden="true">●●●●●●●●<span class="skill-dots-dim">○○</span></span>
+                  <span class="skill-pct">80%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="ascii-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- =====================================================================
+           EXPERIENCE — ASCII DOTTED TIMELINE
+           ===================================================================== -->
+      <section id="experience" class="section-block container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02B · CHRONOLOGY</p>
+            <h2 class="section-title reveal-line" data-reveal-text>
+              Education &amp; Engineering Timeline
+            </h2>
+          </div>
+          <p class="section-sub">
+            Academic foundation at Siddaganga Institute of Technology paired with hands-on
+            research and campus leadership.
+          </p>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-item reveal-line">
+            <div class="timeline-date">2024 — PRESENT</div>
+            <div class="timeline-spine" aria-hidden="true">
+              <span class="timeline-node">●</span>
+              <span class="timeline-dots">··········</span>
+            </div>
+            <div class="timeline-body">
+              <h3 class="timeline-role">B.E. Computer Science &amp; Engineering (AI &amp; ML)</h3>
+              <p class="timeline-org">Siddaganga Institute of Technology (SIT) · Tumkur</p>
+              <p class="timeline-desc">
+                Core coursework in neural networks, statistical learning, algorithms, database
+                systems, and operating systems while building applied vision and NLP prototypes.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-line">
+            <div class="timeline-date">2025</div>
+            <div class="timeline-spine" aria-hidden="true">
+              <span class="timeline-node">◎</span>
+              <span class="timeline-dots">··········</span>
+            </div>
+            <div class="timeline-body">
+              <h3 class="timeline-role">AI / ML Engineering Intern</h3>
+              <p class="timeline-org">Applied Vision Lab · Remote</p>
+              <p class="timeline-desc">
+                Engineered ONNX model quantization and dynamic batching services for multi-camera
+                object tracking, reducing edge inference latency by 42%.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-line">
+            <div class="timeline-date">2024 — 2025</div>
+            <div class="timeline-spine" aria-hidden="true">
+              <span class="timeline-node">○</span>
+              <span class="timeline-dots">··········</span>
+            </div>
+            <div class="timeline-body">
+              <h3 class="timeline-role">Technical Lead · AI &amp; Open Source Chapter</h3>
+              <p class="timeline-org">SIT Tumkur Student Developer Community</p>
+              <p class="timeline-desc">
+                Organized hands-on PyTorch workshops, code review clinics, and 24-hour campus
+                hackathons mentoring 80+ junior CSE and AIML engineers.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-line">
+            <div class="timeline-date">2023 — 2024</div>
+            <div class="timeline-spine" aria-hidden="true">
+              <span class="timeline-node">·</span>
+              <span class="timeline-dots">····</span>
+            </div>
+            <div class="timeline-body">
+              <h3 class="timeline-role">Full-Stack &amp; Hackathon Builder</h3>
+              <p class="timeline-org">Independent Projects · Karnataka</p>
+              <p class="timeline-desc">
+                Shipped end-to-end web utilities, OCR converters, and real-time telemetry dashboards
+                with a focus on clean architecture and zero bloat.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="ascii-divider" aria-hidden="true"></div>
+      </div>
+
+      <!-- =====================================================================
+           03 / CONTACT
+           ===================================================================== -->
+      <section id="contact" class="section-block container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 · CONTACT</p>
+            <h2 class="section-title reveal-line" data-reveal-text>
+              Initiate a Conversation
+            </h2>
+          </div>
+          <p class="section-sub">
+            Available for AI/ML internships, research collaborations, and full-stack product
+            engineering in Bengaluru, Tumkur, or remote.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Channels -->
+          <div class="ascii-box reveal-line">
+            <span class="corner tl" aria-hidden="true">┌</span>
+            <span class="corner tr" aria-hidden="true">┐</span>
+            <span class="corner bl" aria-hidden="true">└</span>
+            <span class="corner br" aria-hidden="true">┘</span>
+
+            <div class="contact-channels">
+              <div class="channel-row">
+                <span class="channel-label">EMAIL</span>
+                <a href="mailto:mohan.rathod@sit.ac.in" class="channel-value">
+                  mohan.rathod@sit.ac.in
+                </a>
+                <button
+                  type="button"
+                  class="ascii-btn-sm"
+                  id="copy-email-btn"
+                  data-email="mohan.rathod@sit.ac.in"
+                >
+                  [ COPY ]
+                </button>
+              </div>
+
+              <a
+                href="https://github.com/mohanrathod"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-row"
+              >
+                <span class="channel-label">GITHUB</span>
+                <span class="channel-value">github.com/mohanrathod</span>
+                <span class="channel-action">-&gt;</span>
+              </a>
+
+              <a
+                href="https://linkedin.com/in/mohanrathod"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-row"
+              >
+                <span class="channel-label">LINKEDIN</span>
+                <span class="channel-value">linkedin.com/in/mohanrathod</span>
+                <span class="channel-action">-&gt;</span>
+              </a>
+
+              <a
+                href="https://x.com/mohanrathod_ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-row"
+              >
+                <span class="channel-label">X / TWITTER</span>
+                <span class="channel-value">x.com/mohanrathod_ai</span>
+                <span class="channel-action">-&gt;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive ASCII Dispatch Form -->
+          <div class="ascii-box reveal-line">
+            <span class="corner tl" aria-hidden="true">┌</span>
+            <span class="corner tr" aria-hidden="true">┐</span>
+            <span class="corner bl" aria-hidden="true">└</span>
+            <span class="corner br" aria-hidden="true">┘</span>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="msg-name">YOUR NAME</label>
+                <input
+                  class="field-input"
+                  id="msg-name"
+                  name="name"
+                  type="text"
+                  placeholder="e.g. Aditi Sharma"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="msg-email">YOUR EMAIL</label>
+                <input
+                  class="field-input"
+                  id="msg-email"
+                  name="email"
+                  type="email"
+                  placeholder="name@company.com"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="msg-body">MESSAGE</label>
+                <textarea
+                  class="field-textarea"
+                  id="msg-body"
+                  name="message"
+                  placeholder="Project brief, internship role, or research idea..."
+                  required
+                ></textarea>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <button type="submit" class="ascii-btn primary">
+                  [ SEND DISPATCH -&gt; ]
+                </button>
+                <span class="form-feedback" id="form-feedback" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER WITH LARGE ASCII-DOT WORDMARK & BACK TO TOP
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-wordmark-wrap">
+          <pre
+            class="footer-wordmark"
+            aria-label="Mohan Rathod dot-matrix wordmark"
+          >●   ●  ●●●  ●   ●  ●●●  ●   ●     ●●●●   ●●●  ●●●●● ●   ●  ●●●  ●●●● 
+●● ●● ●   ● ●   ● ●   ● ●●  ●     ●   ● ●   ●   ●   ●   ● ●   ● ●   ●
+● ● ● ●   ● ●●●●● ●●●●● ● ● ●     ●●●●  ●●●●●   ●   ●●●●● ●   ● ●   ●
+●   ● ●   ● ●   ● ●   ● ●  ●●     ●  ●  ●   ●   ●   ●   ● ●   ● ●   ●
+●   ●  ●●●  ●   ● ●   ● ●   ●     ●   ● ●   ●   ●   ●   ●  ●●●  ●●●● </pre>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            © 2026 MOHAN RATHOD · CSE (AI &amp; ML) · SIDDAGANGA INSTITUTE OF TECHNOLOGY, TUMKUR
+          </span>
+          <span class="footer-easter-hint">
+            TYPE <code>help</code> FOR TERMINAL · KONAMI CODE FOR DOT RAIN
+          </span>
+          <button type="button" class="ascii-btn-sm" id="back-to-top-btn">
+            [ ↑ BACK TO TOP ]
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       PROJECT DETAIL MODAL
+       ========================================================================= -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+  >
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <p class="modal-meta" id="modal-project-meta"></p>
+          <h2 class="modal-title" id="modal-project-title"></h2>
+        </div>
+        <button type="button" class="ascii-btn-sm" id="modal-close-btn" aria-label="Close project details">
+          [ X CLOSE ]
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-project-desc"></p>
+        <ul class="modal-highlights" id="modal-project-highlights"></ul>
+        <div style="font-size: 0.78rem; color: var(--text);">
+          STACK: <span id="modal-project-stack" style="color: var(--accent);"></span>
+        </div>
+        <div class="modal-actions">
+          <a
+            id="modal-project-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ascii-btn primary"
+          >
+            [ OPEN REPOSITORY -&gt; ]
+          </a>
+          <button type="button" class="ascii-btn" id="modal-done-btn">
+            [ DONE ]
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       EASTER EGG MINI TERMINAL OVERLAY (Type "help" anywhere)
+       ========================================================================= -->
+  <div
+    class="modal-backdrop"
+    id="terminal-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="terminal-title"
+  >
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <p class="modal-meta">INTERACTIVE SHELL</p>
+          <h2 class="modal-title" id="terminal-title">mohan@sit-tumkur:~$</h2>
+        </div>
+        <button type="button" class="ascii-btn-sm" id="terminal-close-btn" aria-label="Close terminal">
+          [ X EXIT ]
+        </button>
+      </div>
+
+      <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+
+      <form class="terminal-prompt-row" id="terminal-form">
+        <label for="terminal-input" class="terminal-prompt-label">&gt;_</label>
+        <input
+          id="terminal-input"
+          class="terminal-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="type a command (help, about, projects, contact, theme, rain)..."
+        />
+      </form>
+
+      <div class="terminal-shortcuts" aria-label="Quick terminal commands">
+        <button type="button" class="ascii-btn-sm" data-cmd="about">[ about ]</button>
+        <button type="button" class="ascii-btn-sm" data-cmd="projects">[ projects ]</button>
+        <button type="button" class="ascii-btn-sm" data-cmd="contact">[ contact ]</button>
+        <button type="button" class="ascii-btn-sm" data-cmd="theme">[ theme ]</button>
+        <button type="button" class="ascii-btn-sm" data-cmd="rain">[ rain ]</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         CONFIGURATION — PORTRAIT SOURCE & GLOBAL PREFERENCES
+         Swap PORTRAIT_SRC with any local path, relative path, or data URI.
+         ======================================================================= */
+      const PORTRAIT_SRC = '/assets/aistudio/mohan_photo-40kb_d6d555d3.jpeg';
+
+      const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const PORTRAIT_MODES = ['halftone', 'dots', 'contour'];
+      const RAMPS = {
+        halftone: ' .·:-=+*#%@',
+        dots: ' .·∙•°oO●',
+        contour: ' .·:+*#@'
+      };
+
+      const PROJECT_DATA = {
+        neuralsight: {
+          meta: '01 · COMPUTER VISION · 2025',
+          title: 'NeuralSight Edge Vision',
+          desc: 'Low-latency multi-object detection and skeletal pose estimation pipeline engineered for embedded robotics and campus security feeds.',
+          highlights: [
+            'Exported custom YOLOv8 + pose heads to FP16 ONNX Runtime, achieving 42 FPS on edge GPU.',
+            'Built asynchronous FastAPI frame-queue workers with deterministic bounding-box smoothing.',
+            'Reduced memory footprint by 38% via structured channel pruning without mAP degradation.'
+          ],
+          stack: 'Python · PyTorch · ONNX Runtime · OpenCV · FastAPI',
+          link: 'https://github.com/mohanrathod/neuralsight'
+        },
+        kisanrag: {
+          meta: '02 · MULTILINGUAL RAG · 2025',
+          title: 'KisanRAG Advisory',
+          desc: 'Retrieval-augmented agricultural question-answering system indexing regional crop pathology manuals across Kannada, Hindi, and English.',
+          highlights: [
+            'Combined dense multilingual embeddings with BM25 lexical retrieval inside FAISS.',
+            'Designed citation-grounded prompt templates to eliminate unverified dosage hallucinations.',
+            'Delivered an accessible low-bandwidth React interface tailored for rural mobile networks.'
+          ],
+          stack: 'Python · LangChain · FAISS · Sentence-Transformers · React',
+          link: 'https://github.com/mohanrathod/kisanrag'
+        },
+        pulsegrad: {
+          meta: '03 · ML INFRASTRUCTURE · 2025',
+          title: 'PulseGrad Profiler',
+          desc: 'Minimal terminal-first training telemetry monitor visualizing GPU VRAM pressure, gradient norms, and learning-rate schedules in real time.',
+          highlights: [
+            'Hooks directly into PyTorch training loops with < 0.8% step overhead.',
+            'Streams compressed metrics over WebSockets to an ASCII sparkline dashboard.',
+            'Flags vanishing or exploding layer gradients automatically with checkpoint alerts.'
+          ],
+          stack: 'Python · PyTorch · CUDA · TypeScript · WebSockets',
+          link: 'https://github.com/mohanrathod/pulsegrad'
+        },
+        docuscribe: {
+          meta: '04 · VISION TRANSFORMER · 2024',
+          title: 'DocuScribe Math OCR',
+          desc: 'Document understanding pipeline turning handwritten classroom whiteboards and notebook pages into clean Markdown and LaTeX.',
+          highlights: [
+            'Adaptive perspective unwarping and contrast normalization in OpenCV prior to inference.',
+            'Paired layout segmentation with TrOCR fine-tuned on STEM equation datasets.',
+            'Containerized batch worker deployed with Docker and FastAPI.'
+          ],
+          stack: 'PyTorch · TrOCR · OpenCV · FastAPI · Docker',
+          link: 'https://github.com/mohanrathod/docuscribe'
+        },
+        campusgrid: {
+          meta: '05 · FULL-STACK SYSTEMS · 2024',
+          title: 'CampusGrid SIT Hub',
+          desc: 'Centralized academic knowledge base, question-paper archive, and peer study-group coordinator built for SIT Tumkur students.',
+          highlights: [
+            'Indexed 400+ semester notes, lab manuals, and previous papers by department and subject code.',
+            'Implemented role-based moderation and full-text PostgreSQL search with instant filtering.',
+            'Maintained sub-60ms API p95 response times under peak pre-exam traffic.'
+          ],
+          stack: 'TypeScript · Node.js · PostgreSQL · Express · Docker',
+          link: 'https://github.com/mohanrathod/campusgrid'
+        },
+        dotmatrix: {
+          meta: '06 · CREATIVE TECHNOLOGY · 2026',
+          title: 'DotMatrix UI Engine',
+          desc: 'Zero-dependency typography and particle engine exploring Sobel edge detection, luminance ramps, and damped spring physics in pure JS.',
+          highlights: [
+            'Flood-fill studio background isolation paired with Sobel contour emphasis.',
+            'Single-string <pre> buffer rasterization sustaining 60fps interaction on desktop and mobile.',
+            'Strict accessibility support with prefers-reduced-motion and semantic ARIA labeling.'
+          ],
+          stack: 'HTML5 · Canvas 2D · Vanilla JavaScript · CSS Custom Properties',
+          link: 'https://github.com/mohanrathod/dotmatrix-ui'
+        }
+      };
+
+      /* =======================================================================
+         UTILITY: TEXT SCRAMBLE / DECODE EFFECT
+         ======================================================================= */
+      const SCRAMBLE_GLYPHS = '.:·•*#%@+=-';
+      function scrambleText(el, finalText, duration = 680) {
+        if (!el) return;
+        if (REDUCED_MOTION) {
+          el.textContent = finalText;
+          return;
+        }
+        const start = performance.now();
+        const len = finalText.length;
+
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const resolvedCount = Math.floor(progress * len);
+          let out = '';
+          for (let i = 0; i < len; i++) {
+            const ch = finalText[i];
+            if (ch === ' ') {
+              out += ' ';
+            } else if (i < resolvedCount) {
+              out += ch;
+            } else {
+              out += SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
+            }
+          }
+          el.textContent = out;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = finalText;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* =======================================================================
+         THEME TOGGLE (DARK #0a0a0a / LIGHT #f4f4f0)
+         ======================================================================= */
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeGlyph = document.getElementById('theme-glyph');
+      const themeLabel = document.getElementById('theme-label');
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute('data-theme') || 'dark';
+      }
+
+      let onThemeChangedCallback = null;
+      function applyTheme(nextTheme) {
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        if (nextTheme === 'light') {
+          themeGlyph.textContent = '○';
+          themeLabel.textContent = 'LIGHT';
+        } else {
+          themeGlyph.textContent = '◐';
+          themeLabel.textContent = 'DARK';
+        }
+        try {
+          localStorage.setItem('mohan_ascii_theme', nextTheme);
+        } catch (_) {}
+        if (typeof onThemeChangedCallback === 'function') {
+          onThemeChangedCallback(nextTheme);
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('mohan_ascii_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          applyTheme(savedTheme);
+        }
+      } catch (_) {}
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
+      });
+
+      /* =======================================================================
+         LIVE IST / LOCAL CLOCK
+         ======================================================================= */
+      const clockEl = document.getElementById('local-clock');
+      function updateClock() {
+        const now = new Date();
+        const formatted = now.toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+        clockEl.textContent = `LOCAL ${formatted}`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* =======================================================================
+         PRELOADER: DOT-GRID COUNTER 0-100% DISSOLVING INTO HERO
+         ======================================================================= */
+      const preloaderEl = document.getElementById('preloader');
+      const preloaderCounter = document.getElementById('preloader-counter');
+      const preloaderBar = document.getElementById('preloader-bar');
+      const preloaderMatrix = document.getElementById('preloader-matrix');
+      const heroNameEl = document.getElementById('hero-name-decode');
+
+      function renderPreloaderMatrix(pct) {
+        const cols = 26;
+        const rows = 4;
+        const threshold = pct / 100;
+        const glyphs = ['.', '·', ':', '•', '●'];
+        let out = '';
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cellRatio = ((r * cols + c) / (rows * cols));
+            if (cellRatio <= threshold) {
+              const gIdx = Math.min(glyphs.length - 1, Math.floor((threshold - cellRatio) * 8) + 1);
+              out += glyphs[gIdx];
+            } else {
+              out += ' ';
+            }
+          }
+          if (r < rows - 1) out += '\n';
+        }
+        preloaderMatrix.textContent = out;
+
+        const barWidth = 24;
+        const filled = Math.round(threshold * barWidth);
+        preloaderBar.textContent =
+          '[ ' + '•'.repeat(filled) + '·'.repeat(barWidth - filled) + ' ]';
+      }
+
+      let heroStarted = false;
+      function finishPreloader(onHeroReady) {
+        if (heroStarted) return;
+        heroStarted = true;
+        preloaderEl.classList.add('is-done');
+        document.body.classList.remove('is-preloading');
+        scrambleText(heroNameEl, heroNameEl.dataset.final, 850);
+        if (typeof onHeroReady === 'function') onHeroReady();
+      }
+
+      function runPreloader(onHeroReady) {
+        if (REDUCED_MOTION) {
+          preloaderEl.style.display = 'none';
+          document.body.classList.remove('is-preloading');
+          heroNameEl.textContent = heroNameEl.dataset.final;
+          if (typeof onHeroReady === 'function') onHeroReady();
+          return;
+        }
+        const duration = 950;
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const pct = Math.round(eased * 100);
+          preloaderCounter.textContent = String(pct).padStart(3, '0') + '%';
+          renderPreloaderMatrix(pct);
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            setTimeout(() => finishPreloader(onHeroReady), 140);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* =======================================================================
+         HIGH-DETAIL INTERACTIVE SPRING-PHYSICS ASCII PORTRAIT ENGINE
+         - Tight editorial head-and-shoulders crop with 2x supersampling
+         - Adaptive percentile contrast stretch + 3x3 unsharp mask
+         - Floyd-Steinberg error-diffusion dithering for photographic volume
+         - 5-tier opacity shading + electric-lime magnetic cursor glow
+         ======================================================================= */
+      const portraitStage = document.getElementById('portrait-stage');
+      const portraitPre = document.getElementById('ascii-portrait');
+      const portraitDims = document.getElementById('portrait-dims');
+      const portraitModeTag = document.getElementById('portrait-mode-tag');
+      const portraitStatus = document.getElementById('portrait-status');
+      const rampBtn = document.getElementById('portrait-ramp-btn');
+      const reassembleBtn = document.getElementById('portrait-reassemble-btn');
+      const exportBtn = document.getElementById('portrait-export-btn');
+
+      let modeIndex = 0;
+      let currentMode = PORTRAIT_MODES[0];
+      let portraitImage = null;
+      let portraitLoadedFromImg = false;
+      let portraitCols = 104;
+      let portraitRows = 58;
+      let particles = [];
+      let portraitRafId = null;
+      let pointerGridX = -999;
+      let pointerGridY = -999;
+      let pointerInside = false;
+
+      function escapeHtml(ch) {
+        if (ch === '&') return '&amp;';
+        if (ch === '<') return '&lt;';
+        if (ch === '>') return '&gt;';
+        return ch;
+      }
+
+      // Measure monospace char width accurately inside portraitPre
+      function measureCharWidth() {
+        const probe = document.createElement('span');
+        probe.textContent = 'MMMMMMMMMM';
+        probe.style.visibility = 'hidden';
+        probe.style.position = 'absolute';
+        probe.style.whiteSpace = 'pre';
+        portraitPre.appendChild(probe);
+        const w = probe.getBoundingClientRect().width / 10;
+        portraitPre.removeChild(probe);
+        return w > 0 ? w : 4.1;
+      }
+
+      function computeGridSize(aspectRatio) {
+        const stageWidth = Math.max(240, portraitStage.clientWidth - 12);
+        const charW = measureCharWidth();
+        const cols = Math.max(54, Math.min(120, Math.floor(stageWidth / charW)));
+        // Monospace glyphs are ~2x taller than wide, so multiply by 0.48
+        const rows = Math.max(34, Math.min(68, Math.round(cols * aspectRatio * 0.48)));
+        return { cols, rows };
+      }
+
+      function sampleCanvasToParticles(scatterOnBuild = true) {
+        const ramp = RAMPS[currentMode];
+        const isLight = getCurrentTheme() === 'light';
+
+        // Editorial head-and-shoulders crop on portrait photo
+        let cropAspect = 1.24;
+        if (portraitLoadedFromImg && portraitImage && portraitImage.width > 0) {
+          cropAspect = (portraitImage.height * 0.84) / (portraitImage.width * 0.78);
+        }
+
+        const size = computeGridSize(cropAspect);
+        portraitCols = size.cols;
+        portraitRows = size.rows;
+        portraitDims.textContent =
+          `${portraitCols} × ${portraitRows} · ${(portraitCols * portraitRows).toLocaleString()} CELLS`;
+
+        // 2x supersampled canvas for crisp thin features (glasses, eyes, lapels)
+        const ssW = portraitCols * 2;
+        const ssH = portraitRows * 2;
+        const offscreen = document.createElement('canvas');
+        offscreen.width = ssW;
+        offscreen.height = ssH;
+        const ctx = offscreen.getContext('2d', { willReadFrequently: true });
+
+        if (portraitLoadedFromImg && portraitImage) {
+          const sx = portraitImage.width * 0.11;
+          const sy = portraitImage.height * 0.05;
+          const sw = portraitImage.width * 0.78;
+          const sh = portraitImage.height * 0.84;
+          ctx.drawImage(portraitImage, sx, sy, sw, sh, 0, 0, ssW, ssH);
+        } else {
+          // Procedural shaded ASCII dot sphere fallback
+          ctx.fillStyle = '#efefef';
+          ctx.fillRect(0, 0, ssW, ssH);
+          const cx = ssW / 2;
+          const cy = ssH / 2;
+          const r = Math.min(ssW * 0.34, ssH * 0.72);
+          for (let y = 0; y < ssH; y++) {
+            for (let x = 0; x < ssW; x++) {
+              const dx = (x - cx) / (r * 1.15);
+              const dy = (y - cy) / (r * 0.56);
+              const d2 = dx * dx + dy * dy;
+              if (d2 <= 1) {
+                const nz = Math.sqrt(Math.max(0, 1 - d2));
+                const light = Math.max(0.08, dx * -0.45 + dy * -0.5 + nz * 0.78);
+                const g = Math.round(light * 230);
+                ctx.fillStyle = `rgb(${g},${g},${g})`;
+                ctx.fillRect(x, y, 1, 1);
+              }
+            }
+          }
+        }
+
+        const ssData = ctx.getImageData(0, 0, ssW, ssH).data;
+        const total = portraitCols * portraitRows;
+        const rawLuma = new Float32Array(total);
+
+        // Downsample 2x2 blocks to target cell grid
+        for (let y = 0; y < portraitRows; y++) {
+          for (let x = 0; x < portraitCols; x++) {
+            let sum = 0;
+            for (let oy = 0; oy < 2; oy++) {
+              for (let ox = 0; ox < 2; ox++) {
+                const p = ((y * 2 + oy) * ssW + (x * 2 + ox)) * 4;
+                sum += (0.299 * ssData[p] + 0.587 * ssData[p + 1] + 0.114 * ssData[p + 2]) / 255;
+              }
+            }
+            rawLuma[y * portraitCols + x] = sum * 0.25;
+          }
+        }
+
+        // Unsharp mask for razor-sharp eyes, glasses frames, mustache & tie weave
+        const luma = new Float32Array(total);
+        for (let y = 0; y < portraitRows; y++) {
+          for (let x = 0; x < portraitCols; x++) {
+            const i = y * portraitCols + x;
+            if (x === 0 || y === 0 || x === portraitCols - 1 || y === portraitRows - 1) {
+              luma[i] = rawLuma[i];
+              continue;
+            }
+            const blur =
+              (rawLuma[i - portraitCols] +
+                rawLuma[i + portraitCols] +
+                rawLuma[i - 1] +
+                rawLuma[i + 1] +
+                rawLuma[i] * 2) /
+              6;
+            luma[i] = Math.max(0, Math.min(1, rawLuma[i] + 0.62 * (rawLuma[i] - blur)));
+          }
+        }
+
+        // Sobel edge magnitude
+        const edge = new Float32Array(total);
+        for (let y = 1; y < portraitRows - 1; y++) {
+          for (let x = 1; x < portraitCols - 1; x++) {
+            const i = y * portraitCols + x;
+            const tl = luma[i - portraitCols - 1];
+            const t = luma[i - portraitCols];
+            const tr = luma[i - portraitCols + 1];
+            const l = luma[i - 1];
+            const r = luma[i + 1];
+            const bl = luma[i + portraitCols - 1];
+            const b = luma[i + portraitCols];
+            const br = luma[i + portraitCols + 1];
+            const gx = -tl - 2 * l - bl + tr + 2 * r + br;
+            const gy = -tl - 2 * t - tr + bl + 2 * b + br;
+            edge[i] = Math.min(1, Math.sqrt(gx * gx + gy * gy) * 0.72);
+          }
+        }
+
+        // Flood-fill studio wall from outer top/side edges (preserves interior white collar!)
+        const isBg = new Uint8Array(total);
+        const queue = [];
+        for (let x = 0; x < portraitCols; x++) queue.push(x);
+        for (let y = 0; y < Math.floor(portraitRows * 0.85); y++) {
+          queue.push(y * portraitCols);
+          queue.push(y * portraitCols + (portraitCols - 1));
+        }
+
+        let head = 0;
+        while (head < queue.length) {
+          const idx = queue[head++];
+          if (isBg[idx]) continue;
+          if (luma[idx] > 0.78 && edge[idx] < 0.13) {
+            isBg[idx] = 1;
+            const x = idx % portraitCols;
+            const y = (idx - x) / portraitCols;
+            if (x > 0) queue.push(idx - 1);
+            if (x < portraitCols - 1) queue.push(idx + 1);
+            if (y > 0) queue.push(idx - portraitCols);
+            if (y < portraitRows - 1) queue.push(idx + portraitCols);
+          }
+        }
+
+        // Compute normalized subject tone buffer for Floyd-Steinberg error-diffusion dithering
+        const tone = new Float32Array(total);
+        const tierGrid = new Uint8Array(total);
+
+        for (let i = 0; i < total; i++) {
+          if (isBg[i]) continue;
+          const lum = luma[i];
+          const ed = edge[i];
+
+          let val;
+          let tier;
+
+          if (isLight) {
+            // Light mode: dark hair/glasses/suit = deep dense ink, skin = midtone, collar = light
+            val = (1 - lum) * 0.86 + ed * 0.42;
+            tier = lum < 0.25 ? 4 : lum < 0.45 ? 3 : lum < 0.68 ? 2 : lum < 0.86 ? 1 : 0;
+            if (ed > 0.36) tier = Math.min(4, tier + 1);
+          } else {
+            // Dark mode: authentic photographic luminance polarity + structural edge contour
+            // Hair & dark suit keep tactile low-tier dot texture while face & collar glow bright
+            if (currentMode === 'contour') {
+              val = lum * 0.45 + ed * 0.95;
+              tier = ed > 0.42 ? 4 : ed > 0.22 ? 3 : lum > 0.72 ? 2 : 1;
+            } else {
+              val = 0.16 + lum * 0.74 + ed * 0.32;
+              tier = lum > 0.82 ? 4 : lum > 0.6 ? 3 : lum > 0.38 ? 2 : 1;
+              if (ed > 0.35 && tier < 3) tier = 3;
+            }
+          }
+
+          tone[i] = Math.max(0.06, Math.min(1, val));
+          tierGrid[i] = tier;
+        }
+
+        // Apply subtle Floyd-Steinberg dithering (35% strength) across subject cells
+        const ditherStrength = currentMode === 'contour' ? 0.15 : 0.35;
+        const charLevels = ramp.length - 1;
+        particles = [];
+
+        for (let y = 0; y < portraitRows; y++) {
+          for (let x = 0; x < portraitCols; x++) {
+            const idx = y * portraitCols + x;
+
+            if (isBg[idx]) {
+              // Subtle sparse ambient frame dots around portrait
+              if ((x * 13 + y * 29) % 53 === 0) {
+                particles.push(createParticle(x, y, '·', 0, scatterOnBuild));
+              }
+              continue;
+            }
+
+            const oldVal = tone[idx];
+            const qIdx = Math.min(
+              charLevels,
+              Math.max(1, Math.round(oldVal * charLevels))
+            );
+            const quantVal = qIdx / charLevels;
+            const err = (oldVal - quantVal) * ditherStrength;
+
+            if (x + 1 < portraitCols && !isBg[idx + 1]) tone[idx + 1] += err * 0.4375;
+            if (y + 1 < portraitRows) {
+              if (x > 0 && !isBg[idx + portraitCols - 1]) tone[idx + portraitCols - 1] += err * 0.1875;
+              if (!isBg[idx + portraitCols]) tone[idx + portraitCols] += err * 0.3125;
+              if (x + 1 < portraitCols && !isBg[idx + portraitCols + 1]) tone[idx + portraitCols + 1] += err * 0.0625;
+            }
+
+            particles.push(createParticle(x, y, ramp[qIdx], tierGrid[idx], scatterOnBuild));
+          }
+        }
+
+        if (REDUCED_MOTION || !scatterOnBuild) {
+          for (let i = 0; i < particles.length; i++) {
+            particles[i].x = particles[i].tx;
+            particles[i].y = particles[i].ty;
+            particles[i].vx = 0;
+            particles[i].vy = 0;
+            particles[i].heat = 0;
+          }
+          rasterizePortrait();
+        } else {
+          startPortraitLoop();
+        }
+      }
+
+      function createParticle(tx, ty, targetChar, tier, scattered) {
+        if (!scattered || REDUCED_MOTION) {
+          return { tx, ty, targetChar, tier, x: tx, y: ty, vx: 0, vy: 0, heat: 0 };
+        }
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 7 + Math.random() * 28;
+        return {
+          tx,
+          ty,
+          targetChar,
+          tier,
+          x: tx + Math.cos(angle) * dist,
+          y: ty + Math.sin(angle) * dist * 0.58,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: (Math.random() - 0.5) * 1.5,
+          heat: 0.65
+        };
+      }
+
+      // Run-length grouped HTML rasterizer: keeps DOM node count ~400 for locked 60fps
+      function rasterizePortrait() {
+        const ramp = RAMPS[currentMode];
+        const total = portraitCols * portraitRows;
+        const charBuf = new Array(total).fill(' ');
+        const tierBuf = new Int8Array(total).fill(-1);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const rx = Math.round(p.x);
+          const ry = Math.round(p.y);
+          if (rx >= 0 && rx < portraitCols && ry >= 0 && ry < portraitRows) {
+            const cellIdx = ry * portraitCols + rx;
+            const speed = Math.abs(p.vx) + Math.abs(p.vy);
+            if (speed > 0.55) {
+              const flickerIdx = Math.min(
+                ramp.length - 1,
+                Math.max(1, Math.floor(Math.random() * (ramp.length - 1)) + 1)
+              );
+              charBuf[cellIdx] = ramp[flickerIdx];
+            } else {
+              charBuf[cellIdx] = p.targetChar;
+            }
+            // Tier 5 = glowing accent color when excited by cursor or assembly
+            const effTier = p.heat > 0.22 ? 5 : p.tier;
+            if (effTier > tierBuf[cellIdx]) {
+              tierBuf[cellIdx] = effTier;
+            }
+          }
+        }
+
+        const tierClasses = ['t0', 't1', 't2', 't3', 't4', 'ta'];
+        const rowsHtml = [];
+
+        for (let y = 0; y < portraitRows; y++) {
+          let rowStr = '';
+          let runTier = -2;
+          let runText = '';
+          const rowBase = y * portraitCols;
+
+          for (let x = 0; x < portraitCols; x++) {
+            const cellIdx = rowBase + x;
+            const t = tierBuf[cellIdx];
+            const ch = escapeHtml(charBuf[cellIdx]);
+            if (t === runTier) {
+              runText += ch;
+            } else {
+              if (runText.length > 0) {
+                rowStr += runTier < 0 ? runText : `<span class="${tierClasses[runTier]}">${runText}</span>`;
+              }
+              runTier = t;
+              runText = ch;
+            }
+          }
+          if (runText.length > 0) {
+            rowStr += runTier < 0 ? runText : `<span class="${tierClasses[runTier]}">${runText}</span>`;
+          }
+          rowsHtml.push(rowStr);
+        }
+
+        portraitPre.innerHTML = rowsHtml.join('\n');
+      }
+
+      function getPlainAsciiText() {
+        const total = portraitCols * portraitRows;
+        const buf = new Array(total).fill(' ');
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (p.tx >= 0 && p.tx < portraitCols && p.ty >= 0 && p.ty < portraitRows) {
+            buf[p.ty * portraitCols + p.tx] = p.targetChar;
+          }
+        }
+        const out = [];
+        for (let y = 0; y < portraitRows; y++) {
+          out.push(buf.slice(y * portraitCols, (y + 1) * portraitCols).join(''));
+        }
+        return out.join('\n');
+      }
+
+      function stepPortraitPhysics() {
+        if (document.hidden) {
+          portraitRafId = requestAnimationFrame(stepPortraitPhysics);
+          return;
+        }
+
+        const stiffness = 0.14;
+        const damping = 0.74;
+        const repelRadius = 9.5;
+        const repelForce = 2.8;
+
+        let activeCount = 0;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (pointerInside) {
+            const dxp = p.x - pointerGridX;
+            const dyp = (p.y - pointerGridY) * 1.85;
+            const distSq = dxp * dxp + dyp * dyp;
+            if (distSq < repelRadius * repelRadius && distSq > 0.001) {
+              const dist = Math.sqrt(distSq);
+              const strength = 1 - dist / repelRadius;
+              const force = strength * repelForce;
+              p.vx += (dxp / dist) * force;
+              p.vy += (dyp / dist) * force * 0.55;
+              p.heat = Math.min(1, Math.max(p.heat, strength * 1.15));
+            }
+          }
+
+          p.vx += (p.tx - p.x) * stiffness;
+          p.vy += (p.ty - p.y) * stiffness;
+          p.vx *= damping;
+          p.vy *= damping;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.heat *= 0.88;
+
+          if (
+            Math.abs(p.tx - p.x) > 0.04 ||
+            Math.abs(p.ty - p.y) > 0.04 ||
+            Math.abs(p.vx) > 0.04 ||
+            Math.abs(p.vy) > 0.04 ||
+            p.heat > 0.08
+          ) {
+            activeCount++;
+          } else {
+            p.x = p.tx;
+            p.y = p.ty;
+            p.vx = 0;
+            p.vy = 0;
+            p.heat = 0;
+          }
+        }
+
+        rasterizePortrait();
+
+        if (activeCount > 0 || pointerInside) {
+          portraitRafId = requestAnimationFrame(stepPortraitPhysics);
+        } else {
+          portraitRafId = null;
+        }
+      }
+
+      function startPortraitLoop() {
+        if (portraitRafId !== null) return;
+        portraitRafId = requestAnimationFrame(stepPortraitPhysics);
+      }
+
+      function updatePortraitPointer(clientX, clientY) {
+        const rect = portraitPre.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        pointerGridX = ((clientX - rect.left) / rect.width) * portraitCols;
+        pointerGridY = ((clientY - rect.top) / rect.height) * portraitRows;
+        pointerInside = true;
+        if (!REDUCED_MOTION) startPortraitLoop();
+      }
+
+      portraitStage.addEventListener('pointermove', (e) => {
+        updatePortraitPointer(e.clientX, e.clientY);
+        portraitStatus.textContent = 'MAGNETIC FIELD ACTIVE · SPRING RESTORING';
+      });
+      portraitStage.addEventListener('pointerdown', (e) => {
+        updatePortraitPointer(e.clientX, e.clientY);
+      });
+      portraitStage.addEventListener('pointerleave', () => {
+        pointerInside = false;
+        portraitStatus.textContent = 'INTERACTIVE · HOVER / TOUCH';
+      });
+      portraitStage.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches && e.touches.length > 0) {
+            updatePortraitPointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+      portraitStage.addEventListener('touchend', () => {
+        pointerInside = false;
+      });
+
+      rampBtn.addEventListener('click', () => {
+        modeIndex = (modeIndex + 1) % PORTRAIT_MODES.length;
+        currentMode = PORTRAIT_MODES[modeIndex];
+        const label = currentMode.toUpperCase();
+        rampBtn.textContent = `[ MODE: ${label} ]`;
+        portraitModeTag.textContent = label;
+        rampBtn.setAttribute('aria-pressed', modeIndex > 0 ? 'true' : 'false');
+        sampleCanvasToParticles(false);
+      });
+
+      reassembleBtn.addEventListener('click', () => {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 8 + Math.random() * 26;
+          p.x = p.tx + Math.cos(angle) * dist;
+          p.y = p.ty + Math.sin(angle) * dist * 0.58;
+          p.heat = 0.9;
+        }
+        if (!REDUCED_MOTION) startPortraitLoop();
+      });
+
+      exportBtn.addEventListener('click', () => {
+        const txt = getPlainAsciiText();
+        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mohan-rathod-${currentMode}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        exportBtn.textContent = '[ SAVED ✓ ]';
+        setTimeout(() => {
+          exportBtn.textContent = '[ SAVE .TXT ]';
+        }, 1800);
+      });
+
+      onThemeChangedCallback = () => {
+        if (particles.length > 0) {
+          sampleCanvasToParticles(false);
+        }
+      };
+
+      function loadPortraitImage(scatterOnReady) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          portraitImage = img;
+          portraitLoadedFromImg = true;
+          sampleCanvasToParticles(scatterOnReady);
+        };
+        img.onerror = () => {
+          portraitLoadedFromImg = false;
+          sampleCanvasToParticles(scatterOnReady);
+        };
+        img.src = PORTRAIT_SRC;
+      }
+
+      /* =======================================================================
+         BACKGROUND DOT-GRID CANVAS (FLOW WAVE + CURSOR BRIGHTEN)
+         ======================================================================= */
+      const bgCanvas = document.getElementById('bg-dot-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let bgWidth = 0;
+      let bgHeight = 0;
+      let bgMouseX = -9999;
+      let bgMouseY = -9999;
+      let bgRafId = null;
+
+      function resizeBgCanvas() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        bgWidth = window.innerWidth;
+        bgHeight = window.innerHeight;
+        bgCanvas.width = Math.floor(bgWidth * dpr);
+        bgCanvas.height = Math.floor(bgHeight * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (REDUCED_MOTION) drawBgDots(0);
+      }
+
+      function drawBgDots(timeMs) {
+        const t = timeMs * 0.00075;
+        bgCtx.clearRect(0, 0, bgWidth, bgHeight);
+
+        const styles = getComputedStyle(document.documentElement);
+        const baseRgb = styles.getPropertyValue('--dot-grid-rgb').trim() || '232, 232, 232';
+        const accRgb = styles.getPropertyValue('--dot-accent-rgb').trim() || '198, 255, 61';
+
+        const spacing = 30;
+        const influenceRadius = 155;
+        const influenceSq = influenceRadius * influenceRadius;
+
+        for (let y = spacing * 0.5; y < bgHeight; y += spacing) {
+          for (let x = spacing * 0.5; x < bgWidth; x += spacing) {
+            // Smooth multi-octave wave field
+            const wave =
+              Math.sin(x * 0.011 + t) * Math.cos(y * 0.011 - t * 0.85) +
+              Math.sin((x + y) * 0.007 + t * 0.65) * 0.5;
+            const normWave = (wave + 1.5) / 3;
+
+            let radius = 0.7 + normWave * 0.85;
+            let alpha = 0.09 + normWave * 0.14;
+            let rgb = baseRgb;
+
+            const dx = x - bgMouseX;
+            const dy = y - bgMouseY;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < influenceSq) {
+              const proximity = 1 - Math.sqrt(d2) / influenceRadius;
+              radius += proximity * 1.9;
+              alpha = Math.min(0.82, alpha + proximity * 0.55);
+              if (proximity > 0.25) rgb = accRgb;
+            }
+
+            bgCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+            bgCtx.beginPath();
+            bgCtx.arc(x, y, radius, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+        }
+      }
+
+      function animateBgDots(now) {
+        if (!document.hidden && !REDUCED_MOTION) {
+          drawBgDots(now);
+        }
+        if (!REDUCED_MOTION) {
+          bgRafId = requestAnimationFrame(animateBgDots);
+        }
+      }
+
+      resizeBgCanvas();
+      if (REDUCED_MOTION) {
+        drawBgDots(0);
+      } else {
+        bgRafId = requestAnimationFrame(animateBgDots);
+      }
+
+      /* =======================================================================
+         CUSTOM ASCII DOT-RING CURSOR
+         ======================================================================= */
+      const dotCursor = document.getElementById('dot-cursor');
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let cursorTargetX = -100;
+      let cursorTargetY = -100;
+      let cursorX = -100;
+      let cursorY = -100;
+      let cursorActive = false;
+
+      if (isFinePointer && !REDUCED_MOTION) {
+        document.body.classList.add('has-custom-cursor');
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            cursorTargetX = e.clientX;
+            cursorTargetY = e.clientY;
+            bgMouseX = e.clientX;
+            bgMouseY = e.clientY;
+            if (!cursorActive) {
+              cursorX = e.clientX;
+              cursorY = e.clientY;
+              cursorActive = true;
+              dotCursor.classList.add('is-visible');
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('mouseleave', () => {
+          dotCursor.classList.remove('is-visible');
+          cursorActive = false;
+          bgMouseX = -9999;
+          bgMouseY = -9999;
+        });
+
+        document.addEventListener('mouseover', (e) => {
+          if (e.target.closest('a, button, input, textarea, [role="button"]')) {
+            dotCursor.classList.add('is-hover');
+          } else {
+            dotCursor.classList.remove('is-hover');
+          }
+        });
+
+        function tickCursor() {
+          if (!document.hidden && cursorActive) {
+            cursorX += (cursorTargetX - cursorX) * 0.22;
+            cursorY += (cursorTargetY - cursorY) * 0.22;
+            dotCursor.style.transform = `translate3d(${cursorX.toFixed(1)}px, ${cursorY.toFixed(1)}px, 0)`;
+          }
+          requestAnimationFrame(tickCursor);
+        }
+        requestAnimationFrame(tickCursor);
+      } else {
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            bgMouseX = e.clientX;
+            bgMouseY = e.clientY;
+          },
+          { passive: true }
+        );
+      }
+
+      /* =======================================================================
+         SECTION TRANSITIONS: DOT-WIPE & ACTIVE NAV HIGHLIGHT
+         ======================================================================= */
+      const dotWipe = document.getElementById('dot-wipe');
+      const dotWipePre = document.getElementById('dot-wipe-pre');
+      let wipeRunning = false;
+
+      function triggerDotWipe(targetId) {
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        if (REDUCED_MOTION || wipeRunning) {
+          targetEl.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+          return;
+        }
+
+        wipeRunning = true;
+        dotWipe.classList.add('is-active');
+
+        const cols = Math.max(40, Math.ceil(window.innerWidth / 8.5));
+        const rows = Math.max(24, Math.ceil(window.innerHeight / 16));
+        const glyphs = ['·', ':', '•', '°', '●'];
+        const duration = 360;
+        const start = performance.now();
+        let scrolled = false;
+
+        function frame(now) {
+          const t = Math.min(1, (now - start) / duration);
+          // Sweep columns left-to-right across 0..0.5, scroll at midpoint, sweep out 0.5..1
+          let text = '';
+          for (let r = 0; r < rows; r++) {
+            let line = '';
+            for (let c = 0; c < cols; c++) {
+              const normC = c / cols;
+              const active =
+                t < 0.5 ? normC <= t * 2.15 : normC >= (t - 0.5) * 2.15;
+              if (active) {
+                line += glyphs[(c + r + Math.floor(t * 16)) % glyphs.length];
+              } else {
+                line += ' ';
+              }
+            }
+            text += line + (r < rows - 1 ? '\n' : '');
+          }
+          dotWipePre.textContent = text;
+
+          if (t >= 0.48 && !scrolled) {
+            scrolled = true;
+            targetEl.scrollIntoView({ behavior: 'auto' });
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            dotWipe.classList.remove('is-active');
+            dotWipePre.textContent = '';
+            wipeRunning = false;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      document.querySelectorAll('[data-wipe-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = link.getAttribute('data-wipe-link');
+          triggerDotWipe(id);
+        });
+      });
+
+      // Highlight active nav link on scroll
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+      const trackedSections = ['work', 'about', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((lnk) => {
+                lnk.classList.toggle('is-active', lnk.dataset.section === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -50% 0px' }
+      );
+      trackedSections.forEach((sec) => navObserver.observe(sec));
+
+      /* =======================================================================
+         SCROLL REVEALS (STAGGERED DOTS RESOLVING INTO TEXT)
+         ======================================================================= */
+      const revealEls = document.querySelectorAll('.reveal-line');
+      if (!REDUCED_MOTION) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            let stagger = 0;
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target;
+                const delay = stagger * 70;
+                stagger++;
+                setTimeout(() => {
+                  el.classList.add('is-revealed');
+                  if (el.hasAttribute('data-reveal-text')) {
+                    const finalTxt = el.textContent.trim();
+                    scrambleText(el, finalTxt, 560);
+                  }
+                }, delay);
+                obs.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-revealed'));
+      }
+
+      /* =======================================================================
+         PROJECT BENTO CARDS: DOT-DITHER FILL + TITLE SCRAMBLE + FILTER + MODAL
+         ======================================================================= */
+      function buildDitherPattern() {
+        const chars = '· . : ·   . · : ';
+        let out = '';
+        for (let r = 0; r < 22; r++) {
+          let row = '';
+          for (let c = 0; c < 56; c++) {
+            row += chars[(r * 7 + c * 3) % chars.length];
+          }
+          out += row + '\n';
+        }
+        return out;
+      }
+      const ditherPattern = buildDitherPattern();
+
+      document.querySelectorAll('.project-card').forEach((card) => {
+        const ditherPre = card.querySelector('.card-dither');
+        if (ditherPre) ditherPre.textContent = ditherPattern;
+
+        const titleEl = card.querySelector('[data-scramble-hover]');
+        if (titleEl) {
+          const finalTitle = titleEl.dataset.scrambleHover;
+          card.addEventListener('mouseenter', () => scrambleText(titleEl, finalTitle, 380));
+        }
+
+        card.addEventListener('click', () => {
+          const pid = card.getAttribute('data-project-id');
+          openProjectModal(pid);
+        });
+      });
+
+      // Bento category filtering
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const projectCards = document.querySelectorAll('.project-card');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) =>
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
+          );
+          projectCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            const show = filter === 'all' || cat === filter;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+
+      // Project Inspector Modal
+      const projectModal = document.getElementById('project-modal');
+      const modalMeta = document.getElementById('modal-project-meta');
+      const modalTitle = document.getElementById('modal-project-title');
+      const modalDesc = document.getElementById('modal-project-desc');
+      const modalHighlights = document.getElementById('modal-project-highlights');
+      const modalStack = document.getElementById('modal-project-stack');
+      const modalLink = document.getElementById('modal-project-link');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+      let lastFocusedEl = null;
+
+      function openProjectModal(projectId) {
+        const data = PROJECT_DATA[projectId];
+        if (!data) return;
+        lastFocusedEl = document.activeElement;
+        modalMeta.textContent = data.meta;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+        modalStack.textContent = data.stack;
+        modalLink.href = data.link;
+        modalHighlights.innerHTML = '';
+        data.highlights.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          modalHighlights.appendChild(li);
+        });
+        projectModal.classList.add('is-open');
+        modalCloseBtn.focus();
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.remove('is-open');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      modalCloseBtn.addEventListener('click', closeProjectModal);
+      modalDoneBtn.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      /* =======================================================================
+         CONTACT ACTIONS: COPY EMAIL + DISPATCH FORM + BACK TO TOP
+         ======================================================================= */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          copyEmailBtn.textContent = '[ COPIED ✓ ]';
+          setTimeout(() => {
+            copyEmailBtn.textContent = '[ COPY ]';
+          }, 2200);
+        } catch (_) {
+          copyEmailBtn.textContent = `[ ${email} ]`;
+        }
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('msg-name').value.trim();
+        const email = document.getElementById('msg-email').value.trim();
+        const body = document.getElementById('msg-body').value.trim();
+
+        if (!name || !email || !body || !email.includes('@')) {
+          formFeedback.textContent = '· Please fill in a valid name, email, and message.';
+          return;
+        }
+        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+        const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${body}`);
+        formFeedback.textContent = '· Dispatch queued · opening your mail client...';
+        window.location.href = `mailto:mohan.rathod@sit.ac.in?subject=${subject}&body=${mailBody}`;
+        contactForm.reset();
+      });
+
+      document.getElementById('back-to-top-btn').addEventListener('click', () => {
+        triggerDotWipe('hero');
+      });
+
+      /* =======================================================================
+         EASTER EGG 1: MINI TERMINAL OVERLAY (TYPE "help" ANYWHERE)
+         ======================================================================= */
+      const terminalModal = document.getElementById('terminal-modal');
+      const terminalOutput = document.getElementById('terminal-output');
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalCloseBtn = document.getElementById('terminal-close-btn');
+      const openTerminalBtn = document.getElementById('open-terminal-btn');
+
+      function appendTermLine(text, className = '') {
+        const div = document.createElement('div');
+        if (className) div.className = className;
+        div.textContent = text;
+        terminalOutput.appendChild(div);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      function openTerminal() {
+        if (!terminalOutput.hasChildNodes()) {
+          appendTermLine('MOHAN RATHOD // DOT-MATRIX TERMINAL SHELL', 'terminal-line-accent');
+          appendTermLine('Type "help" for available commands or "exit" to close.', 'terminal-line-muted');
+          appendTermLine('');
+        }
+        terminalModal.classList.add('is-open');
+        setTimeout(() => terminalInput.focus(), 40);
+      }
+
+      function closeTerminal() {
+        terminalModal.classList.remove('is-open');
+      }
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+        appendTermLine(`$ ${cmd}`, 'terminal-line-accent');
+
+        switch (cmd) {
+          case 'help':
+            appendTermLine('COMMANDS:');
+            appendTermLine('  about     -> bio, degree & SIT Tumkur background');
+            appendTermLine('  projects  -> featured AI/ML & full-stack builds');
+            appendTermLine('  skills    -> core technical stack');
+            appendTermLine('  contact   -> email & social links');
+            appendTermLine('  theme     -> toggle dark / light palette');
+            appendTermLine('  portrait  -> re-assemble hero ASCII portrait');
+            appendTermLine('  rain      -> launch ASCII dot-rain easter egg');
+            appendTermLine('  clear     -> clear shell output');
+            appendTermLine('  exit      -> close terminal');
+            break;
+          case 'about':
+            appendTermLine('Mohan Rathod — B.E. CSE (AI & ML) at Siddaganga Institute of Technology, Tumkur.');
+            appendTermLine('Focused on edge computer vision, multilingual RAG pipelines, and minimal web systems.');
+            break;
+          case 'projects':
+            Object.values(PROJECT_DATA).forEach((p, idx) => {
+              appendTermLine(`  0${idx + 1}. ${p.title} — ${p.stack}`);
+            });
+            break;
+          case 'skills':
+            appendTermLine('AI/ML   : Python, PyTorch, TensorFlow, OpenCV, LangChain, FAISS, ONNX');
+            appendTermLine('SYSTEMS : TypeScript, React, Node.js, FastAPI, PostgreSQL, Docker, Linux');
+            break;
+          case 'contact':
+            appendTermLine('Email   : mohan.rathod@sit.ac.in');
+            appendTermLine('GitHub  : https://github.com/mohanrathod');
+            appendTermLine('LinkedIn: https://linkedin.com/in/mohanrathod');
+            appendTermLine('X       : https://x.com/mohanrathod_ai');
+            break;
+          case 'theme': {
+            const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            appendTermLine(`Switched palette to ${next.toUpperCase()} mode.`);
+            break;
+          }
+          case 'portrait':
+            reassembleBtn.click();
+            appendTermLine('Re-assembling ASCII portrait particles...');
+            break;
+          case 'rain':
+            closeTerminal();
+            triggerDotRain();
+            break;
+          case 'clear':
+            terminalOutput.innerHTML = '';
+            break;
+          case 'exit':
+          case 'quit':
+            closeTerminal();
+            break;
+          default:
+            appendTermLine(`Command not found: "${cmd}". Type "help" for options.`, 'terminal-line-muted');
+        }
+        appendTermLine('');
+      }
+
+      openTerminalBtn.addEventListener('click', openTerminal);
+      terminalCloseBtn.addEventListener('click', closeTerminal);
+      terminalModal.addEventListener('click', (e) => {
+        if (e.target === terminalModal) closeTerminal();
+      });
+      terminalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeCommand(terminalInput.value);
+        terminalInput.value = '';
+      });
+      document.querySelectorAll('[data-cmd]').forEach((btn) => {
+        btn.addEventListener('click', () => executeCommand(btn.dataset.cmd));
+      });
+
+      /* =======================================================================
+         EASTER EGG 2: KONAMI CODE -> ASCII DOT-RAIN ANIMATION
+         ======================================================================= */
+      const rainCanvas = document.getElementById('dot-rain-canvas');
+      const rainCtx = rainCanvas.getContext('2d');
+      let rainActive = false;
+      let rainRafId = null;
+
+      function stopDotRain() {
+        rainActive = false;
+        if (rainRafId !== null) cancelAnimationFrame(rainRafId);
+        rainRafId = null;
+        rainCanvas.classList.remove('is-active');
+      }
+
+      function triggerDotRain() {
+        if (REDUCED_MOTION || rainActive) return;
+        rainActive = true;
+        rainCanvas.classList.add('is-active');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        rainCanvas.width = Math.floor(w * dpr);
+        rainCanvas.height = Math.floor(h * dpr);
+        rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cellSize = 18;
+        const cols = Math.ceil(w / cellSize);
+        const drops = Array.from({ length: cols }, () => Math.random() * -40);
+        const glyphs = ['.', '·', '•', '°', '○', '◎', '●'];
+        const accentColor = getComputedStyle(document.documentElement)
+          .getPropertyValue('--accent')
+          .trim() || '#c6ff3d';
+        const bgColor = getCurrentTheme() === 'light'
+          ? 'rgba(244, 244, 240, 0.14)'
+          : 'rgba(10, 10, 10, 0.14)';
+
+        const startTime = performance.now();
+        function frame(now) {
+          if (!rainActive) return;
+          if (now - startTime > 6000) {
+            stopDotRain();
+            return;
+          }
+          if (!document.hidden) {
+            rainCtx.fillStyle = bgColor;
+            rainCtx.fillRect(0, 0, w, h);
+            rainCtx.font = `15px ${getComputedStyle(document.body).fontFamily}`;
+            rainCtx.fillStyle = accentColor;
+
+            for (let i = 0; i < cols; i++) {
+              const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+              const x = i * cellSize;
+              const y = drops[i] * cellSize;
+              rainCtx.fillText(glyph, x, y);
+              drops[i] += 0.72 + (i % 3) * 0.14;
+              if (y > h && Math.random() > 0.96) {
+                drops[i] = 0;
+              }
+            }
+          }
+          rainRafId = requestAnimationFrame(frame);
+        }
+        rainRafId = requestAnimationFrame(frame);
+      }
+
+      rainCanvas.addEventListener('click', stopDotRain);
+
+      // Global Keyboard Listeners: "help" keyword, Konami sequence, and ESC
+      let typedBuffer = '';
+      const KONAMI = [
+        'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+        'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+        'b', 'a'
+      ];
+      let konamiIdx = 0;
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (projectModal.classList.contains('is-open')) closeProjectModal();
+          if (terminalModal.classList.contains('is-open')) closeTerminal();
+          if (rainActive) stopDotRain();
+          return;
+        }
+
+        // Konami code detector
+        const expected = KONAMI[konamiIdx];
+        if (e.key === expected || e.key.toLowerCase() === expected) {
+          konamiIdx++;
+          if (konamiIdx === KONAMI.length) {
+            konamiIdx = 0;
+            triggerDotRain();
+          }
+        } else {
+          konamiIdx = e.key === KONAMI[0] ? 1 : 0;
+        }
+
+        // Ignore typing when user is focused inside an input or textarea
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) {
+          return;
+        }
+
+        if (/^[a-zA-Z]$/.test(e.key)) {
+          typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-8);
+          if (typedBuffer.endsWith('help')) {
+            typedBuffer = '';
+            openTerminal();
+          }
+        }
+      });
+
+      /* =======================================================================
+         THROTTLED RESIZE HANDLER & INITIAL BOOTSTRAP
+         ======================================================================= */
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resizeBgCanvas();
+          sampleCanvasToParticles(false);
+        }, 160);
+      });
+
+      // Boot sequence: preloader -> load & assemble interactive ASCII portrait
+      runPreloader(() => {
+        loadPortraitImage(true);
+      });
+    })();
+  </script>
+</body>
+</html>
