@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://mohan-rathod.vercel.app/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mohan-rathod.vercel.app/assets/aistudio/mohan_photo-40kb_d6d555d3.jpeg</image:loc>
+      <image:title>Mohan Rathod — AI/ML Engineer &amp; Full-Stack Developer</image:title>
+      <image:caption>Portrait of Mohan Rathod, B.E. CSE (AI &amp; ML) student at Siddaganga Institute of Technology, Tumkur</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohan-rathod.vercel.app/og-preview.png</image:loc>
+      <image:title>Mohan Rathod Portfolio Preview</image:title>
+      <image:caption>Interactive dot-matrix portfolio of Mohan Rathod, AI/ML Engineer at SIT Tumkur</image:caption>
+    </image:image>
   </url>
 </urlset>
-

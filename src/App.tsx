@@ -80,6 +80,15 @@ function RouterShell() {
   useEffect(() => {
     const isAdminRoute = path === '/admin' || path === '/admin/login';
     document.documentElement.classList.toggle('is-admin-route', isAdminRoute);
+    const robotsContent = isAdminRoute
+      ? 'noindex, nofollow'
+      : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+    for (const name of ['robots', 'googlebot']) {
+      const meta = document.querySelector(`meta[name="${name}"]`);
+      if (meta) {
+        meta.setAttribute('content', robotsContent);
+      }
+    }
     if (isAdminRoute) {
       document.body.classList.remove('is-preloading');
       document.title =
@@ -88,7 +97,7 @@ function RouterShell() {
           : 'Admin Studio — Mohan Rathod';
       window.__mohanPortfolioBridge?.setPaused(true);
     } else {
-      document.title = 'Mohan Rathod — AI & ML Engineer · Full-Stack Portfolio';
+      document.title = 'Mohan Rathod — AI/ML Engineer & Full-Stack Developer | SIT Tumkur';
       window.__mohanPortfolioBridge?.setPaused(false);
     }
   }, [path]);

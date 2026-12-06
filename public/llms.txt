@@ -1,0 +1,22 @@
+# Mohan Rathod — AI/ML Engineer & Full-Stack Developer
+
+> Official portfolio of Mohan Rathod, B.E. Computer Science & Engineering (AI & ML) student at Siddaganga Institute of Technology (SIT), Tumkur, Karnataka, India.
+
+- Website: https://mohan-rathod.vercel.app/
+- Email: mohanrathod7486@gmail.com
+- GitHub: https://github.com/mohan-rathod-git
+- LinkedIn: https://www.linkedin.com/in/-mohanrathod/
+- YouTube: https://www.youtube.com/@MOHANRATHOD555
+
+## Core Focus & Skills
+- **Machine Learning & Vision**: Python, PyTorch, TensorFlow, ONNX Runtime, OpenCV, LangChain, FAISS, Retrieval-Augmented Generation (RAG)
+- **Full-Stack & Systems**: TypeScript, React, FastAPI, Node.js, Firebase, Vite
+- **Languages**: English, Kannada, Hindi
+
+## Selected Projects
+- [NeuralSight Edge Vision](https://github.com/mohan-rathod-git/neuralsight): Real-time multi-object detection and pose estimation pipeline quantized with ONNX Runtime for sub-25ms campus robotics telemetry.
+- [KisanRAG Advisory](https://github.com/mohan-rathod-git/kisanrag): Multilingual retrieval-augmented crop advisory engine indexing agronomy bulletins in Kannada, Hindi, and English via hybrid vector search.
+- [PulseGrad Profiler](https://github.com/mohan-rathod-git/pulsegrad): Terminal-first monitor streaming GPU memory, gradient norms, and epoch loss curves across PyTorch runs.
+- [DocuScribe Math OCR](https://github.com/mohan-rathod-git/docuscribe): Handwritten lecture note and whiteboard equation parser translating camera captures into structured Markdown and LaTeX.
+- [CampusGrid SIT Hub](https://github.com/mohan-rathod-git/campusgrid): Peer study resource archive, lab scheduling matrix, and exam prep repository built for CSE & AIML cohorts at SIT Tumkur.
+- [DotMatrix UI Engine](https://github.com/mohan-rathod-git/dotmatrix-ui): Zero-dependency ASCII & canvas dot-field renderer exploring Sobel edge quantization and 60fps spring particle physics.
