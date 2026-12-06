@@ -38,15 +38,48 @@ service cloud.firestore {
       );
     }
 
+    function isSafeSingleLine(val, minLen, maxLen) {
+      return val is string
+        && val.size() >= minLen
+        && val.size() <= maxLen
+        && val.matches('^[^<>;\'"`\\\\{}\\[\\]$=\\r\\n]*$');
+    }
+
+    function isSafeMultiLine(val, minLen, maxLen) {
+      return val is string
+        && val.size() >= minLen
+        && val.size() <= maxLen
+        && val.matches('^(?s)[^<>;\'"`\\\\{}\\[\\]$=]*$');
+    }
+
+    function isValidEmailStr(val) {
+      return val is string
+        && val.size() >= 3
+        && val.size() <= 160
+        && val.matches('^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidFormspreeId(val) {
+      return val is string
+        && val.size() <= 80
+        && val.matches('^[a-zA-Z0-9_\\-]*$');
+    }
+
     function isSafeHttpOrEmpty(val, maxLen) {
-      return val is string && val.size() <= maxLen && (val == '' || val.matches('^https?://.*'));
+      return val is string
+        && val.size() <= maxLen
+        && (val == '' || val.matches('^https?://[^\\s<>"\';`{}\\[\\]\\\\]+$'));
     }
 
     function isSafePhotoUrl(val) {
       return val is string
         && val.size() >= 1
         && val.size() <= 260000
-        && val.matches('^(https?://|/assets/|data:image/(jpeg|jpg|png|webp);base64,).*');
+        && (
+          val.matches('^https?://[^\\s<>"\';`{}\\[\\]\\\\]+$') ||
+          val.matches('^/assets/[a-zA-Z0-9_./\\-]+$') ||
+          val.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        );
     }
 
     function isValidProfile(p) {
@@ -59,19 +92,21 @@ service cloud.firestore {
           'fullName', 'kicker', 'role', 'tagline', 'availability', 'location',
           'idRole', 'idCode', 'institution', 'idDegree', 'idCampus', 'idValidity', 'idAccess', 'metrics'
         ])
-        && p.fullName is string && p.fullName.size() >= 1 && p.fullName.size() <= 80
-        && p.kicker is string && p.kicker.size() <= 160
-        && p.role is string && p.role.size() >= 1 && p.role.size() <= 140
-        && p.tagline is string && p.tagline.size() <= 500
-        && p.availability is string && p.availability.size() <= 80
-        && p.location is string && p.location.size() <= 80
-        && p.idRole is string && p.idRole.size() <= 80
-        && p.idCode is string && p.idCode.size() <= 40
-        && p.institution is string && p.institution.size() <= 100
-        && p.idDegree is string && p.idDegree.size() <= 100
-        && p.idCampus is string && p.idCampus.size() <= 100
-        && p.idValidity is string && p.idValidity.size() <= 60
-        && p.idAccess is string && p.idAccess.size() <= 60
+        && isSafeSingleLine(p.fullName, 1, 80)
+        && p.fullName.matches('^[^0-9]+$')
+        && isSafeSingleLine(p.kicker, 0, 160)
+        && isSafeSingleLine(p.role, 1, 140)
+        && isSafeSingleLine(p.tagline, 0, 500)
+        && isSafeSingleLine(p.availability, 0, 80)
+        && isSafeSingleLine(p.location, 0, 80)
+        && (p.location == '' || p.location.matches('^[^0-9]+$'))
+        && isSafeSingleLine(p.idRole, 0, 80)
+        && p.idCode is string && p.idCode.size() <= 40 && p.idCode.matches('^[a-zA-Z0-9 /_\\-]*$')
+        && isSafeSingleLine(p.institution, 0, 100)
+        && isSafeSingleLine(p.idDegree, 0, 100)
+        && isSafeSingleLine(p.idCampus, 0, 100)
+        && p.idValidity is string && p.idValidity.size() <= 60 && p.idValidity.matches('^[a-zA-Z0-9 \\-—–/]*$')
+        && isSafeSingleLine(p.idAccess, 0, 60)
         && p.metrics is list && p.metrics.size() >= 1 && p.metrics.size() <= 4
         && p.metrics[0] is map;
     }
@@ -80,17 +115,17 @@ service cloud.firestore {
       return w is map
         && w.keys().hasAll(['kicker', 'title'])
         && w.keys().hasOnly(['kicker', 'title'])
-        && w.kicker is string && w.kicker.size() <= 80
-        && w.title is string && w.title.size() >= 1 && w.title.size() <= 140;
+        && isSafeSingleLine(w.kicker, 0, 80)
+        && isSafeSingleLine(w.title, 1, 140);
     }
 
     function isValidTimelineSection(t) {
       return t is map
         && t.keys().hasAll(['kicker', 'title', 'subtitle'])
         && t.keys().hasOnly(['kicker', 'title', 'subtitle'])
-        && t.kicker is string && t.kicker.size() <= 80
-        && t.title is string && t.title.size() >= 1 && t.title.size() <= 140
-        && t.subtitle is string && t.subtitle.size() <= 400;
+        && isSafeSingleLine(t.kicker, 0, 80)
+        && isSafeSingleLine(t.title, 1, 140)
+        && isSafeSingleLine(t.subtitle, 0, 400);
     }
 
     function isValidAbout(a) {
@@ -103,19 +138,21 @@ service cloud.firestore {
           'kicker', 'title', 'subtitle', 'paragraphs', 'details',
           'mlSkillsTitle', 'mlSkills', 'systemsSkillsTitle', 'systemsSkills'
         ])
-        && a.kicker is string && a.kicker.size() <= 80
-        && a.title is string && a.title.size() >= 1 && a.title.size() <= 160
-        && a.subtitle is string && a.subtitle.size() <= 400
+        && isSafeSingleLine(a.kicker, 0, 80)
+        && isSafeSingleLine(a.title, 1, 160)
+        && isSafeSingleLine(a.subtitle, 0, 400)
         && a.paragraphs is list && a.paragraphs.size() >= 1 && a.paragraphs.size() <= 6
-        && a.paragraphs[0] is string && a.paragraphs[0].size() <= 1200
+        && isSafeMultiLine(a.paragraphs[0], 0, 1200)
         && a.details is list && a.details.size() >= 1 && a.details.size() <= 6
         && a.details[0] is map
-        && a.mlSkillsTitle is string && a.mlSkillsTitle.size() >= 1 && a.mlSkillsTitle.size() <= 80
+        && isSafeSingleLine(a.mlSkillsTitle, 1, 80)
         && a.mlSkills is list && a.mlSkills.size() >= 1 && a.mlSkills.size() <= 12
         && a.mlSkills[0] is map
-        && a.systemsSkillsTitle is string && a.systemsSkillsTitle.size() >= 1 && a.systemsSkillsTitle.size() <= 80
+        && a.mlSkills[0].pct is int && a.mlSkills[0].pct >= 0 && a.mlSkills[0].pct <= 100
+        && isSafeSingleLine(a.systemsSkillsTitle, 1, 80)
         && a.systemsSkills is list && a.systemsSkills.size() >= 1 && a.systemsSkills.size() <= 12
-        && a.systemsSkills[0] is map;
+        && a.systemsSkills[0] is map
+        && a.systemsSkills[0].pct is int && a.systemsSkills[0].pct >= 0 && a.systemsSkills[0].pct <= 100;
     }
 
     function isValidContact(c) {
@@ -126,24 +163,24 @@ service cloud.firestore {
         && c.keys().hasOnly([
           'kicker', 'title', 'subtitle', 'email', 'githubUrl', 'linkedinUrl', 'youtubeUrl', 'portfolioUrl', 'formspreeId'
         ])
-        && c.kicker is string && c.kicker.size() <= 80
-        && c.title is string && c.title.size() >= 1 && c.title.size() <= 140
-        && c.subtitle is string && c.subtitle.size() <= 400
-        && c.email is string && c.email.size() >= 3 && c.email.size() <= 160
+        && isSafeSingleLine(c.kicker, 0, 80)
+        && isSafeSingleLine(c.title, 1, 140)
+        && isSafeSingleLine(c.subtitle, 0, 400)
+        && isValidEmailStr(c.email)
         && isSafeHttpOrEmpty(c.githubUrl, 240)
         && isSafeHttpOrEmpty(c.linkedinUrl, 240)
         && isSafeHttpOrEmpty(c.youtubeUrl, 240)
         && isSafeHttpOrEmpty(c.portfolioUrl, 240)
-        && c.formspreeId is string && c.formspreeId.size() <= 80;
+        && isValidFormspreeId(c.formspreeId);
     }
 
     function isValidResume(r) {
       return r is map
         && r.keys().hasAll(['tagline', 'availability', 'bioSummary'])
         && r.keys().hasOnly(['tagline', 'availability', 'bioSummary'])
-        && r.tagline is string && r.tagline.size() <= 240
-        && r.availability is string && r.availability.size() <= 240
-        && r.bioSummary is string && r.bioSummary.size() <= 1200;
+        && isSafeSingleLine(r.tagline, 0, 240)
+        && isSafeSingleLine(r.availability, 0, 240)
+        && isSafeMultiLine(r.bioSummary, 0, 1200);
     }
 
     function isValidPortfolioDoc(data, docId) {
@@ -168,7 +205,12 @@ service cloud.firestore {
         && isValidWorkSection(data.workSection)
         && isValidAbout(data.about)
         && data.projects is list && data.projects.size() <= 16
-        && (data.projects.size() == 0 || data.projects[0] is map)
+        && (data.projects.size() == 0 || (
+          data.projects[0] is map
+          && data.projects[0].category in ['aiml', 'systems']
+          && data.projects[0].span in ['span-2', 'span-3', 'span-4']
+          && isSafeHttpOrEmpty(data.projects[0].link, 240)
+        ))
         && isValidTimelineSection(data.timelineSection)
         && data.timeline is list && data.timeline.size() <= 12
         && (data.timeline.size() == 0 || data.timeline[0] is map)

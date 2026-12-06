@@ -1,5 +1,6 @@
 import { doc, getDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
+import { validatePortfolioPayload } from './inputSanitizers';
 import {
   DEFAULT_PORTFOLIO_DATA,
   DEFAULT_PORTRAIT_SRC,
@@ -93,8 +94,16 @@ export async function saveDraftPortfolio(
   draftData: PortfolioData,
   draftPhotoUrl: string
 ): Promise<void> {
+  const preCheck = validatePortfolioPayload(draftData, draftPhotoUrl);
+  if (preCheck) {
+    throw new Error(preCheck);
+  }
   const cleanData = normalizePortfolioData(draftData);
   const cleanPhoto = sanitizePhotoUrl(draftPhotoUrl);
+  const postCheck = validatePortfolioPayload(cleanData, cleanPhoto);
+  if (postCheck) {
+    throw new Error(postCheck);
+  }
 
   const draftRef = doc(db, 'portfolio', 'draft');
   const mediaRef = doc(db, 'portfolio_media', 'draft_portrait');
@@ -148,8 +157,16 @@ export async function publishPortfolio(
   draftData: PortfolioData,
   draftPhotoUrl: string
 ): Promise<void> {
+  const preCheck = validatePortfolioPayload(draftData, draftPhotoUrl);
+  if (preCheck) {
+    throw new Error(preCheck);
+  }
   const cleanData = normalizePortfolioData(draftData);
   const cleanPhoto = sanitizePhotoUrl(draftPhotoUrl);
+  const postCheck = validatePortfolioPayload(cleanData, cleanPhoto);
+  if (postCheck) {
+    throw new Error(postCheck);
+  }
 
   const draftRef = doc(db, 'portfolio', 'draft');
   const pubRef = doc(db, 'portfolio', 'published');

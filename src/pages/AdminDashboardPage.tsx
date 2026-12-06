@@ -14,6 +14,21 @@ import {
 } from 'lucide-react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import {
+  guardDigitsKeyDown,
+  sanitizeDateRange,
+  sanitizeEmailChars,
+  sanitizeFormspreeId,
+  sanitizeHeadingOrLabel,
+  sanitizeIdCode,
+  sanitizeLocationText,
+  sanitizePercentageInt,
+  sanitizePersonName,
+  sanitizeProseText,
+  sanitizeTechText,
+  sanitizeUrlChars,
+  validatePortfolioPayload
+} from '../lib/inputSanitizers';
+import {
   compressPortraitImage,
   fetchDraftPortfolio,
   publishPortfolio,
@@ -24,9 +39,7 @@ import {
   DEFAULT_PORTRAIT_SRC,
   OWNER_EMAIL,
   sanitizePhotoUrl,
-  type PortfolioData,
-  type PortfolioProject,
-  type TimelineItem
+  type PortfolioData
 } from '../types/portfolio';
 
 interface AdminDashboardPageProps {
@@ -115,6 +128,11 @@ export function AdminDashboardPage({
 
   const handleSaveDraft = async () => {
     if (!user || !isVerifiedOwner || saving || publishing) return;
+    const validationErr = validatePortfolioPayload(draft, photoUrl);
+    if (validationErr) {
+      setStatusMsg({ kind: 'err', text: validationErr });
+      return;
+    }
     setSaving(true);
     setStatusMsg(null);
     try {
@@ -139,6 +157,11 @@ export function AdminDashboardPage({
 
   const handlePublish = async () => {
     if (!user || !isVerifiedOwner || saving || publishing) return;
+    const validationErr = validatePortfolioPayload(draft, photoUrl);
+    if (validationErr) {
+      setStatusMsg({ kind: 'err', text: validationErr });
+      return;
+    }
     setPublishing(true);
     setStatusMsg(null);
     try {
@@ -322,7 +345,7 @@ export function AdminDashboardPage({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="admin-label">Display Name</label>
+                        <label className="admin-label">Display Name (Letters Only)</label>
                         <input
                           className="admin-input"
                           maxLength={80}
@@ -330,7 +353,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, fullName: e.target.value }
+                              profile: { ...d.profile, fullName: sanitizePersonName(e.target.value, 80) }
                             }))
                           }
                         />
@@ -344,7 +367,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, role: e.target.value }
+                              profile: { ...d.profile, role: sanitizeHeadingOrLabel(e.target.value, 140) }
                             }))
                           }
                         />
@@ -360,7 +383,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            profile: { ...d.profile, kicker: e.target.value }
+                            profile: { ...d.profile, kicker: sanitizeHeadingOrLabel(e.target.value, 160) }
                           }))
                         }
                       />
@@ -376,7 +399,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            profile: { ...d.profile, tagline: e.target.value }
+                            profile: { ...d.profile, tagline: sanitizeProseText(e.target.value, 500) }
                           }))
                         }
                       />
@@ -392,13 +415,16 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, availability: e.target.value }
+                              profile: {
+                                ...d.profile,
+                                availability: sanitizeHeadingOrLabel(e.target.value, 80)
+                              }
                             }))
                           }
                         />
                       </div>
                       <div>
-                        <label className="admin-label">Location</label>
+                        <label className="admin-label">Location (Letters Only)</label>
                         <input
                           className="admin-input"
                           maxLength={80}
@@ -406,7 +432,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, location: e.target.value }
+                              profile: { ...d.profile, location: sanitizeLocationText(e.target.value, 80) }
                             }))
                           }
                         />
@@ -428,7 +454,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, idRole: e.target.value }
+                              profile: { ...d.profile, idRole: sanitizeHeadingOrLabel(e.target.value, 80) }
                             }))
                           }
                         />
@@ -442,7 +468,10 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, institution: e.target.value }
+                              profile: {
+                                ...d.profile,
+                                institution: sanitizeHeadingOrLabel(e.target.value, 100)
+                              }
                             }))
                           }
                         />
@@ -456,7 +485,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, idCode: e.target.value }
+                              profile: { ...d.profile, idCode: sanitizeIdCode(e.target.value, 40) }
                             }))
                           }
                         />
@@ -470,7 +499,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, idDegree: e.target.value }
+                              profile: { ...d.profile, idDegree: sanitizeHeadingOrLabel(e.target.value, 100) }
                             }))
                           }
                         />
@@ -484,7 +513,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              profile: { ...d.profile, idCampus: e.target.value }
+                              profile: { ...d.profile, idCampus: sanitizeHeadingOrLabel(e.target.value, 100) }
                             }))
                           }
                         />
@@ -499,7 +528,7 @@ export function AdminDashboardPage({
                             onChange={(e) =>
                               updateDraft((d) => ({
                                 ...d,
-                                profile: { ...d.profile, idValidity: e.target.value }
+                                profile: { ...d.profile, idValidity: sanitizeDateRange(e.target.value, 60) }
                               }))
                             }
                           />
@@ -510,7 +539,10 @@ export function AdminDashboardPage({
                             onChange={(e) =>
                               updateDraft((d) => ({
                                 ...d,
-                                profile: { ...d.profile, idAccess: e.target.value }
+                                profile: {
+                                  ...d.profile,
+                                  idAccess: sanitizeHeadingOrLabel(e.target.value, 60)
+                                }
                               }))
                             }
                           />
@@ -534,7 +566,7 @@ export function AdminDashboardPage({
                             onChange={(e) =>
                               updateDraft((d) => {
                                 const next = [...d.profile.metrics];
-                                next[idx] = { ...next[idx], label: e.target.value };
+                                next[idx] = { ...next[idx], label: sanitizeHeadingOrLabel(e.target.value, 48) };
                                 return { ...d, profile: { ...d.profile, metrics: next } };
                               })
                             }
@@ -548,7 +580,7 @@ export function AdminDashboardPage({
                               onChange={(e) =>
                                 updateDraft((d) => {
                                   const next = [...d.profile.metrics];
-                                  next[idx] = { ...next[idx], value: e.target.value };
+                                  next[idx] = { ...next[idx], value: sanitizeHeadingOrLabel(e.target.value, 80) };
                                   return { ...d, profile: { ...d.profile, metrics: next } };
                                 })
                               }
@@ -631,6 +663,8 @@ export function AdminDashboardPage({
                       <label className="admin-label">Or HTTPS / Asset Photo URL</label>
                       <input
                         className="admin-input"
+                        type="url"
+                        maxLength={240}
                         value={photoUrl.startsWith('data:image/') ? '' : photoUrl}
                         placeholder={
                           photoUrl.startsWith('data:image/')
@@ -638,7 +672,7 @@ export function AdminDashboardPage({
                             : 'https://...'
                         }
                         onChange={(e) => {
-                          setPhotoUrl(e.target.value);
+                          setPhotoUrl(sanitizeUrlChars(e.target.value, 240));
                           setDirty(true);
                         }}
                       />
@@ -667,7 +701,10 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            workSection: { ...d.workSection, kicker: e.target.value }
+                            workSection: {
+                              ...d.workSection,
+                              kicker: sanitizeHeadingOrLabel(e.target.value, 80)
+                            }
                           }))
                         }
                       />
@@ -681,7 +718,10 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            workSection: { ...d.workSection, title: e.target.value }
+                            workSection: {
+                              ...d.workSection,
+                              title: sanitizeHeadingOrLabel(e.target.value, 140)
+                            }
                           }))
                         }
                       />
@@ -785,7 +825,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.projects];
-                              arr[idx] = { ...arr[idx], title: e.target.value };
+                              arr[idx] = { ...arr[idx], title: sanitizeHeadingOrLabel(e.target.value, 120) };
                               return { ...d, projects: arr };
                             })
                           }
@@ -800,7 +840,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.projects];
-                              arr[idx] = { ...arr[idx], meta: e.target.value };
+                              arr[idx] = { ...arr[idx], meta: sanitizeHeadingOrLabel(e.target.value, 96) };
                               return { ...d, projects: arr };
                             })
                           }
@@ -816,7 +856,7 @@ export function AdminDashboardPage({
                               const arr = [...d.projects];
                               arr[idx] = {
                                 ...arr[idx],
-                                category: e.target.value as PortfolioProject['category']
+                                category: e.target.value === 'systems' ? 'systems' : 'aiml'
                               };
                               return { ...d, projects: arr };
                             })
@@ -834,9 +874,13 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.projects];
+                              const nextSpan =
+                                e.target.value === 'span-2' || e.target.value === 'span-4'
+                                  ? e.target.value
+                                  : 'span-3';
                               arr[idx] = {
                                 ...arr[idx],
-                                span: e.target.value as PortfolioProject['span']
+                                span: nextSpan
                               };
                               return { ...d, projects: arr };
                             })
@@ -859,7 +903,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => {
                             const arr = [...d.projects];
-                            arr[idx] = { ...arr[idx], desc: e.target.value };
+                            arr[idx] = { ...arr[idx], desc: sanitizeProseText(e.target.value, 500) };
                             return { ...d, projects: arr };
                           })
                         }
@@ -876,7 +920,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.projects];
-                              arr[idx] = { ...arr[idx], stack: e.target.value };
+                              arr[idx] = { ...arr[idx], stack: sanitizeTechText(e.target.value, 180) };
                               return { ...d, projects: arr };
                             })
                           }
@@ -886,12 +930,13 @@ export function AdminDashboardPage({
                         <label className="admin-label">Repository / Live URL</label>
                         <input
                           className="admin-input"
+                          type="url"
                           maxLength={240}
                           value={proj.link}
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.projects];
-                              arr[idx] = { ...arr[idx], link: e.target.value };
+                              arr[idx] = { ...arr[idx], link: sanitizeUrlChars(e.target.value, 240) };
                               return { ...d, projects: arr };
                             })
                           }
@@ -904,13 +949,17 @@ export function AdminDashboardPage({
                       <textarea
                         className="admin-textarea"
                         rows={3}
+                        maxLength={1800}
                         value={proj.highlights.join('\n')}
                         onChange={(e) =>
                           updateDraft((d) => {
                             const arr = [...d.projects];
                             arr[idx] = {
                               ...arr[idx],
-                              highlights: e.target.value.split('\n').slice(0, 6)
+                              highlights: e.target.value
+                                .split('\n')
+                                .slice(0, 6)
+                                .map((line) => sanitizeProseText(line, 300))
                             };
                             return { ...d, projects: arr };
                           })
@@ -941,7 +990,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            about: { ...d.about, kicker: e.target.value }
+                            about: { ...d.about, kicker: sanitizeHeadingOrLabel(e.target.value, 80) }
                           }))
                         }
                       />
@@ -955,7 +1004,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            about: { ...d.about, title: e.target.value }
+                            about: { ...d.about, title: sanitizeHeadingOrLabel(e.target.value, 160) }
                           }))
                         }
                       />
@@ -971,7 +1020,7 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          about: { ...d.about, subtitle: e.target.value }
+                          about: { ...d.about, subtitle: sanitizeProseText(e.target.value, 400) }
                         }))
                       }
                     />
@@ -1008,7 +1057,7 @@ export function AdminDashboardPage({
                             onChange={(e) =>
                               updateDraft((d) => {
                                 const next = [...d.about.paragraphs];
-                                next[idx] = e.target.value;
+                                next[idx] = sanitizeProseText(e.target.value, 1200, true);
                                 return { ...d, about: { ...d.about, paragraphs: next } };
                               })
                             }
@@ -1092,7 +1141,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const next = [...d.about.details];
-                              next[idx] = { ...next[idx], label: e.target.value };
+                              next[idx] = { ...next[idx], label: sanitizeHeadingOrLabel(e.target.value, 48) };
                               return { ...d, about: { ...d.about, details: next } };
                             })
                           }
@@ -1104,7 +1153,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const next = [...d.about.details];
-                              next[idx] = { ...next[idx], value: e.target.value };
+                              next[idx] = { ...next[idx], value: sanitizeProseText(e.target.value, 140) };
                               return { ...d, about: { ...d.about, details: next } };
                             })
                           }
@@ -1173,7 +1222,10 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => ({
                               ...d,
-                              about: { ...d.about, [titleField]: e.target.value }
+                              about: {
+                                ...d.about,
+                                [titleField]: sanitizeHeadingOrLabel(e.target.value, 80)
+                              }
                             }))
                           }
                         />
@@ -1194,24 +1246,26 @@ export function AdminDashboardPage({
                                   onChange={(e) =>
                                     updateDraft((d) => {
                                       const next = [...d.about[field]];
-                                      next[idx] = { ...next[idx], name: e.target.value };
+                                      next[idx] = { ...next[idx], name: sanitizeTechText(e.target.value, 80) };
                                       return { ...d, about: { ...d.about, [field]: next } };
                                     })
                                   }
                                 />
                                 <input
-                                  type="number"
-                                  min={0}
-                                  max={100}
-                                  aria-label="Skill proficiency percentage"
+                                  type="text"
+                                  inputMode="numeric"
+                                  pattern="[0-9]*"
+                                  maxLength={3}
+                                  aria-label="Skill proficiency percentage (0 to 100 digits only)"
                                   className="admin-input w-[76px] text-right tabular-nums"
-                                  value={sk.pct}
+                                  value={String(sk.pct)}
+                                  onKeyDown={guardDigitsKeyDown}
                                   onChange={(e) =>
                                     updateDraft((d) => {
                                       const next = [...d.about[field]];
                                       next[idx] = {
                                         ...next[idx],
-                                        pct: Math.max(0, Math.min(100, Number(e.target.value) || 0))
+                                        pct: sanitizePercentageInt(e.target.value)
                                       };
                                       return { ...d, about: { ...d.about, [field]: next } };
                                     })
@@ -1303,7 +1357,10 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            timelineSection: { ...d.timelineSection, kicker: e.target.value }
+                            timelineSection: {
+                              ...d.timelineSection,
+                              kicker: sanitizeHeadingOrLabel(e.target.value, 80)
+                            }
                           }))
                         }
                       />
@@ -1317,7 +1374,10 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            timelineSection: { ...d.timelineSection, title: e.target.value }
+                            timelineSection: {
+                              ...d.timelineSection,
+                              title: sanitizeHeadingOrLabel(e.target.value, 140)
+                            }
                           }))
                         }
                       />
@@ -1333,7 +1393,10 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          timelineSection: { ...d.timelineSection, subtitle: e.target.value }
+                          timelineSection: {
+                            ...d.timelineSection,
+                            subtitle: sanitizeProseText(e.target.value, 400)
+                          }
                         }))
                       }
                     />
@@ -1429,7 +1492,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.timeline];
-                              arr[idx] = { ...arr[idx], date: e.target.value };
+                              arr[idx] = { ...arr[idx], date: sanitizeDateRange(e.target.value, 48) };
                               return { ...d, timeline: arr };
                             })
                           }
@@ -1443,9 +1506,12 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.timeline];
+                              const nextNode = ['●', '◎', '○', '·'].includes(e.target.value)
+                                ? e.target.value
+                                : '●';
                               arr[idx] = {
                                 ...arr[idx],
-                                node: e.target.value as TimelineItem['node']
+                                node: nextNode
                               };
                               return { ...d, timeline: arr };
                             })
@@ -1466,7 +1532,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.timeline];
-                              arr[idx] = { ...arr[idx], role: e.target.value };
+                              arr[idx] = { ...arr[idx], role: sanitizeHeadingOrLabel(e.target.value, 120) };
                               return { ...d, timeline: arr };
                             })
                           }
@@ -1481,7 +1547,7 @@ export function AdminDashboardPage({
                           onChange={(e) =>
                             updateDraft((d) => {
                               const arr = [...d.timeline];
-                              arr[idx] = { ...arr[idx], org: e.target.value };
+                              arr[idx] = { ...arr[idx], org: sanitizeHeadingOrLabel(e.target.value, 140) };
                               return { ...d, timeline: arr };
                             })
                           }
@@ -1499,7 +1565,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => {
                             const arr = [...d.timeline];
-                            arr[idx] = { ...arr[idx], desc: e.target.value };
+                            arr[idx] = { ...arr[idx], desc: sanitizeProseText(e.target.value, 500) };
                             return { ...d, timeline: arr };
                           })
                         }
@@ -1529,7 +1595,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            contact: { ...d.contact, kicker: e.target.value }
+                            contact: { ...d.contact, kicker: sanitizeHeadingOrLabel(e.target.value, 80) }
                           }))
                         }
                       />
@@ -1543,7 +1609,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            contact: { ...d.contact, title: e.target.value }
+                            contact: { ...d.contact, title: sanitizeHeadingOrLabel(e.target.value, 140) }
                           }))
                         }
                       />
@@ -1559,7 +1625,7 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          contact: { ...d.contact, subtitle: e.target.value }
+                          contact: { ...d.contact, subtitle: sanitizeProseText(e.target.value, 400) }
                         }))
                       }
                     />
@@ -1569,12 +1635,13 @@ export function AdminDashboardPage({
                       <label className="admin-label">Public Email &amp; Form Inbox</label>
                       <input
                         className="admin-input"
+                        type="email"
                         maxLength={160}
                         value={draft.contact.email}
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            contact: { ...d.contact, email: e.target.value }
+                            contact: { ...d.contact, email: sanitizeEmailChars(e.target.value, 160) }
                           }))
                         }
                       />
@@ -1588,7 +1655,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            contact: { ...d.contact, formspreeId: e.target.value }
+                            contact: { ...d.contact, formspreeId: sanitizeFormspreeId(e.target.value, 80) }
                           }))
                         }
                       />
@@ -1601,12 +1668,13 @@ export function AdminDashboardPage({
                     <label className="admin-label">GitHub URL</label>
                     <input
                       className="admin-input"
+                      type="url"
                       maxLength={240}
                       value={draft.contact.githubUrl}
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          contact: { ...d.contact, githubUrl: e.target.value }
+                          contact: { ...d.contact, githubUrl: sanitizeUrlChars(e.target.value, 240) }
                         }))
                       }
                     />
@@ -1615,12 +1683,13 @@ export function AdminDashboardPage({
                     <label className="admin-label">LinkedIn URL</label>
                     <input
                       className="admin-input"
+                      type="url"
                       maxLength={240}
                       value={draft.contact.linkedinUrl}
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          contact: { ...d.contact, linkedinUrl: e.target.value }
+                          contact: { ...d.contact, linkedinUrl: sanitizeUrlChars(e.target.value, 240) }
                         }))
                       }
                     />
@@ -1630,12 +1699,13 @@ export function AdminDashboardPage({
                       <label className="admin-label">YouTube URL</label>
                       <input
                         className="admin-input"
+                        type="url"
                         maxLength={240}
                         value={draft.contact.youtubeUrl}
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            contact: { ...d.contact, youtubeUrl: e.target.value }
+                            contact: { ...d.contact, youtubeUrl: sanitizeUrlChars(e.target.value, 240) }
                           }))
                         }
                       />
@@ -1644,12 +1714,13 @@ export function AdminDashboardPage({
                       <label className="admin-label">Portfolio Canonical URL</label>
                       <input
                         className="admin-input"
+                        type="url"
                         maxLength={240}
                         value={draft.contact.portfolioUrl}
                         onChange={(e) =>
                           updateDraft((d) => ({
                             ...d,
-                            contact: { ...d.contact, portfolioUrl: e.target.value }
+                            contact: { ...d.contact, portfolioUrl: sanitizeUrlChars(e.target.value, 240) }
                           }))
                         }
                       />
@@ -1670,7 +1741,7 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          resume: { ...d.resume, tagline: e.target.value }
+                          resume: { ...d.resume, tagline: sanitizeProseText(e.target.value, 240) }
                         }))
                       }
                     />
@@ -1684,7 +1755,7 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          resume: { ...d.resume, availability: e.target.value }
+                          resume: { ...d.resume, availability: sanitizeProseText(e.target.value, 240) }
                         }))
                       }
                     />
@@ -1699,7 +1770,7 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         updateDraft((d) => ({
                           ...d,
-                          resume: { ...d.resume, bioSummary: e.target.value }
+                          resume: { ...d.resume, bioSummary: sanitizeProseText(e.target.value, 1200, true) }
                         }))
                       }
                     />

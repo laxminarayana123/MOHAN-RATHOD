@@ -3368,7 +3368,8 @@
                   id="cf-name"
                   name="name"
                   type="text"
-                  placeholder="your name_"
+                  maxlength="80"
+                  placeholder="your name (letters only)_"
                   autocomplete="name"
                   required
                 />
@@ -3381,6 +3382,7 @@
                   id="cf-email"
                   name="email"
                   type="email"
+                  maxlength="160"
                   placeholder="you@domain.com_"
                   autocomplete="email"
                   required
@@ -3394,6 +3396,7 @@
                   id="cf-msg"
                   name="message"
                   rows="5"
+                  maxlength="1500"
                   placeholder="what's on your mind_"
                   required
                 ></textarea>
@@ -3528,6 +3531,7 @@
           id="terminal-input"
           class="terminal-input"
           type="text"
+          maxlength="24"
           autocomplete="off"
           spellcheck="false"
           placeholder="type a command (help, about, projects, fetch, theme, rain)..."
@@ -3711,7 +3715,7 @@
           title: 'PulseGrad Profiler',
           desc: 'Minimal terminal-first training telemetry monitor visualizing GPU VRAM pressure, gradient norms, and learning-rate schedules in real time.',
           highlights: [
-            'Hooks directly into PyTorch training loops with < 0.8% step overhead.',
+            'Hooks directly into PyTorch training loops with sub-0.8% step overhead.',
             'Streams compressed metrics over WebSockets to an ASCII sparkline dashboard.',
             'Flags vanishing or exploding layer gradients automatically with checkpoint alerts.'
           ],
@@ -5065,14 +5069,64 @@
 
         if (!form) return;
 
+        function sanitizeCfName(val) {
+          return String(val || '')
+            .replace(/[\u0000-\u001F\u007F]/g, '')
+            .replace(/[^\p{L}\s.\-]/gu, '')
+            .slice(0, 80);
+        }
+
+        function sanitizeCfEmail(val) {
+          return String(val || '')
+            .replace(/[\u0000-\u001F\u007F]/g, '')
+            .replace(/[^a-zA-Z0-9._%+\-@]/g, '')
+            .slice(0, 160);
+        }
+
+        function sanitizeCfMsg(val) {
+          return String(val || '')
+            .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+            .replace(/[<>;'"`\\{}\[\]$=^|~]/g, '')
+            .slice(0, 1500);
+        }
+
+        function hasSuspiciousInput(val) {
+          if (typeof val !== 'string' || !val) return false;
+          return [
+            /(--|\/\*|\*\/)/,
+            /(\$\{|\{\{|\}\})/,
+            /<\s*\/?\s*(script|iframe|object|embed|svg|img)/i,
+            /\b(javascript|vbscript)\s*:/i,
+            /\b(union\s+(all\s+)?select|select\s+.+\s+from|insert\s+into|delete\s+from|drop\s+(table|database)|alter\s+table)\b/i
+          ].some((re) => re.test(val));
+        }
+
+        function isValidCfEmail(val) {
+          const s = String(val || '').trim();
+          if (!s || s.length > 160 || s.includes('..')) return false;
+          return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(s);
+        }
+
         function clearErr(field, errEl) {
           field.classList.remove('invalid');
           errEl.textContent = '';
         }
 
-        fName.addEventListener('input', () => clearErr(fName, errName));
-        fEmail.addEventListener('input', () => clearErr(fEmail, errEmail));
-        fMsg.addEventListener('input', () => clearErr(fMsg, errMsg));
+        fName.addEventListener('input', () => {
+          const clean = sanitizeCfName(fName.value);
+          if (fName.value !== clean) fName.value = clean;
+          clearErr(fName, errName);
+        });
+        fEmail.addEventListener('input', () => {
+          const clean = sanitizeCfEmail(fEmail.value);
+          if (fEmail.value !== clean) fEmail.value = clean;
+          clearErr(fEmail, errEmail);
+        });
+        fMsg.addEventListener('input', () => {
+          const clean = sanitizeCfMsg(fMsg.value);
+          if (fMsg.value !== clean) fMsg.value = clean;
+          clearErr(fMsg, errMsg);
+        });
 
         function setErr(field, errEl, msg) {
           field.classList.add('invalid');
@@ -5081,16 +5135,26 @@
 
         function validate() {
           let ok = true;
-          if (!fName.value.trim()) {
-            setErr(fName, errName, '▸ name required');
+          const cleanName = sanitizeCfName(fName.value).trim();
+          const cleanEmail = sanitizeCfEmail(fEmail.value).trim();
+          const cleanMsg = sanitizeCfMsg(fMsg.value).trim();
+          fName.value = cleanName;
+          fEmail.value = cleanEmail;
+          fMsg.value = cleanMsg;
+
+          if (!cleanName || cleanName.length < 2) {
+            setErr(fName, errName, '▸ name required (letters only, min 2 chars)');
             ok = false;
           }
-          if (!fEmail.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value)) {
+          if (!isValidCfEmail(cleanEmail)) {
             setErr(fEmail, errEmail, '▸ valid email required');
             ok = false;
           }
-          if (!fMsg.value.trim() || fMsg.value.trim().length < 10) {
+          if (!cleanMsg || cleanMsg.length < 10) {
             setErr(fMsg, errMsg, '▸ message too short (min 10 chars)');
+            ok = false;
+          } else if (hasSuspiciousInput(cleanMsg)) {
+            setErr(fMsg, errMsg, '▸ unsupported script or operator sequence removed');
             ok = false;
           }
           return ok;
@@ -5211,9 +5275,17 @@
           };
 
           // Direct email delivery via FormSubmit to activeEmail, or custom Formspree ID if configured
-          const activeFsId = (activePortfolioState.formspreeId || '').trim();
-          const useFormspree = activeFsId && activeFsId !== 'YOUR_FORMSPREE_ID';
-          const activeEmail = (activePortfolioState.email || 'mohanrathod7486@gmail.com').replace(/[\r\n?#]/g, '');
+          const activeFsId = (activePortfolioState.formspreeId || '').replace(/[^a-zA-Z0-9_-]/g, '').trim();
+          const useFormspree =
+            Boolean(activeFsId) &&
+            activeFsId !== 'YOUR_FORMSPREE_ID' &&
+            /^[a-zA-Z0-9_-]{1,80}$/.test(activeFsId);
+          const candidateEmail = (activePortfolioState.email || 'mohanrathod7486@gmail.com')
+            .replace(/[^a-zA-Z0-9._%+\-@]/g, '')
+            .trim();
+          const activeEmail = isValidCfEmail(candidateEmail)
+            ? candidateEmail
+            : 'mohanrathod7486@gmail.com';
 
           try {
             const endpoint = useFormspree
@@ -5315,7 +5387,10 @@
       }
 
       async function executeCommand(rawCmd) {
-        const cmd = rawCmd.trim().toLowerCase();
+        const cmd = String(rawCmd || '')
+          .replace(/[^a-zA-Z]/g, '')
+          .toLowerCase()
+          .slice(0, 24);
         if (!cmd) return;
         appendTermLine(`$ ${cmd}`, 'terminal-line-accent');
 
@@ -5464,6 +5539,12 @@
       terminalCloseBtn.addEventListener('click', closeTerminal);
       terminalModal.addEventListener('click', (e) => {
         if (e.target === terminalModal) closeTerminal();
+      });
+      terminalInput.addEventListener('input', () => {
+        const clean = terminalInput.value.replace(/[^a-zA-Z ]+/g, '').slice(0, 24);
+        if (terminalInput.value !== clean) {
+          terminalInput.value = clean;
+        }
       });
       terminalForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -5941,7 +6022,12 @@
         setText('contact-title', c.title);
         setText('contact-subtitle', c.subtitle);
 
-        const cleanEmail = String(c.email || 'mohanrathod7486@gmail.com').replace(/[\r\n?#]/g, '');
+        const rawCleanEmail = String(c.email || 'mohanrathod7486@gmail.com')
+          .replace(/[^a-zA-Z0-9._%+\-@]/g, '')
+          .trim();
+        const cleanEmail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(rawCleanEmail)
+          ? rawCleanEmail
+          : 'mohanrathod7486@gmail.com';
         const ghUrl = safeHttpUrl(c.githubUrl);
         const liUrl = safeHttpUrl(c.linkedinUrl);
         const ytUrl = safeHttpUrl(c.youtubeUrl);

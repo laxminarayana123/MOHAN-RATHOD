@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Lock, LogIn, Moon, RefreshCw, ShieldCheck, Sun } from 'lucide-react';
 import { useFirebase } from '../contexts/FirebaseContext';
+import { guardDigitsKeyDown, sanitizeDigitsOnly } from '../lib/inputSanitizers';
 
 interface AdminLoginPageProps {
   onNavigate: (path: string) => void;
@@ -276,15 +277,18 @@ export function AdminLoginPage({ onNavigate, theme, onToggleTheme }: AdminLoginP
                     id="admin-math-answer"
                     type="text"
                     inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={4}
                     autoComplete="off"
                     disabled={cooldownSeconds > 0}
                     value={answerInput}
+                    onKeyDown={guardDigitsKeyDown}
                     onChange={(e) => {
-                      setAnswerInput(e.target.value);
+                      setAnswerInput(sanitizeDigitsOnly(e.target.value, 4));
                       if (challengeError) setChallengeError('');
                     }}
                     placeholder={
-                      cooldownSeconds > 0 ? `Wait ${cooldownSeconds}s...` : 'Enter numeric value'
+                      cooldownSeconds > 0 ? `Wait ${cooldownSeconds}s...` : 'Numbers only (0-9)'
                     }
                     className="admin-input text-center tabular-nums"
                     required

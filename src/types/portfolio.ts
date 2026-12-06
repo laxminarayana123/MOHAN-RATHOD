@@ -1,3 +1,19 @@
+import {
+  isValidEmailAddress,
+  sanitizeDateRange,
+  sanitizeEmailChars,
+  sanitizeFormspreeId,
+  sanitizeHeadingOrLabel,
+  sanitizeIdCode,
+  sanitizeLocationText,
+  sanitizePercentageInt,
+  sanitizePersonName,
+  sanitizeProseText,
+  sanitizeTechText,
+  sanitizeUrlChars,
+  stripDangerousSequences
+} from '../lib/inputSanitizers';
+
 export const OWNER_EMAIL = 'mohanrathod7486@gmail.com';
 export const DEFAULT_PORTRAIT_SRC = '/assets/aistudio/mohan_photo-40kb_d6d555d3.jpeg';
 
@@ -110,12 +126,12 @@ export interface PortfolioData {
 }
 
 export function clampStr(val: unknown, maxLen: number, fallback = ''): string {
-  const str = typeof val === 'string' ? val.trim() : fallback;
+  const str = typeof val === 'string' ? stripDangerousSequences(val).trim() : fallback;
   return str.slice(0, maxLen);
 }
 
 export function sanitizeHttpUrl(val: unknown, maxLen = 240): string {
-  const str = typeof val === 'string' ? val.trim().slice(0, maxLen) : '';
+  const str = sanitizeUrlChars(val, maxLen);
   if (!str) return '';
   if (/^https?:\/\//i.test(str)) return str;
   return '';
@@ -164,53 +180,63 @@ export function normalizePortfolioData(input: Partial<PortfolioData> | null | un
 
   const aboutIn = src.about || dp.about;
   const paragraphsIn = Array.isArray(aboutIn.paragraphs) && aboutIn.paragraphs.length > 0
-    ? aboutIn.paragraphs.slice(0, 6).map((p) => clampStr(p, 1200)).filter(Boolean)
+    ? aboutIn.paragraphs
+        .slice(0, 6)
+        .map((p) => stripDangerousSequences(sanitizeProseText(p, 1200, true)).trim())
+        .filter(Boolean)
     : dp.about.paragraphs;
   const detailsIn = Array.isArray(aboutIn.details) && aboutIn.details.length > 0
     ? aboutIn.details.slice(0, 6).map((d) => ({
-        label: clampStr(d?.label, 48, 'DETAIL'),
-        value: clampStr(d?.value, 140, '-')
+        label: sanitizeHeadingOrLabel(d?.label, 48).trim() || 'DETAIL',
+        value: sanitizeProseText(d?.value, 140).trim() || '-'
       }))
     : dp.about.details;
   const mlSkillsIn = Array.isArray(aboutIn.mlSkills) && aboutIn.mlSkills.length > 0
     ? aboutIn.mlSkills.slice(0, 12).map((s) => ({
-        name: clampStr(s?.name, 80, 'Skill'),
-        pct: Math.max(0, Math.min(100, Math.round(Number(s?.pct) || 0)))
+        name: sanitizeTechText(s?.name, 80).trim() || 'Skill',
+        pct: sanitizePercentageInt(s?.pct)
       }))
     : dp.about.mlSkills;
   const sysSkillsIn = Array.isArray(aboutIn.systemsSkills) && aboutIn.systemsSkills.length > 0
     ? aboutIn.systemsSkills.slice(0, 12).map((s) => ({
-        name: clampStr(s?.name, 80, 'Skill'),
-        pct: Math.max(0, Math.min(100, Math.round(Number(s?.pct) || 0)))
+        name: sanitizeTechText(s?.name, 80).trim() || 'Skill',
+        pct: sanitizePercentageInt(s?.pct)
       }))
     : dp.about.systemsSkills;
 
   const projectsIn = Array.isArray(src.projects)
     ? src.projects.slice(0, 16).map((proj, idx) => ({
         id: sanitizeProjectSlug(proj?.id || proj?.title, idx),
-        meta: clampStr(proj?.meta, 96, `${String(idx + 1).padStart(2, '0')} · PROJECT`),
-        title: clampStr(proj?.title, 120, 'Untitled Project'),
+        meta: sanitizeHeadingOrLabel(proj?.meta, 96).trim() || `${String(idx + 1).padStart(2, '0')} · PROJECT`,
+        title: sanitizeHeadingOrLabel(proj?.title, 120).trim() || 'Untitled Project',
         category: (proj?.category === 'systems' ? 'systems' : 'aiml') as ProjectCategory,
         span: (proj?.span === 'span-2' || proj?.span === 'span-3' || proj?.span === 'span-4'
           ? proj.span
           : 'span-3') as ProjectSpan,
-        desc: clampStr(proj?.desc, 500, ''),
-        stack: clampStr(proj?.stack, 180, ''),
+        desc: stripDangerousSequences(sanitizeProseText(proj?.desc, 500)).trim(),
+        stack: sanitizeTechText(proj?.stack, 180).trim(),
         link: upgradeLegacyProjectUrl(String(proj?.link || '')),
         highlights: Array.isArray(proj?.highlights)
-          ? proj.highlights.slice(0, 6).map((h) => clampStr(h, 300)).filter(Boolean)
+          ? proj.highlights
+              .slice(0, 6)
+              .map((h) => stripDangerousSequences(sanitizeProseText(h, 300)).trim())
+              .filter(Boolean)
           : []
       }))
     : dp.projects;
 
+  const allowedNodes = new Set(['●', '◎', '○', '·']);
   const timelineIn = Array.isArray(src.timeline)
-    ? src.timeline.slice(0, 12).map((item) => ({
-        date: clampStr(item?.date, 48, '2026'),
-        node: clampStr(item?.node, 4, '●') || '●',
-        role: clampStr(item?.role, 120, 'Role'),
-        org: clampStr(item?.org, 140, 'Organization'),
-        desc: clampStr(item?.desc, 500, '')
-      }))
+    ? src.timeline.slice(0, 12).map((item) => {
+        const rawNode = typeof item?.node === 'string' ? item.node.trim() : '●';
+        return {
+          date: sanitizeDateRange(item?.date, 48).trim() || '2026',
+          node: allowedNodes.has(rawNode) ? rawNode : '●',
+          role: sanitizeHeadingOrLabel(item?.role, 120).trim() || 'Role',
+          org: sanitizeHeadingOrLabel(item?.org, 140).trim() || 'Organization',
+          desc: stripDangerousSequences(sanitizeProseText(item?.desc, 500)).trim()
+        };
+      })
     : dp.timeline;
 
   const contactIn = (src.contact || dp.contact) as Partial<PortfolioContact>;
@@ -235,57 +261,57 @@ export function normalizePortfolioData(input: Partial<PortfolioData> | null | un
 
   return {
     profile: {
-      fullName: clampStr(profileIn.fullName, 80, dp.profile.fullName) || dp.profile.fullName,
-      kicker: clampStr(profileIn.kicker, 160, dp.profile.kicker),
-      role: clampStr(profileIn.role, 140, dp.profile.role) || dp.profile.role,
-      tagline: clampStr(profileIn.tagline, 500, dp.profile.tagline),
-      availability: clampStr(profileIn.availability, 80, dp.profile.availability),
-      location: clampStr(profileIn.location, 80, dp.profile.location),
-      idRole: clampStr(profileIn.idRole, 80, dp.profile.idRole),
-      idCode: clampStr(profileIn.idCode, 40, dp.profile.idCode),
-      institution: clampStr(profileIn.institution, 100, dp.profile.institution),
-      idDegree: clampStr(profileIn.idDegree, 100, dp.profile.idDegree),
-      idCampus: clampStr(profileIn.idCampus, 100, dp.profile.idCampus),
-      idValidity: clampStr(profileIn.idValidity, 60, dp.profile.idValidity),
-      idAccess: clampStr(profileIn.idAccess, 60, dp.profile.idAccess),
+      fullName: sanitizePersonName(profileIn.fullName, 80).trim() || dp.profile.fullName,
+      kicker: sanitizeHeadingOrLabel(profileIn.kicker, 160).trim() || dp.profile.kicker,
+      role: sanitizeHeadingOrLabel(profileIn.role, 140).trim() || dp.profile.role,
+      tagline: stripDangerousSequences(sanitizeProseText(profileIn.tagline, 500)).trim(),
+      availability: sanitizeHeadingOrLabel(profileIn.availability, 80).trim(),
+      location: sanitizeLocationText(profileIn.location, 80).trim(),
+      idRole: sanitizeHeadingOrLabel(profileIn.idRole, 80).trim(),
+      idCode: sanitizeIdCode(profileIn.idCode, 40).trim(),
+      institution: sanitizeHeadingOrLabel(profileIn.institution, 100).trim(),
+      idDegree: sanitizeHeadingOrLabel(profileIn.idDegree, 100).trim(),
+      idCampus: sanitizeHeadingOrLabel(profileIn.idCampus, 100).trim(),
+      idValidity: sanitizeDateRange(profileIn.idValidity, 60).trim(),
+      idAccess: sanitizeHeadingOrLabel(profileIn.idAccess, 60).trim(),
       metrics: metricsIn.map((m) => ({
-        label: clampStr(m?.label, 48, 'METRIC'),
-        value: clampStr(m?.value, 80, '-'),
+        label: sanitizeHeadingOrLabel(m?.label, 48).trim() || 'METRIC',
+        value: sanitizeHeadingOrLabel(m?.value, 80).trim() || '-',
         accent: Boolean(m?.accent)
       }))
     },
     workSection: {
-      kicker: clampStr(workSectionIn.kicker, 80, dp.workSection.kicker),
-      title: clampStr(workSectionIn.title, 140, dp.workSection.title) || dp.workSection.title
+      kicker: sanitizeHeadingOrLabel(workSectionIn.kicker, 80).trim(),
+      title: sanitizeHeadingOrLabel(workSectionIn.title, 140).trim() || dp.workSection.title
     },
     about: {
-      kicker: clampStr(aboutIn.kicker, 80, dp.about.kicker),
-      title: clampStr(aboutIn.title, 160, dp.about.title) || dp.about.title,
-      subtitle: clampStr(aboutIn.subtitle, 400, dp.about.subtitle),
+      kicker: sanitizeHeadingOrLabel(aboutIn.kicker, 80).trim(),
+      title: sanitizeHeadingOrLabel(aboutIn.title, 160).trim() || dp.about.title,
+      subtitle: stripDangerousSequences(sanitizeProseText(aboutIn.subtitle, 400)).trim(),
       paragraphs: paragraphsIn.length > 0 ? paragraphsIn : dp.about.paragraphs,
       details: detailsIn,
       mlSkillsTitle:
-        clampStr(aboutIn.mlSkillsTitle, 80, dp.about.mlSkillsTitle) || dp.about.mlSkillsTitle,
+        sanitizeHeadingOrLabel(aboutIn.mlSkillsTitle, 80).trim() || dp.about.mlSkillsTitle,
       mlSkills: mlSkillsIn,
       systemsSkillsTitle:
-        clampStr(aboutIn.systemsSkillsTitle, 80, dp.about.systemsSkillsTitle) ||
+        sanitizeHeadingOrLabel(aboutIn.systemsSkillsTitle, 80).trim() ||
         dp.about.systemsSkillsTitle,
       systemsSkills: sysSkillsIn
     },
     projects: projectsIn,
     timelineSection: {
-      kicker: clampStr(timelineSectionIn.kicker, 80, dp.timelineSection.kicker),
-      title: clampStr(timelineSectionIn.title, 140, dp.timelineSection.title) || dp.timelineSection.title,
-      subtitle: clampStr(timelineSectionIn.subtitle, 400, dp.timelineSection.subtitle)
+      kicker: sanitizeHeadingOrLabel(timelineSectionIn.kicker, 80).trim(),
+      title: sanitizeHeadingOrLabel(timelineSectionIn.title, 140).trim() || dp.timelineSection.title,
+      subtitle: stripDangerousSequences(sanitizeProseText(timelineSectionIn.subtitle, 400)).trim()
     },
     timeline: timelineIn,
     contact: {
-      kicker: clampStr(contactIn.kicker, 80, dp.contact.kicker),
-      title: clampStr(contactIn.title, 140, dp.contact.title) || dp.contact.title,
-      subtitle: clampStr(contactIn.subtitle, 400, dp.contact.subtitle),
+      kicker: sanitizeHeadingOrLabel(contactIn.kicker, 80).trim(),
+      title: sanitizeHeadingOrLabel(contactIn.title, 140).trim() || dp.contact.title,
+      subtitle: stripDangerousSequences(sanitizeProseText(contactIn.subtitle, 400)).trim(),
       email: (() => {
-        const rawEmail = clampStr(contactIn.email, 160, dp.contact.email);
-        if (!rawEmail || rawEmail.toLowerCase() === 'mohan.rathod@sit.ac.in') {
+        const rawEmail = sanitizeEmailChars(contactIn.email, 160).trim();
+        if (!rawEmail || !isValidEmailAddress(rawEmail) || rawEmail.toLowerCase() === 'mohan.rathod@sit.ac.in') {
           return dp.contact.email;
         }
         return rawEmail;
@@ -294,12 +320,12 @@ export function normalizePortfolioData(input: Partial<PortfolioData> | null | un
       linkedinUrl,
       youtubeUrl,
       portfolioUrl: sanitizeHttpUrl(contactIn.portfolioUrl, 240),
-      formspreeId: clampStr(contactIn.formspreeId, 80, dp.contact.formspreeId)
+      formspreeId: sanitizeFormspreeId(contactIn.formspreeId, 80).trim() || dp.contact.formspreeId
     },
     resume: {
-      tagline: clampStr(resumeIn.tagline, 240, dp.resume.tagline),
-      availability: clampStr(resumeIn.availability, 240, dp.resume.availability),
-      bioSummary: clampStr(resumeIn.bioSummary, 1200, dp.resume.bioSummary)
+      tagline: stripDangerousSequences(sanitizeProseText(resumeIn.tagline, 240)).trim(),
+      availability: stripDangerousSequences(sanitizeProseText(resumeIn.availability, 240)).trim(),
+      bioSummary: stripDangerousSequences(sanitizeProseText(resumeIn.bioSummary, 1200, true)).trim()
     }
   };
 }
@@ -403,7 +429,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       stack: 'Python · PyTorch · CUDA · TypeScript · WebSockets',
       link: 'https://github.com/mohan-rathod-git/pulsegrad',
       highlights: [
-        'Hooks directly into PyTorch training loops with < 0.8% step overhead.',
+        'Hooks directly into PyTorch training loops with sub-0.8% step overhead.',
         'Streams compressed metrics over WebSockets to an ASCII sparkline dashboard.',
         'Flags vanishing or exploding layer gradients automatically with checkpoint alerts.'
       ]
