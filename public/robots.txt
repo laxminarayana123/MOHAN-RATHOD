@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohanrathod.dev/sitemap.xml
+Sitemap: https://mohan-rathod.vercel.app/sitemap.xml
