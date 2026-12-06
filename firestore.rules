@@ -1,0 +1,276 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwnerEmail() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'mohanrathod7486@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedOwnerEmail() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSafeHttpOrEmpty(val, maxLen) {
+      return val is string && val.size() <= maxLen && (val == '' || val.matches('^https?://.*'));
+    }
+
+    function isSafePhotoUrl(val) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= 260000
+        && val.matches('^(https?://|/assets/|data:image/(jpeg|jpg|png|webp);base64,).*');
+    }
+
+    function isValidProfile(p) {
+      return p is map
+        && p.keys().hasAll([
+          'fullName', 'kicker', 'role', 'tagline', 'availability', 'location',
+          'idRole', 'idCode', 'institution', 'idDegree', 'idCampus', 'idValidity', 'idAccess', 'metrics'
+        ])
+        && p.keys().hasOnly([
+          'fullName', 'kicker', 'role', 'tagline', 'availability', 'location',
+          'idRole', 'idCode', 'institution', 'idDegree', 'idCampus', 'idValidity', 'idAccess', 'metrics'
+        ])
+        && p.fullName is string && p.fullName.size() >= 1 && p.fullName.size() <= 80
+        && p.kicker is string && p.kicker.size() <= 160
+        && p.role is string && p.role.size() >= 1 && p.role.size() <= 140
+        && p.tagline is string && p.tagline.size() <= 500
+        && p.availability is string && p.availability.size() <= 80
+        && p.location is string && p.location.size() <= 80
+        && p.idRole is string && p.idRole.size() <= 80
+        && p.idCode is string && p.idCode.size() <= 40
+        && p.institution is string && p.institution.size() <= 100
+        && p.idDegree is string && p.idDegree.size() <= 100
+        && p.idCampus is string && p.idCampus.size() <= 100
+        && p.idValidity is string && p.idValidity.size() <= 60
+        && p.idAccess is string && p.idAccess.size() <= 60
+        && p.metrics is list && p.metrics.size() >= 1 && p.metrics.size() <= 4
+        && p.metrics[0] is map;
+    }
+
+    function isValidWorkSection(w) {
+      return w is map
+        && w.keys().hasAll(['kicker', 'title'])
+        && w.keys().hasOnly(['kicker', 'title'])
+        && w.kicker is string && w.kicker.size() <= 80
+        && w.title is string && w.title.size() >= 1 && w.title.size() <= 140;
+    }
+
+    function isValidTimelineSection(t) {
+      return t is map
+        && t.keys().hasAll(['kicker', 'title', 'subtitle'])
+        && t.keys().hasOnly(['kicker', 'title', 'subtitle'])
+        && t.kicker is string && t.kicker.size() <= 80
+        && t.title is string && t.title.size() >= 1 && t.title.size() <= 140
+        && t.subtitle is string && t.subtitle.size() <= 400;
+    }
+
+    function isValidAbout(a) {
+      return a is map
+        && a.keys().hasAll([
+          'kicker', 'title', 'subtitle', 'paragraphs', 'details',
+          'mlSkillsTitle', 'mlSkills', 'systemsSkillsTitle', 'systemsSkills'
+        ])
+        && a.keys().hasOnly([
+          'kicker', 'title', 'subtitle', 'paragraphs', 'details',
+          'mlSkillsTitle', 'mlSkills', 'systemsSkillsTitle', 'systemsSkills'
+        ])
+        && a.kicker is string && a.kicker.size() <= 80
+        && a.title is string && a.title.size() >= 1 && a.title.size() <= 160
+        && a.subtitle is string && a.subtitle.size() <= 400
+        && a.paragraphs is list && a.paragraphs.size() >= 1 && a.paragraphs.size() <= 6
+        && a.paragraphs[0] is string && a.paragraphs[0].size() <= 1200
+        && a.details is list && a.details.size() >= 1 && a.details.size() <= 6
+        && a.details[0] is map
+        && a.mlSkillsTitle is string && a.mlSkillsTitle.size() >= 1 && a.mlSkillsTitle.size() <= 80
+        && a.mlSkills is list && a.mlSkills.size() >= 1 && a.mlSkills.size() <= 12
+        && a.mlSkills[0] is map
+        && a.systemsSkillsTitle is string && a.systemsSkillsTitle.size() >= 1 && a.systemsSkillsTitle.size() <= 80
+        && a.systemsSkills is list && a.systemsSkills.size() >= 1 && a.systemsSkills.size() <= 12
+        && a.systemsSkills[0] is map;
+    }
+
+    function isValidContact(c) {
+      return c is map
+        && c.keys().hasAll([
+          'kicker', 'title', 'subtitle', 'email', 'githubUrl', 'linkedinUrl', 'youtubeUrl', 'portfolioUrl', 'formspreeId'
+        ])
+        && c.keys().hasOnly([
+          'kicker', 'title', 'subtitle', 'email', 'githubUrl', 'linkedinUrl', 'youtubeUrl', 'portfolioUrl', 'formspreeId'
+        ])
+        && c.kicker is string && c.kicker.size() <= 80
+        && c.title is string && c.title.size() >= 1 && c.title.size() <= 140
+        && c.subtitle is string && c.subtitle.size() <= 400
+        && c.email is string && c.email.size() >= 3 && c.email.size() <= 160
+        && isSafeHttpOrEmpty(c.githubUrl, 240)
+        && isSafeHttpOrEmpty(c.linkedinUrl, 240)
+        && isSafeHttpOrEmpty(c.youtubeUrl, 240)
+        && isSafeHttpOrEmpty(c.portfolioUrl, 240)
+        && c.formspreeId is string && c.formspreeId.size() <= 80;
+    }
+
+    function isValidResume(r) {
+      return r is map
+        && r.keys().hasAll(['tagline', 'availability', 'bioSummary'])
+        && r.keys().hasOnly(['tagline', 'availability', 'bioSummary'])
+        && r.tagline is string && r.tagline.size() <= 240
+        && r.availability is string && r.availability.size() <= 240
+        && r.bioSummary is string && r.bioSummary.size() <= 1200;
+    }
+
+    function isValidPortfolioDoc(data, docId) {
+      return data is map
+        && data.keys().hasAll([
+          'ownerId', 'status', 'createdAt', 'updatedAt',
+          'profile', 'workSection', 'about', 'projects', 'timelineSection', 'timeline', 'contact', 'resume'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'status', 'createdAt', 'updatedAt',
+          'profile', 'workSection', 'about', 'projects', 'timelineSection', 'timeline', 'contact', 'resume'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid
+        && data.status is string
+        && data.status == docId
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && isValidProfile(data.profile)
+        && isValidWorkSection(data.workSection)
+        && isValidAbout(data.about)
+        && data.projects is list && data.projects.size() <= 16
+        && (data.projects.size() == 0 || data.projects[0] is map)
+        && isValidTimelineSection(data.timelineSection)
+        && data.timeline is list && data.timeline.size() <= 12
+        && (data.timeline.size() == 0 || data.timeline[0] is map)
+        && isValidContact(data.contact)
+        && isValidResume(data.resume);
+    }
+
+    function isValidMediaDoc(data, mediaId) {
+      return data is map
+        && data.keys().hasAll(['ownerId', 'kind', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'kind', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid
+        && data.kind is string
+        && data.kind == mediaId
+        && isSafePhotoUrl(data.photoUrl)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminDoc(data, adminId) {
+      return data is map
+        && data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == adminId && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.email.lower() == request.auth.token.email.lower()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /portfolio/{docId} {
+      allow get: if isValidId(docId) && (
+        docId == 'published' || (docId == 'draft' && isAdmin())
+      );
+      allow list: if false;
+      allow create: if isValidId(docId)
+        && (docId == 'draft' || docId == 'published')
+        && isAdmin()
+        && isValidPortfolioDoc(incoming(), docId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(docId)
+        && (docId == 'draft' || docId == 'published')
+        && isAdmin()
+        && isValidPortfolioDoc(incoming(), docId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'profile', 'workSection', 'about', 'projects', 'timelineSection', 'timeline', 'contact', 'resume', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /portfolio_media/{mediaId} {
+      allow get: if isValidId(mediaId) && (
+        mediaId == 'published_portrait' || (mediaId == 'draft_portrait' && isAdmin())
+      );
+      allow list: if false;
+      allow create: if isValidId(mediaId)
+        && (mediaId == 'draft_portrait' || mediaId == 'published_portrait')
+        && isAdmin()
+        && isValidMediaDoc(incoming(), mediaId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(mediaId)
+        && (mediaId == 'draft_portrait' || mediaId == 'published_portrait')
+        && isAdmin()
+        && isValidMediaDoc(incoming(), mediaId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['photoUrl', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isVerifiedOwnerEmail() && request.auth.uid == adminId;
+      allow list: if false;
+      allow create: if isValidId(adminId)
+        && isVerifiedOwnerEmail()
+        && request.auth.uid == adminId
+        && isValidAdminDoc(incoming(), adminId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(adminId)
+        && isVerifiedOwnerEmail()
+        && request.auth.uid == adminId
+        && isValidAdminDoc(incoming(), adminId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /test/{testId} {
+      allow get: if isValidId(testId) && testId == 'connection';
+      allow list, write: if false;
+    }
+  }
+}

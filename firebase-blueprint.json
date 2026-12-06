@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "PortfolioDocument": {
+      "title": "Portfolio Document",
+      "description": "Complete published or private draft snapshot of Mohan Rathod's portfolio content.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the portfolio owner.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"],
+          "description": "Visibility state matching the document ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        },
+        "profile": {
+          "type": "object",
+          "description": "Hero identity, tagline, metrics, and ID badge fields."
+        },
+        "workSection": {
+          "type": "object",
+          "description": "Editable Selected Work section kicker and heading."
+        },
+        "about": {
+          "type": "object",
+          "description": "About section prose, profile details, skill track titles, and dot-matrix skill ratings."
+        },
+        "projects": {
+          "type": "array",
+          "description": "Bounded list (max 16) of showcase project items."
+        },
+        "timelineSection": {
+          "type": "object",
+          "description": "Editable Education and Timeline section kicker, heading, and subtitle."
+        },
+        "timeline": {
+          "type": "array",
+          "description": "Bounded list (max 12) of education and experience entries."
+        },
+        "contact": {
+          "type": "object",
+          "description": "Public contact channels (email, GitHub, LinkedIn, YouTube, portfolio URL) and optional Formspree override ID."
+        },
+        "resume": {
+          "type": "object",
+          "description": "Print A4 resume summary header fields."
+        }
+      },
+      "required": [
+        "ownerId",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "profile",
+        "workSection",
+        "about",
+        "projects",
+        "timelineSection",
+        "timeline",
+        "contact",
+        "resume"
+      ]
+    },
+    "PortfolioMediaDocument": {
+      "title": "Portfolio Media Document",
+      "description": "Dedicated compact portrait photo document (compressed data URI or HTTPS/asset URL) separated from text portfolio content.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the portfolio owner.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["draft_portrait", "published_portrait"],
+          "description": "Portrait asset role matching document ID."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Validated HTTPS URL, local asset path, or compressed image data URI.",
+          "minLength": 1,
+          "maxLength": 260000,
+          "pattern": "^(https?://|/assets/|data:image/(jpeg|jpg|png|webp);base64,).*"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": ["ownerId", "kind", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User Record",
+      "description": "Verified owner administrator record controlling dashboard authorization.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "ConnectionCheck": {
+      "title": "Connection Check Document",
+      "description": "Read-only connection probe document path.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/portfolio/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PortfolioDocument"
+      },
+      "description": "Public published portfolio ('published') and private owner-only draft ('draft')."
+    },
+    "/portfolio_media/{mediaId}": {
+      "schema": {
+        "$ref": "#/entities/PortfolioMediaDocument"
+      },
+      "description": "Public portrait ('published_portrait') and private draft portrait ('draft_portrait')."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Verified owner admin document."
+    },
+    "/test/{testId}": {
+      "schema": {
+        "$ref": "#/entities/ConnectionCheck"
+      },
+      "description": "Startup Firestore server connectivity probe."
+    }
+  }
+}

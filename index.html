@@ -1,20 +1,223 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <!-- Primary Meta -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohan Rathod — CSE (AI & ML) · ASCII Terminal Portfolio</title>
+  <title>Mohan Rathod — AI/ML Engineer &amp; Full-Stack Systems Developer | SIT Tumkur</title>
   <meta
     name="description"
-    content="Portfolio of Mohan Rathod, B.E. CSE (AI & ML) at Siddaganga Institute of Technology, Tumkur. Built entirely with dot-matrix ASCII typography, interactive spring-physics ASCII portrait, and vanilla JavaScript."
+    content="Mohan Rathod — B.E. CSE (AI &amp; ML) engineer at Siddaganga Institute of Technology, Tumkur. Building edge computer vision pipelines, multilingual RAG systems, and tactile web interfaces."
   />
-  <meta property="og:title" content="Mohan Rathod — CSE (AI & ML) · ASCII Terminal Portfolio" />
+  <meta
+    name="keywords"
+    content="Mohan Rathod, Mohan R, AI ML Engineer, CSE AIML, Siddaganga Institute of Technology, SIT Tumkur, Computer Vision, PyTorch, RAG, ONNX, Full-Stack Developer Portfolio"
+  />
+  <meta name="author" content="Mohan Rathod" />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fcfaf2" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <meta
+    name="robots"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  />
+  <meta
+    name="googlebot"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://mohanrathod.dev/" />
+
+  <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohan Rathod" />
+  <meta property="og:url" content="https://mohanrathod.dev/" />
+  <meta property="og:title" content="Mohan Rathod — AI/ML Engineer &amp; Interface Designer" />
   <meta
     property="og:description"
-    content="Interactive dot-matrix terminal portfolio of Mohan Rathod (CSE AI & ML, SIT Tumkur)."
+    content="CSE (AI &amp; ML) engineer at SIT Tumkur. Building edge computer vision, multilingual RAG pipelines, and interactive interfaces. Available for work."
   />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://mohanrathod.dev/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mohan Rathod portfolio — interactive badge and dot-matrix preview" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Social Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mohan Rathod — AI/ML Engineer &amp; Interface Designer" />
+  <meta
+    name="twitter:description"
+    content="CSE (AI &amp; ML) engineer at SIT Tumkur. Edge computer vision, RAG &amp; full-stack systems. Available for work."
+  />
+  <meta name="twitter:image" content="https://mohanrathod.dev/og-preview.png" />
+  <meta name="twitter:image:alt" content="Mohan Rathod portfolio — interactive preview" />
+
+  <!-- Favicon Chain -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Schema.org Structured Data (@graph for Google Rich Results) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://mohanrathod.dev/#website",
+          "url": "https://mohanrathod.dev/",
+          "name": "Mohan Rathod — AI/ML Engineer Portfolio",
+          "description": "Portfolio of Mohan Rathod, CSE (AI & ML) engineering student at Siddaganga Institute of Technology, Tumkur.",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://mohanrathod.dev/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://mohanrathod.dev/#profilepage",
+          "url": "https://mohanrathod.dev/",
+          "name": "Mohan Rathod — AI & ML Engineer Portfolio",
+          "isPartOf": {
+            "@id": "https://mohanrathod.dev/#website"
+          },
+          "mainEntity": {
+            "@id": "https://mohanrathod.dev/#person"
+          },
+          "dateModified": "2026-12-05"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://mohanrathod.dev/#person",
+          "name": "Mohan Rathod",
+          "alternateName": ["Mohan R", "Mohan Rathod SIT"],
+          "url": "https://mohanrathod.dev/",
+          "email": "mailto:mohanrathod7486@gmail.com",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://mohanrathod.dev/og-preview.png",
+            "width": 1200,
+            "height": 630
+          },
+          "jobTitle": "AI/ML Engineer & Full-Stack Systems Developer",
+          "description": "Undergraduate CSE (AI & ML) researcher and software builder at Siddaganga Institute of Technology, Tumkur focusing on edge computer vision, RAG pipelines, and minimal web engineering.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Tumkur",
+            "addressRegion": "Karnataka",
+            "addressCountry": "IN"
+          },
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Siddaganga Institute of Technology, Tumkur",
+            "sameAs": "https://sit.ac.in/"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Siddaganga Institute of Technology, Tumkur"
+          },
+          "knowsAbout": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Computer Vision",
+            "PyTorch",
+            "ONNX Runtime",
+            "Retrieval-Augmented Generation",
+            "OpenCV",
+            "TypeScript",
+            "FastAPI",
+            "Full-Stack Engineering"
+          ],
+          "sameAs": [
+            "https://github.com/mohan-rathod-git",
+            "https://www.linkedin.com/in/-mohanrathod/",
+            "https://www.youtube.com/@MOHANRATHOD555"
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://mohanrathod.dev/#projects",
+          "name": "Selected AI/ML & Full-Stack Engineering Projects",
+          "numberOfItems": 6,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "NeuralSight Edge Vision",
+                "applicationCategory": "DeveloperApplication",
+                "description": "Real-time multi-object detection and pose estimation pipeline quantized with ONNX Runtime for sub-25ms campus robotics telemetry.",
+                "url": "https://github.com/mohan-rathod-git/neuralsight",
+                "author": { "@id": "https://mohanrathod.dev/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "KisanRAG Advisory",
+                "applicationCategory": "WebApplication",
+                "description": "Retrieval-augmented crop advisory engine indexing agronomy bulletins in Kannada, Hindi, and English via hybrid vector search.",
+                "url": "https://github.com/mohan-rathod-git/kisanrag",
+                "author": { "@id": "https://mohanrathod.dev/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "PulseGrad Profiler",
+                "applicationCategory": "DeveloperApplication",
+                "description": "Lightweight terminal-first monitor streaming GPU memory, gradient norms, and epoch loss curves across PyTorch runs.",
+                "url": "https://github.com/mohan-rathod-git/pulsegrad",
+                "author": { "@id": "https://mohanrathod.dev/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "DocuScribe Math OCR",
+                "applicationCategory": "DeveloperApplication",
+                "description": "Handwritten lecture note and whiteboard equation parser translating raw camera captures into structured Markdown and LaTeX.",
+                "url": "https://github.com/mohan-rathod-git/docuscribe",
+                "author": { "@id": "https://mohanrathod.dev/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "WebApplication",
+                "name": "CampusGrid SIT Hub",
+                "applicationCategory": "EducationalApplication",
+                "description": "Peer study resource archive, lab scheduling matrix, and exam prep repository built for CSE & AIML cohorts at SIT Tumkur.",
+                "url": "https://github.com/mohan-rathod-git/campusgrid",
+                "author": { "@id": "https://mohanrathod.dev/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "DotMatrix UI Engine",
+                "applicationCategory": "DeveloperApplication",
+                "description": "Zero-dependency ASCII & canvas dot-field renderer exploring Sobel edge quantization and 60fps spring particle physics.",
+                "url": "https://github.com/mohan-rathod-git/dotmatrix-ui",
+                "author": { "@id": "https://mohanrathod.dev/#person" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 
   <!-- Monospace fonts: JetBrains Mono (primary) + Space Mono (display accents) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,8 +230,8 @@
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & DUAL THEME PALETTE
-       Near-black #0a0a0a + off-white #e8e8e8 + electric lime #c6ff3d (default)
-       High-contrast warm paper #f4f4f0 + ink #111111 + olive-lime #3d6b00 (light)
+       Near-black #0a0a0a + off-white #e8e8e8 + electric lime #c6ff3d (dark)
+       Warm ivory-white #fcfaf2 + espresso ink #161511 + golden yellow #f5c518 / #b87d00 (light)
        ========================================================================= */
     :root {
       --font-mono: 'JetBrains Mono', 'Space Mono', 'IBM Plex Mono', ui-monospace,
@@ -43,11 +246,27 @@
       --border: #2a2a2a;
       --border-strong: #4a4a4a;
       --accent: #c6ff3d;
+      --accent-fill: #c6ff3d;
       --accent-fg: #0a0a0a;
       --accent-glow: 0 0 12px rgba(198, 255, 61, 0.36);
       --dot-grid-rgb: 232, 232, 232;
       --dot-accent-rgb: 198, 255, 61;
+      --overlay-bg: rgba(10, 10, 10, 0.9);
+      --error: #ff6b6b;
       --scanline-alpha: 0.032;
+
+      /* Metallic ID badge palette (Dark Titanium) */
+      --id-shell-top: #1c222b;
+      --id-shell-bot: #0b0e13;
+      --id-bezel: rgba(198, 255, 61, 0.45);
+      --id-rim-glow: rgba(56, 189, 248, 0.28);
+      --id-plate-bg: rgba(11, 14, 19, 0.92);
+      --id-ink: #f3f5f8;
+      --id-sub-ink: #c6ff3d;
+      --id-muted-ink: #9ca3af;
+      --id-strap-a: #1e232a;
+      --id-strap-b: #10141a;
+      --id-strap-edge: rgba(198, 255, 61, 0.38);
 
       --container-max: 1220px;
       --nav-height: 56px;
@@ -55,19 +274,35 @@
     }
 
     html[data-theme="light"] {
-      --bg: #f4f4f0;
-      --surface: #ecece6;
-      --surface-elevated: #e4e4dc;
-      --text: #111111;
-      --text-muted: #555550;
-      --border: #c8c8bf;
-      --border-strong: #7a7a72;
-      --accent: #3d6b00;
-      --accent-fg: #f4f4f0;
-      --accent-glow: 0 0 8px rgba(61, 107, 0, 0.16);
-      --dot-grid-rgb: 17, 17, 17;
-      --dot-accent-rgb: 61, 107, 0;
-      --scanline-alpha: 0.02;
+      --bg: #fcfaf2;
+      --surface: #f5f0dc;
+      --surface-elevated: #ede4c2;
+      --text: #161511;
+      --text-muted: #5b533c;
+      --border: #dcd2ae;
+      --border-strong: #9f8f5b;
+      --accent: #b87d00;
+      --accent-fill: #f5c518;
+      --accent-fg: #161511;
+      --accent-glow: 0 0 10px rgba(217, 155, 0, 0.24);
+      --dot-grid-rgb: 118, 98, 42;
+      --dot-accent-rgb: 217, 155, 0;
+      --overlay-bg: rgba(252, 250, 242, 0.94);
+      --error: #b91c1c;
+      --scanline-alpha: 0.018;
+
+      /* Metallic ID badge palette (Warm Ivory & Brushed Brass-Gold) */
+      --id-shell-top: #fbf6e3;
+      --id-shell-bot: #e7dcb7;
+      --id-bezel: rgba(184, 125, 0, 0.55);
+      --id-rim-glow: rgba(245, 197, 24, 0.45);
+      --id-plate-bg: rgba(252, 250, 242, 0.94);
+      --id-ink: #161511;
+      --id-sub-ink: #9c6800;
+      --id-muted-ink: #5b533c;
+      --id-strap-a: #3b3424;
+      --id-strap-b: #241f15;
+      --id-strap-edge: rgba(245, 197, 24, 0.65);
     }
 
     /* =========================================================================
@@ -146,12 +381,15 @@
       cursor: pointer;
     }
 
-    /* Hide system cursor only on desktop fine pointers when custom dot ring is active */
+    /* Hide system cursor only on desktop fine pointers when custom reticle cursor is active */
     @media (hover: hover) and (pointer: fine) {
       body.has-custom-cursor,
       body.has-custom-cursor a,
-      body.has-custom-cursor button {
-        cursor: none;
+      body.has-custom-cursor button,
+      body.has-custom-cursor [data-id-grab],
+      body.has-custom-cursor.is-grabbing-card,
+      body.has-custom-cursor.is-grabbing-card * {
+        cursor: none !important;
       }
     }
 
@@ -182,54 +420,79 @@
       );
     }
 
-    /* Custom ring of 8 ASCII dots following pointer */
+    /* Precision dot-crosshair reticle cursor + subtle dot trail */
     #dot-cursor {
+      position: fixed;
+      inset: 0;
+      z-index: 9995;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    #dot-cursor.is-visible {
+      opacity: 1;
+    }
+    #dot-cursor .reticle-head {
       position: fixed;
       top: 0;
       left: 0;
       width: 34px;
       height: 34px;
-      margin-left: -17px;
-      margin-top: -17px;
-      z-index: 9995;
+      color: var(--accent);
+      filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.18));
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      user-select: none;
       will-change: transform;
     }
-    #dot-cursor.is-visible {
-      opacity: 1;
-    }
-    #dot-cursor .cursor-ring {
-      position: relative;
+    #dot-cursor .reticle-svg {
       width: 100%;
       height: 100%;
-      transition: transform 0.18s var(--ease-out), color 0.18s ease;
-      color: var(--text);
+      display: block;
+      transition: transform 0.22s var(--ease-out), color 0.18s ease;
     }
-    #dot-cursor.is-hover .cursor-ring {
-      transform: scale(1.65) rotate(22.5deg);
-      color: var(--accent);
-      text-shadow: var(--accent-glow);
+    #dot-cursor .reticle-ring {
+      opacity: 0.45;
+      transition: opacity 0.2s ease, transform 0.22s var(--ease-out);
+      transform-origin: center;
     }
-    #dot-cursor .cursor-dot {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      font-size: 10px;
+    #dot-cursor .reticle-center {
+      fill: var(--accent);
+    }
+    #dot-cursor .reticle-ticks {
+      stroke: var(--text);
+      transition: stroke 0.18s ease;
+    }
+    #dot-cursor.is-hover .reticle-svg {
+      transform: scale(1.18) rotate(45deg);
+    }
+    #dot-cursor.is-hover .reticle-ticks {
+      stroke: var(--accent);
+    }
+    #dot-cursor.is-hover .reticle-ring {
+      opacity: 0.85;
+    }
+    #dot-cursor.is-grab .reticle-svg {
+      transform: scale(1.14);
+    }
+    #dot-cursor.is-grab .reticle-ticks {
+      stroke: var(--accent);
+    }
+    #dot-cursor.is-grabbing .reticle-svg {
+      transform: scale(0.84);
+    }
+    #dot-cursor.is-grabbing .reticle-ring {
+      opacity: 1;
+    }
+    #dot-cursor .reticle-trail-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
       line-height: 1;
-      transform-origin: 0 0;
+      color: var(--accent);
       user-select: none;
-    }
-    #dot-cursor .cursor-center {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 9px;
-      line-height: 1;
-      color: var(--accent);
-      text-shadow: var(--accent-glow);
+      pointer-events: none;
+      will-change: transform, opacity;
+      font-variant-ligatures: none;
     }
     @media (hover: none), (pointer: coarse) {
       #dot-cursor {
@@ -237,7 +500,7 @@
       }
     }
 
-    /* Preloader Overlay */
+    /* Reusable ASCII Matrix Spinner & Boot Loader Overlay */
     #preloader {
       position: fixed;
       inset: 0;
@@ -247,9 +510,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       padding: 24px;
-      transition: opacity 0.45s var(--ease-out), visibility 0.45s ease;
+      transition: opacity 0.35s var(--ease-out), visibility 0.35s ease;
+    }
+    #preloader.is-async {
+      background-color: var(--overlay-bg);
     }
     #preloader.is-done {
       opacity: 0;
@@ -260,24 +526,42 @@
       font-size: clamp(0.75rem, 1.5vw, 0.95rem);
       line-height: 1.35;
       color: var(--text-muted);
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-align: center;
       white-space: pre;
+      font-variant-ligatures: none;
     }
-    .preloader-counter {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 6vw, 4.5rem);
-      font-weight: 700;
+    .preloader-matrix .mx-hi {
       color: var(--accent);
       text-shadow: var(--accent-glow);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .loader-spinner-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-align: center;
+    }
+    .loader-spinner-glyph {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
+      font-size: 1.35em;
+      line-height: 1;
+      display: inline-block;
+      min-width: 1.1ch;
     }
     .preloader-bar {
-      font-size: 0.82rem;
-      color: var(--text);
+      font-size: 0.8rem;
+      color: var(--text-muted);
       letter-spacing: 0.08em;
       white-space: pre;
+      font-variant-ligatures: none;
     }
 
     /* Section Transition Dot-Wipe Overlay */
@@ -338,9 +622,10 @@
       padding-inline: clamp(16px, 3vw, 40px);
     }
 
-    /* ASCII Dotted Rule Divider */
+    /* ASCII Dot-Scanline Divider (animated on scroll into view) */
     .ascii-divider {
       width: 100%;
+      min-height: 22px;
       overflow: hidden;
       white-space: nowrap;
       color: var(--border-strong);
@@ -349,9 +634,11 @@
       letter-spacing: 0.25em;
       user-select: none;
       padding-block: 6px;
+      font-variant-ligatures: none;
     }
-    .ascii-divider::before {
-      content: "+ ············································································································································ +";
+    .ascii-divider .divider-crest {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
     }
 
     /* ASCII Box Framing */
@@ -409,14 +696,15 @@
       transform: translateY(-1px);
     }
     .ascii-btn.primary {
-      background-color: var(--accent);
+      background-color: var(--accent-fill, var(--accent));
       color: var(--accent-fg);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--accent-fill, var(--accent));
       font-weight: 700;
     }
     .ascii-btn.primary:hover {
       background-color: var(--bg);
       color: var(--accent);
+      border-color: var(--accent);
       text-shadow: var(--accent-glow);
     }
 
@@ -450,6 +738,39 @@
       border-bottom: 1px dotted var(--border-strong);
       display: flex;
       align-items: center;
+      overflow: visible;
+      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    }
+    .site-header::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: var(--snap-hanger-x, 72%);
+      width: 240px;
+      height: 50px;
+      transform: translateX(-50%) scaleY(0.72);
+      transform-origin: top center;
+      background: radial-gradient(
+        ellipse 56% 94% at 50% 0%,
+        rgba(var(--dot-accent-rgb), 0.36) 0%,
+        rgba(var(--dot-accent-rgb), 0.15) 45%,
+        rgba(var(--dot-accent-rgb), 0) 100%
+      );
+      filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.22s var(--ease-out), transform 0.24s var(--ease-out);
+    }
+    .site-header.is-nav-snap-ready {
+      border-bottom-color: var(--accent);
+      box-shadow:
+        0 2px 16px rgba(var(--dot-accent-rgb), 0.24),
+        0 8px 28px -4px rgba(var(--dot-accent-rgb), 0.22);
+    }
+    .site-header.is-nav-snap-ready::after {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
     }
     .header-inner {
       display: flex;
@@ -492,6 +813,15 @@
     .nav-link.is-active {
       color: var(--accent);
       text-shadow: var(--accent-glow);
+    }
+    .mag-char {
+      display: inline-block;
+      will-change: transform;
+      transition: transform 0.22s var(--ease-out);
+      pointer-events: none;
+    }
+    .mag-char.is-space {
+      min-width: 0.42em;
     }
 
     .header-actions {
@@ -536,7 +866,7 @@
       display: grid;
       grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
       gap: clamp(28px, 4vw, 52px);
-      align-items: stretch;
+      align-items: start;
     }
 
     .hero-copy {
@@ -642,88 +972,470 @@
       font-family: inherit;
     }
 
-    /* Interactive ASCII Portrait Stage */
-    .portrait-frame {
+    /* Unboxed Hanging School-Style Magnetic ID Card Column (flush to sticky nav bar on desktop) */
+    .id-hang-col {
+      position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(14px, 2vw, 22px);
-      background-color: var(--surface);
-      border: 1px dotted var(--border-strong);
-      position: relative;
-      transition: border-color 0.25s var(--ease-out);
-    }
-    .portrait-frame:hover {
-      border-color: var(--accent);
-    }
-    .portrait-topbar {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dotted var(--border);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
+      align-self: start;
+      margin-top: calc(clamp(32px, 5vw, 72px) * -1);
+      z-index: 10;
     }
-    .portrait-stage {
+    .id-stage {
       position: relative;
       width: 100%;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-block: 14px;
-      overflow: hidden;
-      touch-action: none;
+      height: 510px;
+      overflow: visible;
+      background: transparent;
+      border: none;
       user-select: none;
-      background-color: var(--bg);
-      margin-block: 10px;
-      border: 1px dotted var(--border);
+      -webkit-user-select: none;
+      perspective: 1200px;
     }
-    .portrait-pre {
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: clamp(3.8px, 0.43vw, 5.7px);
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      font-variant-ligatures: none;
-      font-feature-settings: "liga" 0, "calt" 0;
-      color: var(--text);
-      white-space: pre;
-      text-align: left;
-    }
-    /* 5-tier photographic luminance shading + electric accent scatter tier */
-    .portrait-pre .t0 { opacity: 0.22; }
-    .portrait-pre .t1 { opacity: 0.42; }
-    .portrait-pre .t2 { opacity: 0.64; }
-    .portrait-pre .t3 { opacity: 0.86; }
-    .portrait-pre .t4 { opacity: 1; font-weight: 700; }
-    .portrait-pre .ta {
-      color: var(--accent);
-      text-shadow: var(--accent-glow);
-      opacity: 1;
-      font-weight: 700;
-    }
-    .portrait-footer {
+
+    /* Top Half-Hanger Mount anchored flush to the sticky top nav bar */
+    .id-hanger-anchor {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 86px;
+      height: 18px;
+      background: linear-gradient(180deg, var(--surface-elevated), var(--border));
+      border: 1px solid var(--border-strong);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dotted var(--border);
-      font-size: 0.7rem;
-      color: var(--text-muted);
+      padding-inline: 10px;
+      z-index: 6;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
     }
-    .portrait-controls {
+    .id-hanger-anchor.is-nav-snap-ready {
+      border-color: var(--accent);
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        0 0 14px rgba(var(--dot-accent-rgb), 0.32);
+    }
+    .id-hanger-rivet {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+      transition: background-color 0.18s var(--ease-out);
+    }
+    .id-hanger-anchor.is-nav-snap-ready .id-hanger-rivet {
+      background-color: var(--accent);
+    }
+    .id-hanger-slot {
+      width: 28px;
+      height: 4px;
+      border-radius: 99px;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    }
+    .id-hanger-anchor.is-nav-snap-ready .id-hanger-slot {
+      border-color: var(--accent);
+      box-shadow: 0 0 6px rgba(var(--dot-accent-rgb), 0.35);
+    }
+
+    /* Woven Lanyard Strap + Metal Clasp dynamically stretching with spring physics */
+    .id-lanyard-strap {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 36px;
+      height: 58px;
+      transform-origin: top center;
+      transform: translateX(-50%) rotate(0deg);
+      z-index: 5;
+      pointer-events: none;
+      will-change: height, transform;
+    }
+    .id-strap-webbing {
+      position: absolute;
+      inset: 0 0 22px 0;
+      border-left: 1.5px solid var(--id-strap-edge);
+      border-right: 1.5px solid var(--id-strap-edge);
+      background-image: repeating-linear-gradient(
+        0deg,
+        var(--id-strap-a) 0px,
+        var(--id-strap-a) 3px,
+        var(--id-strap-b) 3px,
+        var(--id-strap-b) 6px
+      );
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .id-strap-webbing::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--id-strap-edge), transparent);
+      transform: translateX(-50%);
+      opacity: 0.45;
+    }
+    .id-clasp {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .id-clasp-ring {
+      width: 30px;
+      height: 14px;
+      border: 3px solid #9ca3af;
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.25));
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .id-clasp-hook {
+      width: 15px;
+      height: 18px;
+      margin-top: -4px;
+      border-radius: 4px 4px 7px 7px;
+      background: linear-gradient(90deg, #525866 0%, #cbd5e1 48%, #475569 100%);
+      border: 1px solid #1e293b;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Draggable Hanging Card Rig (spring jump + idle sway layer) */
+    .id-card-rig {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      width: clamp(276px, 26vw, 314px);
+      height: 396px;
+      margin-left: calc(clamp(276px, 26vw, 314px) * -0.5);
+      transform-origin: 50% 14px;
+      z-index: 4;
+      touch-action: none;
+      will-change: transform;
+      cursor: grab;
+    }
+    .id-card-rig.is-dragging {
+      cursor: grabbing;
+    }
+    .id-card-shadow {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -16px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45), transparent 72%);
+      filter: blur(5px);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    /* Dedicated 3D Magnetic Mouse Tilt Layer */
+    .id-card-tilt {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .id-card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-out);
+    }
+    .id-card-rig.is-flipped .id-card-flipper {
+      transform: rotateY(180deg);
+    }
+
+    .id-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      clip-path: polygon(
+        18px 0%,
+        calc(100% - 18px) 0%,
+        100% 18px,
+        100% calc(100% - 18px),
+        calc(100% - 18px) 100%,
+        18px 100%,
+        0% calc(100% - 18px),
+        0% 18px
+      );
+      background: linear-gradient(155deg, var(--id-shell-top) 0%, var(--id-shell-bot) 100%);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        inset 0 0 0 1.5px var(--id-bezel),
+        0 22px 42px rgba(0, 0, 0, 0.38);
+    }
+    .id-card-face::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      clip-path: polygon(
+        16px 0%,
+        calc(100% - 16px) 0%,
+        100% 16px,
+        100% calc(100% - 16px),
+        calc(100% - 16px) 100%,
+        16px 100%,
+        0% calc(100% - 16px),
+        0% 16px
+      );
+      border: 1px solid var(--id-bezel);
+      box-shadow: inset 0 0 14px var(--id-rim-glow);
+      pointer-events: none;
+      z-index: 2;
+      animation: idBevelPulse 4.2s ease-in-out infinite;
+    }
+    @keyframes idBevelPulse {
+      0%, 100% {
+        box-shadow: inset 0 0 12px var(--id-rim-glow);
+        opacity: 0.86;
+      }
+      50% {
+        box-shadow:
+          inset 0 0 24px var(--id-rim-glow),
+          0 0 14px var(--id-rim-glow);
+        opacity: 1;
+      }
+    }
+    /* Periodic diagonal metallic sheen sweep across chamfered badge */
+    .id-card-sheen {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .id-card-sheen::after {
+      content: "";
+      position: absolute;
+      top: -35%;
+      left: -85%;
+      width: 65%;
+      height: 170%;
+      background: linear-gradient(
+        105deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.14) 46%,
+        rgba(var(--dot-accent-rgb), 0.18) 50%,
+        rgba(255, 255, 255, 0.12) 54%,
+        transparent 82%
+      );
+      transform: skewX(-18deg) translateX(0%);
+      animation: idSheenSweep 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes idSheenSweep {
+      0%, 56% {
+        transform: skewX(-18deg) translateX(0%);
+        opacity: 0;
+      }
+      62% {
+        opacity: 1;
+      }
+      88% {
+        transform: skewX(-18deg) translateX(360%);
+        opacity: 0.85;
+      }
+      100% {
+        transform: skewX(-18deg) translateX(360%);
+        opacity: 0;
+      }
+    }
+    .id-card-back {
+      transform: rotateY(180deg);
+    }
+    .id-circuit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+      color: var(--accent);
+    }
+
+    /* Card top slot cutout */
+    .id-slot-cutout {
+      position: relative;
+      z-index: 3;
+      width: 52px;
+      height: 11px;
+      margin: 2px auto 10px;
+      border-radius: 99px;
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Portrait window */
+    .id-photo-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      flex: 1;
+      min-height: 196px;
+      border: 1px solid var(--id-bezel);
+      background-color: var(--bg);
+      overflow: hidden;
+      border-radius: 3px;
+    }
+    .id-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+    .id-photo-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 2px 6px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      background-color: var(--id-plate-bg);
+      color: var(--id-sub-ink);
+      border: 1px solid var(--id-bezel);
+    }
+
+    /* Card front bottom nameplate */
+    .id-nameplate {
+      position: relative;
+      z-index: 3;
+      padding-top: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .id-holder-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--id-ink);
+      line-height: 1.15;
+    }
+    .id-holder-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--id-sub-ink);
+      text-transform: uppercase;
+    }
+    .id-holder-inst {
+      margin-top: 3px;
+      padding-top: 5px;
+      border-top: 1px dotted var(--border-strong);
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--id-muted-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Card Back Face: Magnetic Stripe + School ID Specs + Barcode */
+    .id-mag-stripe {
+      position: relative;
+      z-index: 3;
+      margin-inline: -12px;
+      margin-top: 4px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        90deg,
+        #18181b 0px,
+        #27272a 18px,
+        #09090b 36px
+      );
+      border-top: 1px solid var(--id-bezel);
+      border-bottom: 1px solid var(--id-bezel);
+    }
+    .id-back-specs {
+      position: relative;
+      z-index: 3;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.65rem;
+      color: var(--id-muted-ink);
+      flex: 1;
+    }
+    .id-spec-row {
+      display: flex;
+      justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      border-bottom: 1px dotted var(--border);
+      padding-bottom: 4px;
+    }
+    .id-spec-val {
+      color: var(--id-ink);
+      font-weight: 600;
+      text-align: right;
+    }
+    .id-barcode-wrap {
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      padding: 8px 10px 6px;
+      background-color: var(--id-plate-bg);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .id-barcode-bars {
+      width: 100%;
+      height: 26px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--id-ink) 0 2px,
+        transparent 2px 4px,
+        var(--id-ink) 4px 5px,
+        transparent 5px 8px,
+        var(--id-ink) 8px 11px,
+        transparent 11px 13px,
+        var(--id-ink) 13px 14px,
+        transparent 14px 17px
+      );
+      opacity: 0.9;
+    }
+    .id-barcode-code {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--id-muted-ink);
+    }
+
+    .id-hint-line {
+      margin-top: 2px;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.82;
     }
 
     /* Full-width 4-stat ASCII strip below Hero split */
@@ -765,8 +1477,16 @@
       .hero-split {
         grid-template-columns: 1fr;
       }
-      .portrait-pre {
-        font-size: clamp(3.7px, 0.9vw, 5.8px);
+      .id-hang-col {
+        margin-top: 8px;
+      }
+      .id-stage {
+        height: 470px;
+      }
+      .id-card-rig {
+        width: 268px;
+        height: 368px;
+        margin-left: -134px;
       }
       .hero-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -880,6 +1600,10 @@
     .reveal-line.is-revealed {
       opacity: 1;
       transform: translateY(0);
+    }
+    .glitch-char {
+      color: var(--accent);
+      text-shadow: var(--accent-glow);
     }
 
     /* =========================================================================
@@ -1267,47 +1991,117 @@
       white-space: nowrap;
     }
 
-    .contact-form {
+    /* Formspree + ASCII Scramble Contact Form (theme-aware tokens) */
+    #ascii-contact-form {
+      width: 100%;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
+      font-family: var(--font-mono);
     }
-    .field-group {
+    .form-row {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .field-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
+    .form-row label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
       text-transform: uppercase;
+    }
+    .form-row input,
+    .form-row textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 8px 0;
+      outline: none;
+      resize: vertical;
+      min-height: 40px;
+      transition: border-color 0.2s var(--ease-out);
+      width: 100%;
+    }
+    .form-row textarea {
+      min-height: 104px;
+    }
+    .form-row input::placeholder,
+    .form-row textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.72;
+    }
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-bottom-color: var(--accent);
+    }
+    .form-row input.invalid,
+    .form-row textarea.invalid {
+      border-bottom-color: var(--error);
+    }
+    .field-error {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--error);
+      min-height: 15px;
+    }
+    .form-actions {
+      margin-top: 4px;
+    }
+    #cf-submit {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      min-height: 44px;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+    #cf-submit:hover:not(:disabled),
+    #cf-submit:focus-visible:not(:disabled) {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      box-shadow: var(--accent-glow);
+    }
+    #cf-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #cf-status {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      min-height: 20px;
+      margin-top: 2px;
+      font-family: var(--font-mono);
       color: var(--text-muted);
     }
-    .field-input,
-    .field-textarea {
-      width: 100%;
-      background-color: var(--bg);
-      border: 1px dotted var(--border-strong);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      padding: 12px 14px;
-      transition: border-color 0.16s ease;
+    #cf-status.error {
+      color: var(--error);
     }
-    .field-input:focus,
-    .field-textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .field-textarea {
-      min-height: 112px;
-      resize: vertical;
-    }
-    .form-feedback {
-      font-size: 0.8rem;
-      min-height: 1.4em;
+    #cf-status.success {
       color: var(--accent);
+      text-shadow: var(--accent-glow);
     }
+
+    @keyframes cf-dot-pulse {
+      0%, 100% { opacity: 1; }
+      33%      { opacity: 0.2; }
+      66%      { opacity: 0.6; }
+    }
+    .cf-sending-dot {
+      display: inline-block;
+      animation: cf-dot-pulse 1.2s ease-in-out infinite;
+    }
+    .cf-sending-dot:nth-child(2) { animation-delay: 0.2s; }
+    .cf-sending-dot:nth-child(3) { animation-delay: 0.4s; }
+    .cf-sending-dot:nth-child(4) { animation-delay: 0.6s; }
 
     @media (max-width: 860px) {
       .contact-grid {
@@ -1357,6 +2151,48 @@
       color: var(--accent);
       font-family: inherit;
     }
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-admin-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border-bottom: 1px dotted transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .footer-admin-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    html.is-admin-route .page-shell,
+    html.is-admin-route #preloader,
+    html.is-admin-route #dot-wipe,
+    html.is-admin-route #bg-dot-canvas,
+    html.is-admin-route #dot-rain-canvas,
+    html.is-admin-route #dot-cursor,
+    html.is-admin-route #project-modal,
+    html.is-admin-route #terminal-modal,
+    html.is-admin-route .skip-link {
+      display: none !important;
+    }
+    html.is-admin-route body.has-custom-cursor,
+    html.is-admin-route body.has-custom-cursor * {
+      cursor: auto !important;
+    }
+    html.is-admin-route body.has-custom-cursor a,
+    html.is-admin-route body.has-custom-cursor button,
+    html.is-admin-route body.has-custom-cursor select {
+      cursor: pointer !important;
+    }
+    html.is-admin-route body.has-custom-cursor input,
+    html.is-admin-route body.has-custom-cursor textarea {
+      cursor: text !important;
+    }
 
     /* =========================================================================
        13. MODALS: PROJECT INSPECTOR & MINI TERMINAL OVERLAY ("help")
@@ -1372,7 +2208,7 @@
       padding: 20px;
     }
     html[data-theme="light"] .modal-backdrop {
-      background-color: rgba(244, 244, 240, 0.86);
+      background-color: rgba(252, 250, 242, 0.88);
     }
     .modal-backdrop.is-open {
       display: flex;
@@ -1496,9 +2332,22 @@
         animation: none;
       }
       .blink-dot,
-      .hero-cursor {
+      .hero-cursor,
+      .cf-sending-dot,
+      .id-card-face::before,
+      .id-card-sheen::after {
         animation: none;
         opacity: 1;
+      }
+      .id-card-sheen {
+        display: none;
+      }
+      .id-card-tilt {
+        transform: none !important;
+      }
+      .site-header::after {
+        transition: none;
+        transform: translateX(-50%);
       }
       .reveal-line {
         opacity: 1;
@@ -1510,9 +2359,215 @@
         display: none;
       }
     }
+
+    /* =========================================================================
+       15. PRINT STYLESHEET (A4 MONOCHROME RESUME EXPORT)
+       ========================================================================= */
+    #print-resume {
+      display: none;
+    }
+
+    @media print {
+      *,
+      *::before,
+      *::after {
+        background: transparent !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        animation: none !important;
+        transition: none !important;
+        filter: none !important;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 18mm 20mm 18mm 20mm;
+      }
+
+      html,
+      body {
+        width: 100%;
+        font-size: 10.5pt;
+        font-family: "JetBrains Mono", "Courier New", Courier, monospace;
+        line-height: 1.55;
+        color: #000;
+        background: #fff;
+      }
+
+      body > * {
+        display: none !important;
+      }
+
+      #print-resume {
+        display: block !important;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .print-name {
+        font-size: 21pt;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-bottom: 2pt solid #000;
+        padding-bottom: 5pt;
+        margin-bottom: 4pt;
+      }
+
+      .print-tagline {
+        font-size: 9.5pt;
+        letter-spacing: 0.07em;
+        margin-bottom: 2pt;
+      }
+
+      .print-availability {
+        font-size: 8.5pt;
+        letter-spacing: 0.05em;
+        margin-bottom: 14pt;
+      }
+
+      .print-availability::before {
+        content: "● ";
+      }
+
+      .print-section-title {
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border-bottom: 0.5pt solid #000;
+        padding-bottom: 3pt;
+        margin: 13pt 0 7pt;
+      }
+
+      .print-bio {
+        font-size: 9.5pt;
+        line-height: 1.6;
+        max-width: 74ch;
+        margin-bottom: 10pt;
+      }
+
+      .print-skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4pt 22pt;
+        margin-bottom: 4pt;
+      }
+
+      .print-skill-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6pt;
+        font-size: 9pt;
+      }
+
+      .print-skill-name {
+        flex-shrink: 0;
+      }
+
+      .print-skill-bar {
+        font-size: 8pt;
+        letter-spacing: 0.04em;
+        color: #000;
+      }
+
+      .print-timeline-entry {
+        margin-bottom: 9pt;
+        padding-left: 10pt;
+        border-left: 1pt solid #000;
+      }
+
+      .print-timeline-title {
+        font-size: 9.5pt;
+        font-weight: 700;
+      }
+
+      .print-timeline-sub {
+        font-size: 8.5pt;
+      }
+
+      .print-timeline-desc {
+        font-size: 8.5pt;
+        line-height: 1.45;
+        margin-top: 2pt;
+      }
+
+      .print-timeline-date {
+        font-size: 8pt;
+        letter-spacing: 0.06em;
+      }
+
+      .print-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5pt 18pt;
+        margin-top: 12pt;
+        padding-top: 7pt;
+        border-top: 0.5pt solid #000;
+        font-size: 8.5pt;
+        letter-spacing: 0.03em;
+      }
+
+      .print-contact a {
+        color: #000 !important;
+        text-decoration: none;
+      }
+
+      .print-contact a[href^="http"]::after,
+      .print-contact a[href^="mailto"]::after {
+        content: " (" attr(href) ")";
+        font-size: 7.5pt;
+        letter-spacing: 0;
+      }
+
+      .print-footer {
+        margin-top: 16pt;
+        font-size: 8pt;
+        letter-spacing: 0.06em;
+        text-align: center;
+        border-top: 0.5pt dotted #000;
+        padding-top: 6pt;
+      }
+
+      .print-section-title,
+      .print-name {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      .print-timeline-entry,
+      .print-skill-row {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      canvas,
+      #dot-cursor,
+      #preloader,
+      #dot-wipe,
+      #bg-dot-canvas,
+      #dot-rain-canvas,
+      .crt-scanlines,
+      .page-shell,
+      .modal-backdrop,
+      nav,
+      header,
+      footer:not(#print-resume footer),
+      [aria-hidden="true"] {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="is-preloading">
+  <script>
+    if (window.location.pathname.indexOf('/admin') === 0) {
+      document.documentElement.classList.add('is-admin-route');
+      document.body.classList.remove('is-preloading');
+    }
+  </script>
   <a href="#main-content" class="skip-link">[ SKIP TO CONTENT ]</a>
 
   <!-- Full-screen animated dot-grid background canvas -->
@@ -1521,25 +2576,16 @@
   <!-- Subtle CRT scanlines via CSS only -->
   <div class="crt-scanlines" aria-hidden="true"></div>
 
-  <!-- Custom dot-ring cursor (hidden on touch/coarse pointer & reduced motion) -->
-  <div id="dot-cursor" aria-hidden="true">
-    <div class="cursor-ring">
-      <span class="cursor-center">·</span>
-      <span class="cursor-dot" style="transform: translate(13px, -5px);">·</span>
-      <span class="cursor-dot" style="transform: translate(9px, 5px);">·</span>
-      <span class="cursor-dot" style="transform: translate(-1px, 9px);">·</span>
-      <span class="cursor-dot" style="transform: translate(-11px, 5px);">·</span>
-      <span class="cursor-dot" style="transform: translate(-15px, -5px);">·</span>
-      <span class="cursor-dot" style="transform: translate(-11px, -15px);">·</span>
-      <span class="cursor-dot" style="transform: translate(-1px, -19px);">·</span>
-      <span class="cursor-dot" style="transform: translate(9px, -15px);">·</span>
-    </div>
-  </div>
+  <!-- Precision dot-crosshair reticle cursor (fine pointer & reduced motion aware) -->
+  <div id="dot-cursor" aria-hidden="true"></div>
 
-  <!-- Preloader: dot-grid counter 0-100% dissolving into Hero -->
+  <!-- Reusable ASCII Matrix Spinner & Async Task Loader -->
   <div id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
     <pre class="preloader-matrix" id="preloader-matrix" aria-hidden="true"></pre>
-    <div class="preloader-counter" id="preloader-counter">000%</div>
+    <div class="loader-spinner-row">
+      <span class="loader-spinner-glyph" id="loader-spinner-glyph" aria-hidden="true">⠋</span>
+      <span class="loader-status-label" id="loader-status-label">INITIALIZING DOT-MATRIX SHELL</span>
+    </div>
     <div class="preloader-bar" id="preloader-bar">[ ·························· ]</div>
   </div>
 
@@ -1596,15 +2642,15 @@
               <div class="live-telemetry">
                 <span class="live-status">
                   <span class="blink-dot" aria-hidden="true">●</span>
-                  AVAILABLE FOR WORK
+                  <span id="hero-availability">AVAILABLE FOR WORK</span>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span class="live-clock" id="local-clock">IST --:--:--</span>
                 <span aria-hidden="true">·</span>
-                <span>TUMKUR, IN</span>
+                <span id="hero-location">TUMKUR, IN</span>
               </div>
 
-              <p class="hero-kicker" style="margin-top: 28px;">
+              <p class="hero-kicker" id="hero-kicker" style="margin-top: 28px;">
                 B.E. CSE (AI &amp; ML) · SIDDAGANGA INSTITUTE OF TECHNOLOGY
               </p>
 
@@ -1612,11 +2658,11 @@
                 <span id="hero-name-decode" data-final="MOHAN RATHOD">MOHAN RATHOD</span><span class="hero-cursor" aria-hidden="true">█</span>
               </h1>
 
-              <p class="hero-role">
+              <p class="hero-role" id="hero-role">
                 AI &amp; ML Engineer · Full-Stack Systems Developer
               </p>
 
-              <p class="hero-tagline">
+              <p class="hero-tagline" id="hero-tagline">
                 Building edge computer vision pipelines, retrieval-augmented intelligence,
                 and tactile web interfaces engineered from first principles.
               </p>
@@ -1633,59 +2679,130 @@
                 <button type="button" class="ascii-btn" id="open-terminal-btn">
                   [ &gt;_ TERMINAL ]
                 </button>
+                <button type="button" class="ascii-btn" id="print-resume-btn">
+                  [ PRINT RESUME ]
+                </button>
               </div>
 
               <p class="hero-hint">
-                Move cursor across portrait to scatter dots · Type <kbd>help</kbd> anywhere for terminal
+                Pull ID badge down &amp; release to jump · Type <kbd>help</kbd> anywhere for terminal
               </p>
             </div>
           </div>
 
-          <!-- Right: Interactive Spring-Physics ASCII Portrait -->
-          <div class="portrait-frame">
-            <span class="corner tl" aria-hidden="true">┌</span>
-            <span class="corner tr" aria-hidden="true">┐</span>
-            <span class="corner bl" aria-hidden="true">└</span>
-            <span class="corner br" aria-hidden="true">┘</span>
+          <!-- Right: Unboxed Hanging School-Style Magnetic ID Card Attached to Top Nav Bar -->
+          <div class="id-hang-col">
+            <div class="id-stage" id="id-stage">
+              <!-- Top Half-Hanger Anchor Bracket Flush to Nav Bar Edge -->
+              <div class="id-hanger-anchor" aria-hidden="true">
+                <span class="id-hanger-rivet"></span>
+                <span class="id-hanger-slot"></span>
+                <span class="id-hanger-rivet"></span>
+              </div>
 
-            <div class="portrait-topbar">
-              <span>MOHAN_RATHOD.MAT · <span id="portrait-mode-tag">HALFTONE</span></span>
-              <span id="portrait-dims">-- x -- · -- CELLS</span>
-            </div>
+              <!-- Elastic Woven Lanyard Strap & Metal Snap Clasp -->
+              <div class="id-lanyard-strap" id="id-lanyard-strap" aria-hidden="true">
+                <div class="id-strap-webbing"></div>
+                <div class="id-clasp">
+                  <div class="id-clasp-ring"></div>
+                  <div class="id-clasp-hook"></div>
+                </div>
+              </div>
 
-            <div class="portrait-stage" id="portrait-stage">
-              <pre
-                id="ascii-portrait"
-                class="portrait-pre"
-                role="img"
-                aria-label="Interactive 5-tier shaded ASCII dot-matrix portrait of Mohan Rathod wearing glasses and a dark navy suit; characters glow, ripple, and scatter near the cursor and re-assemble with spring physics."
-              ></pre>
-            </div>
+              <!-- Draggable Spring-Physics Magnetic ID Card -->
+              <div
+                class="id-card-rig"
+                id="id-card"
+                data-id-grab="true"
+                role="region"
+                aria-label="Interactive hanging magnetic ID card for Mohan Rathod, B.E. CSE (AI & ML) at SIT Tumkur. Pull down and release to jump, or click to flip and inspect the magnetic stripe."
+              >
+                <div class="id-card-shadow" id="id-card-shadow" aria-hidden="true"></div>
 
-            <div class="portrait-footer">
-              <span id="portrait-status">INTERACTIVE · HOVER / TOUCH</span>
-              <div class="portrait-controls">
-                <button
-                  type="button"
-                  class="ascii-btn-sm"
-                  id="portrait-ramp-btn"
-                  aria-pressed="false"
-                >
-                  [ MODE: HALFTONE ]
-                </button>
-                <button type="button" class="ascii-btn-sm" id="portrait-reassemble-btn">
-                  [ RE-ASSEMBLE ]
-                </button>
-                <button type="button" class="ascii-btn-sm" id="portrait-export-btn">
-                  [ SAVE .TXT ]
-                </button>
+                <div class="id-card-tilt" id="id-card-tilt">
+                  <div class="id-card-flipper">
+                    <!-- Front Face -->
+                    <div class="id-card-face id-card-front">
+                      <span class="id-card-sheen" aria-hidden="true"></span>
+                      <svg class="id-circuit-svg" viewBox="0 0 280 356" fill="none" aria-hidden="true">
+                        <path d="M12 40 L38 14 L76 14" stroke="currentColor" stroke-width="1" />
+                        <circle cx="78" cy="14" r="2" fill="currentColor" />
+                        <path d="M268 156 L268 205 L254 218 L254 248" stroke="currentColor" stroke-width="1" />
+                        <circle cx="254" cy="250" r="2" fill="currentColor" />
+                        <path d="M12 296 L12 328 L34 346 L86 346" stroke="currentColor" stroke-width="1" />
+                        <circle cx="88" cy="346" r="2" fill="currentColor" />
+                        <path d="M268 312 L246 334 L198 334" stroke="currentColor" stroke-width="1" />
+                        <circle cx="196" cy="334" r="2" fill="currentColor" />
+                      </svg>
+
+                      <div class="id-slot-cutout" aria-hidden="true"></div>
+
+                      <div class="id-photo-wrap">
+                        <img
+                          id="id-card-photo"
+                          class="id-photo-img"
+                          src="/assets/aistudio/mohan_photo-40kb_d6d555d3.jpeg"
+                          alt="Mohan Rathod — CSE (AI & ML) student portrait"
+                          draggable="false"
+                        />
+                        <span class="id-photo-badge">SIT · AIML</span>
+                      </div>
+
+                      <div class="id-nameplate">
+                        <h2 class="id-holder-name" id="id-holder-name">MOHAN RATHOD</h2>
+                        <p class="id-holder-role" id="id-holder-role">CSE AIML ENGINEER</p>
+                        <div class="id-holder-inst">
+                          <span id="id-holder-inst-name">SIDDAGANGA INST. TECH</span>
+                          <span id="id-holder-code">ID // 24AI061</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Back Face (Magnetic Stripe & School ID Metadata) -->
+                    <div class="id-card-face id-card-back">
+                      <span class="id-card-sheen" aria-hidden="true"></span>
+                      <div class="id-slot-cutout" aria-hidden="true"></div>
+                      <div class="id-mag-stripe" aria-hidden="true"></div>
+
+                      <div class="id-back-specs">
+                        <div class="id-spec-row">
+                          <span>HOLDER</span>
+                          <span class="id-spec-val" id="id-spec-holder">MOHAN RATHOD</span>
+                        </div>
+                        <div class="id-spec-row">
+                          <span>DEGREE</span>
+                          <span class="id-spec-val" id="id-spec-degree">B.E. CSE (AI &amp; ML)</span>
+                        </div>
+                        <div class="id-spec-row">
+                          <span>CAMPUS</span>
+                          <span class="id-spec-val" id="id-spec-campus">SIT TUMKUR, IN</span>
+                        </div>
+                        <div class="id-spec-row">
+                          <span>VALIDITY</span>
+                          <span class="id-spec-val" id="id-spec-validity">2024 — 2028</span>
+                        </div>
+                        <div class="id-spec-row">
+                          <span>ACCESS</span>
+                          <span class="id-spec-val" id="id-spec-access" style="color: var(--id-sub-ink);">OPEN · LABS</span>
+                        </div>
+                      </div>
+
+                      <div class="id-barcode-wrap" aria-hidden="true">
+                        <div class="id-barcode-bars"></div>
+                        <span class="id-barcode-code" id="id-barcode-code">*SIT-24AI061-MOHAN-R*</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+
+            <p class="id-hint-line">PULL DOWN TO JUMP · CLICK TO FLIP</p>
           </div>
         </div>
 
         <!-- 4-Column Summary Strip Below Hero Split -->
-        <div class="hero-metrics" aria-label="Academic and engineering summary">
+        <div class="hero-metrics" id="hero-metrics" aria-label="Academic and engineering summary">
           <div class="metric-cell">
             <span class="metric-label">DEGREE &amp; TRACK</span>
             <span class="metric-value">B.E. CSE (AI &amp; ML)</span>
@@ -1746,20 +2863,20 @@
       <section id="work" class="section-block container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">01 · SELECTED WORK</p>
-            <h2 class="section-title reveal-line" data-reveal-text>
+            <p class="section-kicker" id="work-kicker">01 · SELECTED WORK</p>
+            <h2 class="section-title reveal-line" id="work-title" data-reveal-text>
               Applied AI &amp; Systems Architecture
             </h2>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter projects by category">
-            <button type="button" class="ascii-btn-sm" data-filter="all" aria-pressed="true">
+            <button type="button" class="ascii-btn-sm" id="filter-btn-all" data-filter="all" aria-pressed="true">
               [ ALL · 06 ]
             </button>
-            <button type="button" class="ascii-btn-sm" data-filter="aiml" aria-pressed="false">
+            <button type="button" class="ascii-btn-sm" id="filter-btn-aiml" data-filter="aiml" aria-pressed="false">
               [ AI / ML · 04 ]
             </button>
-            <button type="button" class="ascii-btn-sm" data-filter="systems" aria-pressed="false">
+            <button type="button" class="ascii-btn-sm" id="filter-btn-systems" data-filter="systems" aria-pressed="false">
               [ FULL-STACK · 02 ]
             </button>
           </div>
@@ -1952,12 +3069,12 @@
       <section id="about" class="section-block container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">02 · ABOUT &amp; CAPABILITIES</p>
-            <h2 class="section-title reveal-line" data-reveal-text>
+            <p class="section-kicker" id="about-kicker">02 · ABOUT &amp; CAPABILITIES</p>
+            <h2 class="section-title reveal-line" id="about-title" data-reveal-text>
               Bridging Neural Models &amp; Clean Software
             </h2>
           </div>
-          <p class="section-sub">
+          <p class="section-sub" id="about-subtitle">
             Undergraduate researcher and software builder in Tumkur focused on practical machine
             learning, fast inference, and expressive minimal interfaces.
           </p>
@@ -1970,7 +3087,7 @@
             <span class="corner bl" aria-hidden="true">└</span>
             <span class="corner br" aria-hidden="true">┘</span>
 
-            <div class="about-prose">
+            <div class="about-prose" id="about-prose">
               <p>
                 I am <strong>Mohan Rathod</strong>, pursuing my Bachelor of Engineering in
                 <strong>Computer Science &amp; Engineering (AI &amp; ML)</strong> at
@@ -1988,7 +3105,7 @@
               </p>
             </div>
 
-            <div class="about-details-list">
+            <div class="about-details-list" id="about-details-list">
               <div>
                 <span class="detail-item-label">INSTITUTION</span>
                 <span>SIT, Tumkur (CSE AIML)</span>
@@ -2015,7 +3132,7 @@
             <span class="corner bl" aria-hidden="true">└</span>
             <span class="corner br" aria-hidden="true">┘</span>
 
-            <div class="skills-panel">
+            <div class="skills-panel" id="skills-panel">
               <div>
                 <h3 class="skill-group-title">· MACHINE LEARNING &amp; VISION</h3>
                 <div class="skill-row">
@@ -2078,18 +3195,18 @@
       <section id="experience" class="section-block container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">02B · CHRONOLOGY</p>
-            <h2 class="section-title reveal-line" data-reveal-text>
+            <p class="section-kicker" id="timeline-kicker">02B · CHRONOLOGY</p>
+            <h2 class="section-title reveal-line" id="timeline-title" data-reveal-text>
               Education &amp; Engineering Timeline
             </h2>
           </div>
-          <p class="section-sub">
+          <p class="section-sub" id="timeline-subtitle">
             Academic foundation at Siddaganga Institute of Technology paired with hands-on
             research and campus leadership.
           </p>
         </div>
 
-        <div class="timeline-list">
+        <div class="timeline-list" id="timeline-list">
           <article class="timeline-item reveal-line">
             <div class="timeline-date">2024 — PRESENT</div>
             <div class="timeline-spine" aria-hidden="true">
@@ -2166,12 +3283,12 @@
       <section id="contact" class="section-block container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">03 · CONTACT</p>
-            <h2 class="section-title reveal-line" data-reveal-text>
+            <p class="section-kicker" id="contact-kicker">03 · CONTACT</p>
+            <h2 class="section-title reveal-line" id="contact-title" data-reveal-text>
               Initiate a Conversation
             </h2>
           </div>
-          <p class="section-sub">
+          <p class="section-sub" id="contact-subtitle">
             Available for AI/ML internships, research collaborations, and full-stack product
             engineering in Bengaluru, Tumkur, or remote.
           </p>
@@ -2185,106 +3302,119 @@
             <span class="corner bl" aria-hidden="true">└</span>
             <span class="corner br" aria-hidden="true">┘</span>
 
-            <div class="contact-channels">
+            <div class="contact-channels" id="contact-channels">
               <div class="channel-row">
                 <span class="channel-label">EMAIL</span>
-                <a href="mailto:mohan.rathod@sit.ac.in" class="channel-value">
-                  mohan.rathod@sit.ac.in
+                <a href="mailto:mohanrathod7486@gmail.com" class="channel-value">
+                  mohanrathod7486@gmail.com
                 </a>
                 <button
                   type="button"
                   class="ascii-btn-sm"
                   id="copy-email-btn"
-                  data-email="mohan.rathod@sit.ac.in"
+                  data-email="mohanrathod7486@gmail.com"
                 >
                   [ COPY ]
                 </button>
               </div>
 
               <a
-                href="https://github.com/mohanrathod"
+                href="https://github.com/mohan-rathod-git"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="channel-row"
               >
                 <span class="channel-label">GITHUB</span>
-                <span class="channel-value">github.com/mohanrathod</span>
+                <span class="channel-value">github.com/mohan-rathod-git</span>
                 <span class="channel-action">-&gt;</span>
               </a>
 
               <a
-                href="https://linkedin.com/in/mohanrathod"
+                href="https://www.linkedin.com/in/-mohanrathod/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="channel-row"
               >
                 <span class="channel-label">LINKEDIN</span>
-                <span class="channel-value">linkedin.com/in/mohanrathod</span>
+                <span class="channel-value">linkedin.com/in/-mohanrathod</span>
                 <span class="channel-action">-&gt;</span>
               </a>
 
               <a
-                href="https://x.com/mohanrathod_ai"
+                href="https://www.youtube.com/@MOHANRATHOD555"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="channel-row"
               >
-                <span class="channel-label">X / TWITTER</span>
-                <span class="channel-value">x.com/mohanrathod_ai</span>
+                <span class="channel-label">YOUTUBE</span>
+                <span class="channel-value">youtube.com/@MOHANRATHOD555</span>
                 <span class="channel-action">-&gt;</span>
               </a>
             </div>
           </div>
 
-          <!-- Interactive ASCII Dispatch Form -->
+          <!-- Interactive Formspree + ASCII Scramble Contact Form -->
           <div class="ascii-box reveal-line">
             <span class="corner tl" aria-hidden="true">┌</span>
             <span class="corner tr" aria-hidden="true">┐</span>
             <span class="corner bl" aria-hidden="true">└</span>
             <span class="corner br" aria-hidden="true">┘</span>
 
-            <form class="contact-form" id="contact-form" novalidate>
-              <div class="field-group">
-                <label class="field-label" for="msg-name">YOUR NAME</label>
+            <!-- Replace YOUR_FORMSPREE_ID in script with your ID from formspree.io/forms -->
+            <form id="ascii-contact-form" autocomplete="off" novalidate>
+              <div class="form-row">
+                <label for="cf-name">[ NAME ]</label>
                 <input
-                  class="field-input"
-                  id="msg-name"
+                  id="cf-name"
                   name="name"
                   type="text"
-                  placeholder="e.g. Aditi Sharma"
+                  placeholder="your name_"
+                  autocomplete="name"
                   required
                 />
+                <span class="field-error" id="err-name"></span>
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="msg-email">YOUR EMAIL</label>
+              <div class="form-row">
+                <label for="cf-email">[ EMAIL ]</label>
                 <input
-                  class="field-input"
-                  id="msg-email"
+                  id="cf-email"
                   name="email"
                   type="email"
-                  placeholder="name@company.com"
+                  placeholder="you@domain.com_"
+                  autocomplete="email"
                   required
                 />
+                <span class="field-error" id="err-email"></span>
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="msg-body">MESSAGE</label>
+              <div class="form-row">
+                <label for="cf-msg">[ MESSAGE ]</label>
                 <textarea
-                  class="field-textarea"
-                  id="msg-body"
+                  id="cf-msg"
                   name="message"
-                  placeholder="Project brief, internship role, or research idea..."
+                  rows="5"
+                  placeholder="what's on your mind_"
                   required
                 ></textarea>
+                <span class="field-error" id="err-msg"></span>
               </div>
 
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-                <button type="submit" class="ascii-btn primary">
-                  [ SEND DISPATCH -&gt; ]
-                </button>
-                <span class="form-feedback" id="form-feedback" role="status" aria-live="polite"></span>
+              <!-- Honeypot — hidden from humans, catches automated bots -->
+              <input
+                type="text"
+                name="_gotcha"
+                id="cf-gotcha"
+                style="display: none;"
+                tabindex="-1"
+                autocomplete="off"
+              />
+
+              <div class="form-actions">
+                <button type="submit" id="cf-submit">[ SEND MESSAGE ]</button>
               </div>
+
+              <div id="cf-status" aria-live="polite" aria-atomic="true"></div>
             </form>
           </div>
         </div>
@@ -2308,15 +3438,18 @@
         </div>
 
         <div class="footer-bottom">
-          <span>
+          <span id="footer-copy">
             © 2026 MOHAN RATHOD · CSE (AI &amp; ML) · SIDDAGANGA INSTITUTE OF TECHNOLOGY, TUMKUR
           </span>
           <span class="footer-easter-hint">
             TYPE <code>help</code> FOR TERMINAL · KONAMI CODE FOR DOT RAIN
           </span>
-          <button type="button" class="ascii-btn-sm" id="back-to-top-btn">
-            [ ↑ BACK TO TOP ]
-          </button>
+          <div class="footer-actions">
+            <a href="/admin" id="footer-admin-link" class="footer-admin-link">[ ADMIN ]</a>
+            <button type="button" class="ascii-btn-sm" id="back-to-top-btn">
+              [ ↑ BACK TO TOP ]
+            </button>
+          </div>
         </div>
       </div>
     </footer>
@@ -2397,39 +3530,158 @@
           type="text"
           autocomplete="off"
           spellcheck="false"
-          placeholder="type a command (help, about, projects, contact, theme, rain)..."
+          placeholder="type a command (help, about, projects, fetch, theme, rain)..."
         />
       </form>
 
       <div class="terminal-shortcuts" aria-label="Quick terminal commands">
         <button type="button" class="ascii-btn-sm" data-cmd="about">[ about ]</button>
         <button type="button" class="ascii-btn-sm" data-cmd="projects">[ projects ]</button>
+        <button type="button" class="ascii-btn-sm" data-cmd="fetch">[ fetch ]</button>
         <button type="button" class="ascii-btn-sm" data-cmd="contact">[ contact ]</button>
         <button type="button" class="ascii-btn-sm" data-cmd="theme">[ theme ]</button>
+        <button type="button" class="ascii-btn-sm" data-cmd="print">[ print ]</button>
         <button type="button" class="ascii-btn-sm" data-cmd="rain">[ rain ]</button>
       </div>
     </div>
   </div>
+
+  <!-- Hidden on screen, rendered as monochrome A4 resume in @media print -->
+  <div id="print-resume">
+    <div class="print-name" id="print-name">Mohan Rathod</div>
+    <div class="print-tagline" id="print-tagline">AI &amp; ML Engineer · Full-Stack Systems Developer · B.E. CSE (AI &amp; ML), SIT Tumkur</div>
+    <div class="print-availability" id="print-availability">Available for AI/ML internships, research collaborations, and freelance work · Tumkur, India</div>
+
+    <div class="print-section-title">About</div>
+    <p class="print-bio" id="print-bio">
+      Pursuing a Bachelor of Engineering in Computer Science &amp; Engineering (AI &amp; ML) at
+      Siddaganga Institute of Technology, Tumkur. My work sits at the intersection of deep
+      learning and production systems engineering — focusing on model quantization, vector
+      indexing, low-latency APIs, and deterministic web interfaces. Languages: English, Kannada, Hindi.
+    </p>
+
+    <div class="print-section-title">Technical Skills</div>
+    <div class="print-skills-grid" id="print-skills-grid">
+      <div class="print-skill-row">
+        <span class="print-skill-name">Python / PyTorch</span>
+        <span class="print-skill-bar">●●●●●●●●●○ 92%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">TypeScript / JavaScript</span>
+        <span class="print-skill-bar">●●●●●●●●●○ 90%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">Computer Vision / OpenCV</span>
+        <span class="print-skill-bar">●●●●●●●●○○ 88%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">LangChain / FAISS / RAG</span>
+        <span class="print-skill-bar">●●●●●●●●○○ 86%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">FastAPI / Node.js</span>
+        <span class="print-skill-bar">●●●●●●●●○○ 85%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">React / HTML5 Canvas</span>
+        <span class="print-skill-bar">●●●●●●●●○○ 84%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">TensorFlow / ONNX</span>
+        <span class="print-skill-bar">●●●●●●●●○○ 82%</span>
+      </div>
+      <div class="print-skill-row">
+        <span class="print-skill-name">PostgreSQL / Docker / Linux</span>
+        <span class="print-skill-bar">●●●●●●●●○○ 80%</span>
+      </div>
+    </div>
+
+    <div class="print-section-title">Education &amp; Experience</div>
+    <div id="print-timeline-list">
+      <div class="print-timeline-entry">
+        <div class="print-timeline-title">B.E. Computer Science &amp; Engineering (AI &amp; ML)</div>
+        <div class="print-timeline-sub">Siddaganga Institute of Technology (SIT) · Tumkur</div>
+        <div class="print-timeline-date">2024 — PRESENT</div>
+        <div class="print-timeline-desc">
+          Core coursework in neural networks, statistical learning, algorithms, database systems,
+          and operating systems while building applied vision and NLP prototypes.
+        </div>
+      </div>
+
+      <div class="print-timeline-entry">
+        <div class="print-timeline-title">AI / ML Engineering Intern</div>
+        <div class="print-timeline-sub">Applied Vision Lab · Remote</div>
+        <div class="print-timeline-date">2025</div>
+        <div class="print-timeline-desc">
+          Engineered ONNX model quantization and dynamic batching services for multi-camera object
+          tracking, reducing edge inference latency by 42%.
+        </div>
+      </div>
+
+      <div class="print-timeline-entry">
+        <div class="print-timeline-title">Technical Lead · AI &amp; Open Source Chapter</div>
+        <div class="print-timeline-sub">SIT Tumkur Student Developer Community</div>
+        <div class="print-timeline-date">2024 — 2025</div>
+        <div class="print-timeline-desc">
+          Organized hands-on PyTorch workshops, code review clinics, and 24-hour campus hackathons
+          mentoring 80+ junior CSE and AIML engineers.
+        </div>
+      </div>
+
+      <div class="print-timeline-entry">
+        <div class="print-timeline-title">Full-Stack &amp; Hackathon Builder</div>
+        <div class="print-timeline-sub">Independent Projects · Karnataka</div>
+        <div class="print-timeline-date">2023 — 2024</div>
+        <div class="print-timeline-desc">
+          Shipped end-to-end web utilities, OCR converters, and real-time telemetry dashboards with
+          a focus on clean architecture and zero bloat.
+        </div>
+      </div>
+    </div>
+
+    <div class="print-section-title">Contact</div>
+    <div class="print-contact" id="print-contact">
+      <a href="mailto:mohanrathod7486@gmail.com">Email</a>
+      <a href="https://github.com/mohan-rathod-git">GitHub</a>
+      <a href="https://www.linkedin.com/in/-mohanrathod/">LinkedIn</a>
+      <a href="https://www.youtube.com/@MOHANRATHOD555">YouTube</a>
+      <a href="https://mohanrathod.dev">Portfolio</a>
+    </div>
+
+    <div class="print-footer" id="print-footer">
+      MOHAN.R · PORTFOLIO · mohanrathod.dev · SIT TUMKUR
+    </div>
+  </div>
+
+  <!-- React mount root for private /admin & /admin/login studio -->
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 
   <script>
     (() => {
       'use strict';
 
       /* =======================================================================
-         CONFIGURATION — PORTRAIT SOURCE & GLOBAL PREFERENCES
-         Swap PORTRAIT_SRC with any local path, relative path, or data URI.
+         CONFIGURATION — ID BADGE PHOTO & GLOBAL PREFERENCES
          ======================================================================= */
       const PORTRAIT_SRC = '/assets/aistudio/mohan_photo-40kb_d6d555d3.jpeg';
-
       const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const PORTRAIT_MODES = ['halftone', 'dots', 'edges'];
-      const RAMPS = {
-        halftone: ' .·:-=+*#%@',
-        dots: ' .·∙•°oO●',
-        edges: ' ·:+*#'
+      let isBridgePaused = window.location.pathname.indexOf('/admin') === 0;
+
+      const activePortfolioState = {
+        formspreeId: 'YOUR_FORMSPREE_ID',
+        email: 'mohanrathod7486@gmail.com',
+        githubUrl: 'https://github.com/mohan-rathod-git',
+        linkedinUrl: 'https://www.linkedin.com/in/-mohanrathod/',
+        youtubeUrl: 'https://www.youtube.com/@MOHANRATHOD555',
+        portfolioUrl: 'https://mohanrathod.dev',
+        aboutSummary: 'Mohan Rathod — B.E. CSE (AI & ML) at Siddaganga Institute of Technology, Tumkur.',
+        aboutLine2: 'Focused on edge computer vision, multilingual RAG pipelines, and minimal web systems.',
+        mlSkillsText: 'Python, PyTorch, TensorFlow, OpenCV, LangChain, FAISS, ONNX',
+        sysSkillsText: 'TypeScript, React, Node.js, FastAPI, PostgreSQL, Docker, Linux'
       };
 
-      const PROJECT_DATA = {
+      let PROJECT_DATA = {
         neuralsight: {
           meta: '01 · COMPUTER VISION · 2025',
           title: 'NeuralSight Edge Vision',
@@ -2440,7 +3692,7 @@
             'Reduced memory footprint by 38% via structured channel pruning without mAP degradation.'
           ],
           stack: 'Python · PyTorch · ONNX Runtime · OpenCV · FastAPI',
-          link: 'https://github.com/mohanrathod/neuralsight'
+          link: 'https://github.com/mohan-rathod-git/neuralsight'
         },
         kisanrag: {
           meta: '02 · MULTILINGUAL RAG · 2025',
@@ -2452,7 +3704,7 @@
             'Delivered an accessible low-bandwidth React interface tailored for rural mobile networks.'
           ],
           stack: 'Python · LangChain · FAISS · Sentence-Transformers · React',
-          link: 'https://github.com/mohanrathod/kisanrag'
+          link: 'https://github.com/mohan-rathod-git/kisanrag'
         },
         pulsegrad: {
           meta: '03 · ML INFRASTRUCTURE · 2025',
@@ -2464,7 +3716,7 @@
             'Flags vanishing or exploding layer gradients automatically with checkpoint alerts.'
           ],
           stack: 'Python · PyTorch · CUDA · TypeScript · WebSockets',
-          link: 'https://github.com/mohanrathod/pulsegrad'
+          link: 'https://github.com/mohan-rathod-git/pulsegrad'
         },
         docuscribe: {
           meta: '04 · VISION TRANSFORMER · 2024',
@@ -2476,7 +3728,7 @@
             'Containerized batch worker deployed with Docker and FastAPI.'
           ],
           stack: 'PyTorch · TrOCR · OpenCV · FastAPI · Docker',
-          link: 'https://github.com/mohanrathod/docuscribe'
+          link: 'https://github.com/mohan-rathod-git/docuscribe'
         },
         campusgrid: {
           meta: '05 · FULL-STACK SYSTEMS · 2024',
@@ -2488,7 +3740,7 @@
             'Maintained sub-60ms API p95 response times under peak pre-exam traffic.'
           ],
           stack: 'TypeScript · Node.js · PostgreSQL · Express · Docker',
-          link: 'https://github.com/mohanrathod/campusgrid'
+          link: 'https://github.com/mohan-rathod-git/campusgrid'
         },
         dotmatrix: {
           meta: '06 · CREATIVE TECHNOLOGY · 2026',
@@ -2500,7 +3752,7 @@
             'Strict accessibility support with prefers-reduced-motion and semantic ARIA labeling.'
           ],
           stack: 'HTML5 · Canvas 2D · Vanilla JavaScript · CSS Custom Properties',
-          link: 'https://github.com/mohanrathod/dotmatrix-ui'
+          link: 'https://github.com/mohan-rathod-git/dotmatrix-ui'
         }
       };
 
@@ -2542,7 +3794,7 @@
       }
 
       /* =======================================================================
-         THEME TOGGLE (DARK #0a0a0a / LIGHT #f4f4f0)
+         THEME TOGGLE (DARK #0a0a0a / LIGHT #fcfaf2)
          ======================================================================= */
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeGlyph = document.getElementById('theme-glyph');
@@ -2599,110 +3851,162 @@
       setInterval(updateClock, 1000);
 
       /* =======================================================================
-         PRELOADER: DOT-GRID COUNTER 0-100% DISSOLVING INTO HERO
+         REUSABLE ASCII MATRIX LOADING SPINNER (BOOT + ASYNC TASKS)
          ======================================================================= */
       const preloaderEl = document.getElementById('preloader');
-      const preloaderCounter = document.getElementById('preloader-counter');
+      const loaderGlyphEl = document.getElementById('loader-spinner-glyph');
+      const loaderLabelEl = document.getElementById('loader-status-label');
       const preloaderBar = document.getElementById('preloader-bar');
       const preloaderMatrix = document.getElementById('preloader-matrix');
       const heroNameEl = document.getElementById('hero-name-decode');
 
-      function renderPreloaderMatrix(pct) {
-        const clampedPct = Math.max(0, Math.min(100, pct));
-        const cols = 26;
-        const rows = 4;
-        const threshold = clampedPct / 100;
-        const glyphs = ['.', '·', ':', '•', '●'];
-        let out = '';
+      const SPINNER_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+      const MATRIX_GLYPHS = ' .·:-=+*#%@';
+      let activeSpinnerLocks = 0;
+      let spinnerRafId = null;
+      let spinnerLastTick = 0;
+
+      function waitMs(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function renderMatrixSpinnerFrame(now) {
+        const cols = 28;
+        const rows = 5;
+        const t = now * 0.004;
+        const frameIdx = Math.floor(now / 75) % SPINNER_FRAMES.length;
+        loaderGlyphEl.textContent = SPINNER_FRAMES[frameIdx];
+
+        let html = '';
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
-            const cellRatio = ((r * cols + c) / (rows * cols));
-            if (cellRatio <= threshold) {
-              const gIdx = Math.min(glyphs.length - 1, Math.floor((threshold - cellRatio) * 8) + 1);
-              out += glyphs[gIdx];
-            } else {
-              out += ' ';
-            }
+            const wave =
+              Math.sin(c * 0.42 - t * 2.4 + r * 0.9) * 0.5 +
+              Math.cos((c + r * 2) * 0.35 + t * 1.6) * 0.5;
+            const norm = Math.max(0, Math.min(1, (wave + 1) * 0.5));
+            const gIdx = Math.min(
+              MATRIX_GLYPHS.length - 1,
+              Math.floor(norm * (MATRIX_GLYPHS.length - 1))
+            );
+            const ch = escapeHtml(MATRIX_GLYPHS[gIdx]);
+            html += norm > 0.78 ? `<span class="mx-hi">${ch}</span>` : ch;
           }
-          if (r < rows - 1) out += '\n';
+          if (r < rows - 1) html += '\n';
         }
-        preloaderMatrix.textContent = out;
+        preloaderMatrix.innerHTML = html;
 
         const barWidth = 24;
-        const filled = Math.max(0, Math.min(barWidth, Math.round(threshold * barWidth)));
-        const empty = Math.max(0, barWidth - filled);
-        preloaderBar.textContent =
-          '[ ' + '•'.repeat(filled) + '·'.repeat(empty) + ' ]';
+        const crest = Math.floor(((Math.sin(t * 1.45) + 1) * 0.5) * (barWidth - 4));
+        let barStr = '';
+        for (let i = 0; i < barWidth; i++) {
+          const dist = Math.abs(i - (crest + 2));
+          barStr += dist === 0 ? '●' : dist <= 2 ? '•' : '·';
+        }
+        preloaderBar.textContent = `[ ${barStr} ]`;
+      }
+
+      function tickMatrixSpinner(now) {
+        if (activeSpinnerLocks <= 0) {
+          spinnerRafId = null;
+          return;
+        }
+        if (!document.hidden && now - spinnerLastTick >= 50) {
+          spinnerLastTick = now;
+          renderMatrixSpinnerFrame(now);
+        }
+        spinnerRafId = requestAnimationFrame(tickMatrixSpinner);
+      }
+
+      function startMatrixSpinner(label = 'FETCHING DATA...', isBoot = false) {
+        activeSpinnerLocks++;
+        loaderLabelEl.textContent = label;
+        preloaderEl.setAttribute('aria-label', label);
+        preloaderEl.classList.toggle('is-async', !isBoot && !document.body.classList.contains('is-preloading'));
+        preloaderEl.classList.remove('is-done');
+        preloaderEl.style.display = 'flex';
+
+        if (REDUCED_MOTION) {
+          loaderGlyphEl.textContent = '●';
+          preloaderMatrix.textContent =
+            '· : · : · : · : · : · : · :\n: · : · : · : · : · : · : ·';
+          preloaderBar.textContent = '[ ········●●●●●●●●········ ]';
+          return;
+        }
+        if (spinnerRafId === null) {
+          spinnerLastTick = 0;
+          spinnerRafId = requestAnimationFrame(tickMatrixSpinner);
+        }
+      }
+
+      function stopMatrixSpinner() {
+        activeSpinnerLocks = Math.max(0, activeSpinnerLocks - 1);
+        if (activeSpinnerLocks > 0) return;
+        if (spinnerRafId !== null) {
+          cancelAnimationFrame(spinnerRafId);
+          spinnerRafId = null;
+        }
+        preloaderEl.classList.add('is-done');
+        preloaderEl.classList.remove('is-async');
+        if (REDUCED_MOTION) {
+          preloaderEl.style.display = 'none';
+        }
+      }
+
+      async function withMatrixSpinner(label, asyncFn, minDurationMs = 420, isBoot = false) {
+        startMatrixSpinner(label, isBoot);
+        const startTs = performance.now();
+        try {
+          const result = await asyncFn();
+          if (!REDUCED_MOTION && minDurationMs > 0) {
+            const elapsed = performance.now() - startTs;
+            if (elapsed < minDurationMs) {
+              await waitMs(minDurationMs - elapsed);
+            }
+          }
+          return result;
+        } finally {
+          stopMatrixSpinner();
+        }
       }
 
       let heroStarted = false;
-      function finishPreloader(onHeroReady) {
-        if (heroStarted) return;
+      function finishBootSequence() {
+        if (heroStarted || isBridgePaused) return;
         heroStarted = true;
-        preloaderEl.classList.add('is-done');
         document.body.classList.remove('is-preloading');
-        scrambleText(heroNameEl, heroNameEl.dataset.final, 850);
-        if (typeof onHeroReady === 'function') onHeroReady();
+        if (REDUCED_MOTION) {
+          heroNameEl.textContent = heroNameEl.dataset.final;
+        } else {
+          scrambleText(heroNameEl, heroNameEl.dataset.final, 850);
+          triggerCardEntranceDrop();
+        }
       }
 
-      function runPreloader(onHeroReady) {
-        if (REDUCED_MOTION) {
-          preloaderEl.style.display = 'none';
+      async function runPreloader(onBootAsync) {
+        if (isBridgePaused) {
           document.body.classList.remove('is-preloading');
-          heroNameEl.textContent = heroNameEl.dataset.final;
-          if (typeof onHeroReady === 'function') onHeroReady();
+          preloaderEl.style.display = 'none';
           return;
         }
-        const duration = 950;
-        let start = null;
-        function frame(now) {
-          if (start === null) start = now;
-          const t = Math.max(0, Math.min(1, (now - start) / duration));
-          const eased = 1 - Math.pow(1 - t, 3);
-          const pct = Math.max(0, Math.min(100, Math.round(eased * 100)));
-          preloaderCounter.textContent = String(pct).padStart(3, '0') + '%';
-          renderPreloaderMatrix(pct);
-          if (t < 1) {
-            requestAnimationFrame(frame);
-          } else {
-            setTimeout(() => finishPreloader(onHeroReady), 140);
-          }
+        if (REDUCED_MOTION) {
+          document.body.classList.remove('is-preloading');
+          heroNameEl.textContent = heroNameEl.dataset.final;
+          if (typeof onBootAsync === 'function') await onBootAsync();
+          preloaderEl.style.display = 'none';
+          return;
         }
-        requestAnimationFrame(frame);
+        await withMatrixSpinner(
+          'INITIALIZING DOT-MATRIX SHELL',
+          async () => {
+            if (typeof onBootAsync === 'function') {
+              await onBootAsync();
+            }
+          },
+          780,
+          true
+        );
+        finishBootSequence();
       }
-
-      /* =======================================================================
-         HIGH-DETAIL INTERACTIVE SPRING-PHYSICS ASCII PORTRAIT ENGINE
-         - Tight editorial head-and-shoulders crop with 2x supersampling
-         - Adaptive percentile contrast stretch + 3x3 unsharp mask
-         - Floyd-Steinberg error-diffusion dithering for photographic volume
-         - 5-tier opacity shading + electric-lime magnetic cursor glow
-         ======================================================================= */
-      const portraitStage = document.getElementById('portrait-stage');
-      const portraitPre = document.getElementById('ascii-portrait');
-      const portraitDims = document.getElementById('portrait-dims');
-      const portraitModeTag = document.getElementById('portrait-mode-tag');
-      const portraitStatus = document.getElementById('portrait-status');
-      const rampBtn = document.getElementById('portrait-ramp-btn');
-      const reassembleBtn = document.getElementById('portrait-reassemble-btn');
-      const exportBtn = document.getElementById('portrait-export-btn');
-
-      let modeIndex = 0;
-      let currentMode = PORTRAIT_MODES[0];
-      let portraitImage = null;
-      let portraitLoadedFromImg = false;
-      let portraitCols = 104;
-      let portraitRows = 58;
-      let particles = [];
-      let portraitRafId = null;
-      let pointerGridX = -999;
-      let pointerGridY = -999;
-      let pointerInside = false;
-      let glitchUntil = 0;
-      let glitchSwapAt = 0;
-      let glitchPhase = 0;
-      let lastGlitchAt = -1000;
-      const glitchRows = new Map();
 
       function escapeHtml(ch) {
         if (ch === '&') return '&amp;';
@@ -2711,668 +4015,384 @@
         return ch;
       }
 
-      // Measure monospace char width accurately inside portraitPre
-      function measureCharWidth() {
-        const probe = document.createElement('span');
-        probe.textContent = 'MMMMMMMMMM';
-        probe.style.visibility = 'hidden';
-        probe.style.position = 'absolute';
-        probe.style.whiteSpace = 'pre';
-        portraitPre.appendChild(probe);
-        const w = probe.getBoundingClientRect().width / 10;
-        portraitPre.removeChild(probe);
-        return w > 0 ? w : 4.1;
-      }
+      /* =======================================================================
+         HANGING SCHOOL-STYLE MAGNETIC ID CARD — SPRING JUMP + SWAY + 3D TILT
+         ======================================================================= */
+      const idStage = document.getElementById('id-stage');
+      const idCardRig = document.getElementById('id-card');
+      const idTiltEl = document.getElementById('id-card-tilt');
+      const idStrapEl = document.getElementById('id-lanyard-strap');
+      const idShadowEl = document.getElementById('id-card-shadow');
+      const idPhotoImg = document.getElementById('id-card-photo');
+      const siteHeaderEl = document.querySelector('.site-header');
+      const idAnchorEl = idStage ? idStage.querySelector('.id-hanger-anchor') : null;
 
-      function computeGridSize(aspectRatio) {
-        const stageWidth = Math.max(240, portraitStage.clientWidth - 12);
-        const charW = measureCharWidth();
-        const cols = Math.max(64, Math.min(142, Math.floor(stageWidth / charW)));
-        // Monospace glyphs are ~2x taller than wide, so multiply by 0.48
-        const rows = Math.max(40, Math.min(82, Math.round(cols * aspectRatio * 0.48)));
-        return { cols, rows };
-      }
+      const BASE_STRAP_LEN = 58;
+      const idState = {
+        x: 0,
+        y: REDUCED_MOTION ? 0 : -46,
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        vAngle: 0,
+        tiltX: 0,
+        tiltY: 0,
+        pointerX: -9999,
+        pointerY: -9999,
+        hasPointer: false,
+        idleBlend: REDUCED_MOTION ? 0 : 0.25,
+        springMode: 'jump',
+        isNearNav: false,
+        isDragging: false,
+        pointerId: null,
+        startClientX: 0,
+        startClientY: 0,
+        baseX: 0,
+        baseY: 0,
+        maxDragDist: 0,
+        isFlipped: false,
+        rafId: null
+      };
 
-      // Balanced 3x3 isotropic sharpening pass for crisp eyes & glasses detail
-      function applySharpenPass(src, cols, rows, strength) {
-        const dst = new Float32Array(src.length);
-        for (let y = 0; y < rows; y++) {
-          for (let x = 0; x < cols; x++) {
-            const i = y * cols + x;
-            if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
-              dst[i] = src[i];
-              continue;
-            }
-            const c = src[i];
-            const cardinal =
-              src[i - cols] + src[i + cols] + src[i - 1] + src[i + 1];
-            const diagonal =
-              src[i - cols - 1] +
-              src[i - cols + 1] +
-              src[i + cols - 1] +
-              src[i + cols + 1];
-            const lap = (4 * c - cardinal) * 0.72 + (4 * c - diagonal) * 0.28;
-            dst[i] = Math.max(0, Math.min(1, c + strength * lap));
-          }
-        }
-        return dst;
-      }
-
-      // O(1) 9x9 sliding-window local contrast boost via integral images for crisp facial topography
-      function applyLocalFacialContrast(src, cols, rows, radius = 4, strength = 0.16) {
-        const w1 = cols + 1;
-        const sat = new Float64Array((rows + 1) * w1);
-        const satSq = new Float64Array((rows + 1) * w1);
-
-        for (let y = 0; y < rows; y++) {
-          let rowSum = 0;
-          let rowSq = 0;
-          const rOff = y * cols;
-          const sCurr = (y + 1) * w1;
-          const sPrev = y * w1;
-          for (let x = 0; x < cols; x++) {
-            const v = src[rOff + x];
-            rowSum += v;
-            rowSq += v * v;
-            sat[sCurr + x + 1] = sat[sPrev + x + 1] + rowSum;
-            satSq[sCurr + x + 1] = satSq[sPrev + x + 1] + rowSq;
-          }
-        }
-
-        const dst = new Float32Array(src.length);
-        for (let y = 0; y < rows; y++) {
-          const y0 = Math.max(0, y - radius);
-          const y1 = Math.min(rows - 1, y + radius);
-          for (let x = 0; x < cols; x++) {
-            const x0 = Math.max(0, x - radius);
-            const x1 = Math.min(cols - 1, x + radius);
-            const area = (x1 - x0 + 1) * (y1 - y0 + 1);
-
-            const sum =
-              sat[(y1 + 1) * w1 + (x1 + 1)] -
-              sat[y0 * w1 + (x1 + 1)] -
-              sat[(y1 + 1) * w1 + x0] +
-              sat[y0 * w1 + x0];
-            const sumSq =
-              satSq[(y1 + 1) * w1 + (x1 + 1)] -
-              satSq[y0 * w1 + (x1 + 1)] -
-              satSq[(y1 + 1) * w1 + x0] +
-              satSq[y0 * w1 + x0];
-
-            const mean = sum / area;
-            const variance = Math.max(0, sumSq / area - mean * mean);
-            const std = Math.sqrt(variance);
-            const c = src[y * cols + x];
-            const z = (c - mean) / Math.max(0.085, std);
-            const boost = Math.tanh(z * 0.72) * strength;
-            dst[y * cols + x] = Math.max(0, Math.min(1, c + boost));
-          }
-        }
-        return dst;
-      }
-
-      function sampleCanvasToParticles(scatterOnBuild = true) {
-        const ramp = RAMPS[currentMode];
-        const isLight = getCurrentTheme() === 'light';
-
-        // Editorial head-and-shoulders crop on portrait photo
-        let cropAspect = 1.24;
-        if (portraitLoadedFromImg && portraitImage && portraitImage.width > 0) {
-          cropAspect = (portraitImage.height * 0.84) / (portraitImage.width * 0.78);
-        }
-
-        const size = computeGridSize(cropAspect);
-        portraitCols = size.cols;
-        portraitRows = size.rows;
-        portraitDims.textContent =
-          `${portraitCols} × ${portraitRows} · ${(portraitCols * portraitRows).toLocaleString()} CELLS`;
-
-        // 2x supersampled canvas for crisp thin features (glasses, eyes, lapels)
-        const ssW = portraitCols * 2;
-        const ssH = portraitRows * 2;
-        const offscreen = document.createElement('canvas');
-        offscreen.width = ssW;
-        offscreen.height = ssH;
-        const ctx = offscreen.getContext('2d', { willReadFrequently: true });
-
-        if (portraitLoadedFromImg && portraitImage) {
-          const sx = portraitImage.width * 0.11;
-          const sy = portraitImage.height * 0.05;
-          const sw = portraitImage.width * 0.78;
-          const sh = portraitImage.height * 0.84;
-          ctx.drawImage(portraitImage, sx, sy, sw, sh, 0, 0, ssW, ssH);
-        } else {
-          // Procedural shaded ASCII dot sphere fallback
-          ctx.fillStyle = '#efefef';
-          ctx.fillRect(0, 0, ssW, ssH);
-          const cx = ssW / 2;
-          const cy = ssH / 2;
-          const r = Math.min(ssW * 0.34, ssH * 0.72);
-          for (let y = 0; y < ssH; y++) {
-            for (let x = 0; x < ssW; x++) {
-              const dx = (x - cx) / (r * 1.15);
-              const dy = (y - cy) / (r * 0.56);
-              const d2 = dx * dx + dy * dy;
-              if (d2 <= 1) {
-                const nz = Math.sqrt(Math.max(0, 1 - d2));
-                const light = Math.max(0.08, dx * -0.45 + dy * -0.5 + nz * 0.78);
-                const g = Math.round(light * 230);
-                ctx.fillStyle = `rgb(${g},${g},${g})`;
-                ctx.fillRect(x, y, 1, 1);
-              }
-            }
-          }
-        }
-
-        const ssData = ctx.getImageData(0, 0, ssW, ssH).data;
-        const total = portraitCols * portraitRows;
-        const rawLuma = new Float32Array(total);
-
-        // Edge-preserving 2x2 downsample: retains dark eyewear frames & pupils on high-variance blocks
-        for (let y = 0; y < portraitRows; y++) {
-          for (let x = 0; x < portraitCols; x++) {
-            let sum = 0;
-            let minVal = 1;
-            let maxVal = 0;
-            for (let oy = 0; oy < 2; oy++) {
-              for (let ox = 0; ox < 2; ox++) {
-                const p = ((y * 2 + oy) * ssW + (x * 2 + ox)) * 4;
-                const v = (0.299 * ssData[p] + 0.587 * ssData[p + 1] + 0.114 * ssData[p + 2]) / 255;
-                sum += v;
-                if (v < minVal) minVal = v;
-                if (v > maxVal) maxVal = v;
-              }
-            }
-            const avg = sum * 0.25;
-            rawLuma[y * portraitCols + x] =
-              maxVal - minVal > 0.14 ? avg * 0.65 + minVal * 0.35 : avg;
-          }
-        }
-
-        // Balanced 2-pass sharpening + 9x9 local facial contrast boost
-        const sharpPass1 = applySharpenPass(rawLuma, portraitCols, portraitRows, 0.28);
-        const sharpPass2 = applySharpenPass(sharpPass1, portraitCols, portraitRows, 0.18);
-        const luma = applyLocalFacialContrast(sharpPass2, portraitCols, portraitRows, 4, 0.16);
-
-        // Sobel edge magnitude
-        const edge = new Float32Array(total);
-        for (let y = 1; y < portraitRows - 1; y++) {
-          for (let x = 1; x < portraitCols - 1; x++) {
-            const i = y * portraitCols + x;
-            const tl = luma[i - portraitCols - 1];
-            const t = luma[i - portraitCols];
-            const tr = luma[i - portraitCols + 1];
-            const l = luma[i - 1];
-            const r = luma[i + 1];
-            const bl = luma[i + portraitCols - 1];
-            const b = luma[i + portraitCols];
-            const br = luma[i + portraitCols + 1];
-            const gx = -tl - 2 * l - bl + tr + 2 * r + br;
-            const gy = -tl - 2 * t - tr + bl + 2 * b + br;
-            edge[i] = Math.min(1, Math.sqrt(gx * gx + gy * gy) * 0.72);
-          }
-        }
-
-        // 5x5 local high-pass filter for crisp facial & eyewear contour extraction
-        const highPass = new Float32Array(total);
-        for (let y = 2; y < portraitRows - 2; y++) {
-          for (let x = 2; x < portraitCols - 2; x++) {
-            let sum = 0;
-            for (let ky = -2; ky <= 2; ky++) {
-              const rowOffset = (y + ky) * portraitCols;
-              for (let kx = -2; kx <= 2; kx++) {
-                sum += luma[rowOffset + (x + kx)];
-              }
-            }
-            const idx = y * portraitCols + x;
-            const localMean = sum / 25;
-            highPass[idx] = Math.min(1, Math.abs(luma[idx] - localMean) * 2.8);
-          }
-        }
-
-        // Flood-fill studio wall from outer top/side edges (preserves interior white collar!)
-        const isBg = new Uint8Array(total);
-        const queue = [];
-        for (let x = 0; x < portraitCols; x++) queue.push(x);
-        for (let y = 0; y < Math.floor(portraitRows * 0.85); y++) {
-          queue.push(y * portraitCols);
-          queue.push(y * portraitCols + (portraitCols - 1));
-        }
-
-        let head = 0;
-        while (head < queue.length) {
-          const idx = queue[head++];
-          if (isBg[idx]) continue;
-          if (luma[idx] > 0.78 && edge[idx] < 0.14) {
-            isBg[idx] = 1;
-            const x = idx % portraitCols;
-            const y = (idx - x) / portraitCols;
-            if (x > 0) queue.push(idx - 1);
-            if (x < portraitCols - 1) queue.push(idx + 1);
-            if (y > 0) queue.push(idx - portraitCols);
-            if (y < portraitRows - 1) queue.push(idx + portraitCols);
-          }
-        }
-
-        const charLevels = ramp.length - 1;
-        particles = [];
-
-        // Mode: 'edges' — high-pass + Sobel contour line-drawing in glowing electric lime
-        if (currentMode === 'edges') {
-          for (let y = 0; y < portraitRows; y++) {
-            for (let x = 0; x < portraitCols; x++) {
-              const idx = y * portraitCols + x;
-              if (isBg[idx]) continue;
-
-              const contourVal = Math.min(1, edge[idx] * 0.62 + highPass[idx] * 0.58);
-              if (contourVal < 0.16) continue;
-
-              const norm = (contourVal - 0.16) / 0.84;
-              const qIdx = Math.min(
-                charLevels,
-                Math.max(1, Math.round(norm * charLevels))
-              );
-              const tier = norm >= 0.28 ? 5 : norm >= 0.12 ? 3 : 1;
-              particles.push(createParticle(x, y, ramp[qIdx], tier, scatterOnBuild));
-            }
-          }
-        } else {
-          // Modes: 'halftone' and 'dots' — Floyd-Steinberg dithered tonal rendering
-          const tone = new Float32Array(total);
-          const tierGrid = new Uint8Array(total);
-
-          for (let i = 0; i < total; i++) {
-            if (isBg[i]) continue;
-            const lum = luma[i];
-            const ed = edge[i];
-
-            let val;
-            let tier;
-
-            if (isLight) {
-              val = (1 - lum) * 0.86 + ed * 0.42;
-              tier = lum < 0.25 ? 4 : lum < 0.45 ? 3 : lum < 0.68 ? 2 : lum < 0.86 ? 1 : 0;
-              if (ed > 0.36) tier = Math.min(4, tier + 1);
-            } else {
-              val = 0.16 + lum * 0.74 + ed * 0.32;
-              tier = lum > 0.82 ? 4 : lum > 0.6 ? 3 : lum > 0.38 ? 2 : 1;
-              if (ed > 0.35 && tier < 3) tier = 3;
-            }
-
-            tone[i] = Math.max(0.06, Math.min(1, val));
-            tierGrid[i] = tier;
-          }
-
-          const ditherStrength = 0.35;
-          for (let y = 0; y < portraitRows; y++) {
-            for (let x = 0; x < portraitCols; x++) {
-              const idx = y * portraitCols + x;
-
-              if (isBg[idx]) {
-                if ((x * 13 + y * 29) % 53 === 0) {
-                  particles.push(createParticle(x, y, '·', 0, scatterOnBuild));
-                }
-                continue;
-              }
-
-              const oldVal = tone[idx];
-              const qIdx = Math.min(
-                charLevels,
-                Math.max(1, Math.round(oldVal * charLevels))
-              );
-              const quantVal = qIdx / charLevels;
-              const err = (oldVal - quantVal) * ditherStrength;
-
-              if (x + 1 < portraitCols && !isBg[idx + 1]) tone[idx + 1] += err * 0.4375;
-              if (y + 1 < portraitRows) {
-                if (x > 0 && !isBg[idx + portraitCols - 1]) tone[idx + portraitCols - 1] += err * 0.1875;
-                if (!isBg[idx + portraitCols]) tone[idx + portraitCols] += err * 0.3125;
-                if (x + 1 < portraitCols && !isBg[idx + portraitCols + 1]) tone[idx + portraitCols + 1] += err * 0.0625;
-              }
-
-              particles.push(createParticle(x, y, ramp[qIdx], tierGrid[idx], scatterOnBuild));
-            }
-          }
-        }
-
-        if (REDUCED_MOTION || !scatterOnBuild) {
-          for (let i = 0; i < particles.length; i++) {
-            particles[i].x = particles[i].tx;
-            particles[i].y = particles[i].ty;
-            particles[i].vx = 0;
-            particles[i].vy = 0;
-            particles[i].heat = 0;
-          }
-          rasterizePortrait();
-        } else {
-          startPortraitLoop();
+      function updateNavSnapAnchorX() {
+        if (!siteHeaderEl || !idAnchorEl) return;
+        const headerRect = siteHeaderEl.getBoundingClientRect();
+        const anchorRect = idAnchorEl.getBoundingClientRect();
+        if (anchorRect.width > 0) {
+          const centerX = anchorRect.left + anchorRect.width * 0.5 - headerRect.left;
+          siteHeaderEl.style.setProperty('--snap-hanger-x', `${centerX.toFixed(1)}px`);
         }
       }
 
-      function createParticle(tx, ty, targetChar, tier, scattered) {
-        if (!scattered || REDUCED_MOTION) {
-          return { tx, ty, targetChar, tier, x: tx, y: ty, vx: 0, vy: 0, heat: 0 };
-        }
-        const angle = Math.random() * Math.PI * 2;
-        const dist = 7 + Math.random() * 28;
-        return {
-          tx,
-          ty,
-          targetChar,
-          tier,
-          x: tx + Math.cos(angle) * dist,
-          y: ty + Math.sin(angle) * dist * 0.58,
-          vx: (Math.random() - 0.5) * 2.4,
-          vy: (Math.random() - 0.5) * 1.5,
-          heat: 0.65
-        };
+      function setNavSnapHighlight(active) {
+        const next = Boolean(active);
+        if (next) updateNavSnapAnchorX();
+        if (idState.isNearNav === next) return;
+        idState.isNearNav = next;
+        if (siteHeaderEl) siteHeaderEl.classList.toggle('is-nav-snap-ready', next);
+        if (idAnchorEl) idAnchorEl.classList.toggle('is-nav-snap-ready', next);
       }
 
-      // Run-length grouped HTML rasterizer: keeps DOM node count ~400 for locked 60fps
-      function rasterizePortrait() {
-        const ramp = RAMPS[currentMode];
-        const total = portraitCols * portraitRows;
-        const charBuf = new Array(total).fill(' ');
-        const tierBuf = new Int8Array(total).fill(-1);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const rx = Math.round(p.x);
-          const ry = Math.round(p.y);
-          if (rx >= 0 && rx < portraitCols && ry >= 0 && ry < portraitRows) {
-            const cellIdx = ry * portraitCols + rx;
-            const speed = Math.abs(p.vx) + Math.abs(p.vy);
-            if (speed > 0.55) {
-              const flickerIdx = Math.min(
-                ramp.length - 1,
-                Math.max(1, Math.floor(Math.random() * (ramp.length - 1)) + 1)
-              );
-              charBuf[cellIdx] = ramp[flickerIdx];
-            } else {
-              charBuf[cellIdx] = p.targetChar;
-            }
-            // Tier 5 = glowing accent color when excited by cursor or assembly
-            const effTier = p.heat > 0.22 ? 5 : p.tier;
-            if (effTier > tierBuf[cellIdx]) {
-              tierBuf[cellIdx] = effTier;
-            }
-          }
+      function checkNearNavSnap(clientY) {
+        if (idState.y <= 14) return true;
+        if (siteHeaderEl && typeof clientY === 'number') {
+          const headerRect = siteHeaderEl.getBoundingClientRect();
+          if (clientY <= headerRect.bottom + 28) return true;
         }
-
-        const tierClasses = ['t0', 't1', 't2', 't3', 't4', 'ta'];
-        const rowsHtml = [];
-        const hasGlitch = glitchRows.size > 0;
-
-        for (let y = 0; y < portraitRows; y++) {
-          let rowStr = '';
-          let runTier = -2;
-          let runText = '';
-          const rowBase = y * portraitCols;
-          const rowGlitch = hasGlitch ? glitchRows.get(y) : null;
-          const shift = rowGlitch ? rowGlitch.shift : 0;
-
-          for (let x = 0; x < portraitCols; x++) {
-            const srcX = x - shift;
-            let rawChar = ' ';
-            let t = -1;
-
-            if (srcX >= 0 && srcX < portraitCols) {
-              const cellIdx = rowBase + srcX;
-              rawChar = charBuf[cellIdx];
-              t = tierBuf[cellIdx];
-              if (rowGlitch && rawChar !== ' ' && ((x + y * 3) % 9 === 0)) {
-                t = 5;
-              }
-            } else if (rowGlitch && (srcX === -1 || srcX === portraitCols)) {
-              rawChar = '·';
-              t = 5;
-            }
-
-            const ch = escapeHtml(rawChar);
-            if (t === runTier) {
-              runText += ch;
-            } else {
-              if (runText.length > 0) {
-                rowStr += runTier < 0 ? runText : `<span class="${tierClasses[runTier]}">${runText}</span>`;
-              }
-              runTier = t;
-              runText = ch;
-            }
-          }
-          if (runText.length > 0) {
-            rowStr += runTier < 0 ? runText : `<span class="${tierClasses[runTier]}">${runText}</span>`;
-          }
-          rowsHtml.push(rowStr);
-        }
-
-        portraitPre.innerHTML = rowsHtml.join('\n');
+        return false;
       }
 
-      function getPlainAsciiText() {
-        const total = portraitCols * portraitRows;
-        const buf = new Array(total).fill(' ');
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (p.tx >= 0 && p.tx < portraitCols && p.ty >= 0 && p.ty < portraitRows) {
-            buf[p.ty * portraitCols + p.tx] = p.targetChar;
-          }
-        }
-        const out = [];
-        for (let y = 0; y < portraitRows; y++) {
-          out.push(buf.slice(y * portraitCols, (y + 1) * portraitCols).join(''));
-        }
-        return out.join('\n');
-      }
+      function renderIdCardTransform(renderX = idState.x, renderY = idState.y, renderAngle = idState.angle) {
+        if (!idCardRig || !idStrapEl) return;
+        const dx = renderX;
+        const dy = Math.max(24, BASE_STRAP_LEN + renderY);
+        const strapLen = Math.hypot(dx, dy);
+        const strapAngle = -Math.atan2(dx, dy) * (180 / Math.PI);
 
-      function populateGlitchRows(bandCount, maxShift) {
-        glitchRows.clear();
-        if (portraitRows < 6) return;
-        for (let b = 0; b < bandCount; b++) {
-          const startY = Math.floor(Math.random() * (portraitRows - 2));
-          const bandHeight = Math.random() > 0.45 ? 2 : 1;
-          const mag = 2 + Math.floor(Math.random() * Math.max(1, maxShift - 1));
-          const shift = Math.random() > 0.5 ? mag : -mag;
-          for (let dy = 0; dy < bandHeight; dy++) {
-            const ry = startY + dy;
-            if (ry >= 0 && ry < portraitRows) {
-              glitchRows.set(ry, { shift });
-            }
-          }
+        idStrapEl.style.height = `${strapLen.toFixed(1)}px`;
+        idStrapEl.style.transform = `translateX(-50%) rotate(${strapAngle.toFixed(2)}deg)`;
+        idCardRig.style.transform = `translate3d(${renderX.toFixed(2)}px, ${renderY.toFixed(2)}px, 0) rotate(${renderAngle.toFixed(2)}deg)`;
+
+        if (idTiltEl) {
+          idTiltEl.style.transform = `rotateX(${idState.tiltX.toFixed(2)}deg) rotateY(${idState.tiltY.toFixed(2)}deg)`;
+        }
+
+        if (idShadowEl) {
+          const lift = Math.max(0.18, Math.min(0.9, 0.55 - renderY * 0.004));
+          idShadowEl.style.opacity = lift.toFixed(2);
         }
       }
 
-      function triggerPortraitGlitch() {
-        if (REDUCED_MOTION || portraitRows < 6) return;
-        const now = performance.now();
-        if (now - lastGlitchAt < 340) return;
-        lastGlitchAt = now;
-        glitchPhase = 0;
-        glitchSwapAt = now + 75;
-        glitchUntil = now + 155;
-        populateGlitchRows(4, 5);
-        startPortraitLoop();
-      }
-
-      function stepPortraitPhysics(now) {
+      function stepIdPhysics(now = performance.now()) {
+        if (REDUCED_MOTION || isBridgePaused) {
+          idState.rafId = null;
+          return;
+        }
         if (document.hidden) {
-          portraitRafId = requestAnimationFrame(stepPortraitPhysics);
+          idState.rafId = requestAnimationFrame(stepIdPhysics);
           return;
         }
 
-        const nowTs = typeof now === 'number' ? now : performance.now();
-        if (glitchUntil > 0) {
-          if (nowTs >= glitchUntil) {
-            glitchUntil = 0;
-            glitchRows.clear();
-          } else if (glitchPhase === 0 && nowTs >= glitchSwapAt) {
-            glitchPhase = 1;
-            populateGlitchRows(3, 4);
+        if (!idState.isDragging) {
+          // Gentle, low-overshoot center return when snapped near nav bar vs energetic jump spring
+          const isSnapMode = idState.springMode === 'snap';
+          const stiffnessX = isSnapMode ? 0.08 : 0.14;
+          const stiffnessY = isSnapMode ? 0.095 : 0.24;
+          const stiffnessA = isSnapMode ? 0.085 : 0.16;
+          const dampingX = isSnapMode ? 0.76 : 0.89;
+          const dampingY = isSnapMode ? 0.74 : 0.86;
+          const dampingA = isSnapMode ? 0.75 : 0.88;
+
+          idState.vx += (0 - idState.x) * stiffnessX;
+          idState.vy += (0 - idState.y) * stiffnessY;
+          idState.vAngle += (0 - idState.angle) * stiffnessA + idState.vx * (isSnapMode ? 0.035 : 0.09);
+
+          idState.vx *= dampingX;
+          idState.vy *= dampingY;
+          idState.vAngle *= dampingA;
+
+          idState.x += idState.vx;
+          idState.y += idState.vy;
+          idState.angle += idState.vAngle;
+
+          // Soft ceiling cushion below the top nav hanger bracket
+          if (idState.y < -30) {
+            idState.y = -30;
+            idState.vy = Math.abs(idState.vy) * 0.48;
           }
-        }
-        const glitchActive = glitchUntil > 0;
-
-        const stiffness = 0.14;
-        const damping = 0.74;
-        const repelRadius = 9.5;
-        const repelForce = 2.8;
-
-        let activeCount = 0;
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-
-          if (pointerInside) {
-            const dxp = p.x - pointerGridX;
-            const dyp = (p.y - pointerGridY) * 1.85;
-            const distSq = dxp * dxp + dyp * dyp;
-            if (distSq < repelRadius * repelRadius && distSq > 0.001) {
-              const dist = Math.sqrt(distSq);
-              const strength = 1 - dist / repelRadius;
-              const force = strength * repelForce;
-              p.vx += (dxp / dist) * force;
-              p.vy += (dyp / dist) * force * 0.55;
-              p.heat = Math.min(1, Math.max(p.heat, strength * 1.15));
-            }
-          }
-
-          p.vx += (p.tx - p.x) * stiffness;
-          p.vy += (p.ty - p.y) * stiffness;
-          p.vx *= damping;
-          p.vy *= damping;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.heat *= 0.88;
 
           if (
-            Math.abs(p.tx - p.x) > 0.04 ||
-            Math.abs(p.ty - p.y) > 0.04 ||
-            Math.abs(p.vx) > 0.04 ||
-            Math.abs(p.vy) > 0.04 ||
-            p.heat > 0.08
+            Math.abs(idState.x) < 0.04 &&
+            Math.abs(idState.y) < 0.04 &&
+            Math.abs(idState.vx) < 0.04 &&
+            Math.abs(idState.vy) < 0.04 &&
+            Math.abs(idState.angle) < 0.04 &&
+            Math.abs(idState.vAngle) < 0.04
           ) {
-            activeCount++;
+            idState.x = 0;
+            idState.y = 0;
+            idState.vx = 0;
+            idState.vy = 0;
+            idState.angle = 0;
+            idState.vAngle = 0;
+            idState.springMode = 'jump';
+          }
+        }
+
+        // Smoothly blend in gentle pendulum breeze once spring rebound settles
+        const motionEnergy =
+          Math.abs(idState.x) +
+          Math.abs(idState.y) +
+          Math.abs(idState.vx) * 6 +
+          Math.abs(idState.vy) * 6;
+        const targetBlend = !idState.isDragging && motionEnergy < 6 ? 1 : 0;
+        idState.idleBlend += (targetBlend - idState.idleBlend) * 0.05;
+
+        const t = now * 0.001;
+        const swayX = Math.sin(t * 1.15) * 4.4 * idState.idleBlend;
+        const swayY = Math.abs(Math.sin(t * 1.15)) * -1.4 * idState.idleBlend;
+        const swayAngle = Math.sin(t * 1.15 - 0.55) * 1.8 * idState.idleBlend;
+
+        // 3D magnetic tilt tracking nearby cursor coordinates
+        let targetTiltX = 0;
+        let targetTiltY = 0;
+        if (idState.hasPointer && !idState.isDragging && idCardRig) {
+          const rect = idCardRig.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const dx = idState.pointerX - cx;
+          const dy = idState.pointerY - cy;
+          const dist = Math.hypot(dx, dy);
+          const maxRange = 540;
+          if (dist < maxRange) {
+            const proximity = Math.pow(1 - dist / maxRange, 0.7);
+            const nx = Math.max(-1, Math.min(1, dx / 210));
+            const ny = Math.max(-1, Math.min(1, dy / 240));
+            targetTiltY = nx * 10.5 * proximity;
+            targetTiltX = -ny * 9.0 * proximity;
+          }
+        }
+        idState.tiltX += (targetTiltX - idState.tiltX) * 0.12;
+        idState.tiltY += (targetTiltY - idState.tiltY) * 0.12;
+
+        renderIdCardTransform(idState.x + swayX, idState.y + swayY, idState.angle + swayAngle);
+        idState.rafId = requestAnimationFrame(stepIdPhysics);
+      }
+
+      function startIdPhysicsLoop() {
+        if (idState.rafId === null && !REDUCED_MOTION) {
+          idState.rafId = requestAnimationFrame(stepIdPhysics);
+        }
+      }
+
+      function triggerCardEntranceDrop() {
+        setNavSnapHighlight(false);
+        idState.springMode = 'jump';
+        if (REDUCED_MOTION) {
+          idState.x = 0;
+          idState.y = 0;
+          idState.angle = 0;
+          renderIdCardTransform(0, 0, 0);
+          return;
+        }
+        idState.x = -6;
+        idState.y = -44;
+        idState.vx = 1.9;
+        idState.vy = 11.2;
+        idState.angle = 3.5;
+        idState.vAngle = -2.6;
+        idState.idleBlend = 0;
+        startIdPhysicsLoop();
+      }
+
+      function toggleFlipIdCard() {
+        idState.isFlipped = !idState.isFlipped;
+        if (idCardRig) {
+          idCardRig.classList.toggle('is-flipped', idState.isFlipped);
+        }
+      }
+
+      function triggerCardBounce(powerY = 72) {
+        setNavSnapHighlight(false);
+        idState.springMode = 'jump';
+        if (REDUCED_MOTION) {
+          idState.x = 0;
+          idState.y = 0;
+          idState.angle = 0;
+          renderIdCardTransform(0, 0, 0);
+          return;
+        }
+        idState.y = Math.min(92, powerY);
+        idState.vy = -17.5;
+        idState.vx = (Math.random() - 0.5) * 3.8;
+        idState.vAngle = (Math.random() - 0.5) * 4.5;
+        idState.idleBlend = 0;
+        renderIdCardTransform();
+        startIdPhysicsLoop();
+      }
+
+      if (!REDUCED_MOTION) {
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType === 'touch') return;
+            idState.pointerX = e.clientX;
+            idState.pointerY = e.clientY;
+            idState.hasPointer = true;
+          },
+          { passive: true }
+        );
+        document.addEventListener('pointerleave', () => {
+          idState.hasPointer = false;
+        });
+      }
+
+      if (idCardRig && idStage) {
+        idCardRig.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+          e.preventDefault();
+          idState.isDragging = true;
+          idState.springMode = 'jump';
+          idState.pointerId = e.pointerId;
+          idState.startClientX = e.clientX;
+          idState.startClientY = e.clientY;
+          idState.baseX = idState.x;
+          idState.baseY = idState.y;
+          idState.maxDragDist = 0;
+          idState.vx = 0;
+          idState.vy = 0;
+          idState.vAngle = 0;
+          idState.idleBlend = 0;
+
+          idCardRig.classList.add('is-dragging');
+          document.body.classList.add('is-grabbing-card');
+          const cursorEl = document.getElementById('dot-cursor');
+          if (cursorEl) cursorEl.classList.add('is-grabbing');
+          try {
+            idCardRig.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        });
+
+        idCardRig.addEventListener('pointermove', (e) => {
+          if (!idState.isDragging || e.pointerId !== idState.pointerId) return;
+          const rawDx = e.clientX - idState.startClientX;
+          const rawDy = e.clientY - idState.startClientY;
+          idState.maxDragDist = Math.max(idState.maxDragDist, Math.hypot(rawDx, rawDy));
+
+          const targetX = idState.baseX + rawDx * 0.65;
+          const targetY = idState.baseY + (rawDy >= 0 ? rawDy * 0.78 : rawDy * 0.45);
+
+          idState.x = Math.max(-52, Math.min(52, targetX));
+          idState.y = Math.max(-22, Math.min(94, targetY));
+          idState.angle = Math.max(-15, Math.min(15, -idState.x * 0.22));
+          if (idState.maxDragDist >= 4) {
+            setNavSnapHighlight(checkNearNavSnap(e.clientY));
+          }
+          renderIdCardTransform();
+        });
+
+        function finishCardDrag(e) {
+          if (!idState.isDragging) return;
+          if (e && e.pointerId !== undefined && e.pointerId !== idState.pointerId) return;
+          const releaseY = e && typeof e.clientY === 'number' ? e.clientY : undefined;
+          const releasedNearNav = checkNearNavSnap(releaseY);
+          setNavSnapHighlight(false);
+
+          idState.isDragging = false;
+          idCardRig.classList.remove('is-dragging');
+          document.body.classList.remove('is-grabbing-card');
+          const cursorEl = document.getElementById('dot-cursor');
+          if (cursorEl) cursorEl.classList.remove('is-grabbing');
+
+          // Quick tap flips the badge with a light hop
+          if (idState.maxDragDist < 6) {
+            idState.springMode = 'jump';
+            toggleFlipIdCard();
+            if (!REDUCED_MOTION) {
+              idState.vy = -5.5;
+              idState.vAngle = idState.isFlipped ? 2.4 : -2.4;
+              startIdPhysicsLoop();
+            }
+            return;
+          }
+
+          if (REDUCED_MOTION) {
+            idState.x = 0;
+            idState.y = 0;
+            idState.angle = 0;
+            renderIdCardTransform(0, 0, 0);
+            return;
+          }
+
+          // Snap-to-nav: gentle, minimal-overshoot return to center if released near or above nav bar
+          if (releasedNearNav) {
+            idState.springMode = 'snap';
+            idState.vx = 0;
+            idState.vy = 0;
+            idState.vAngle = 0;
           } else {
-            p.x = p.tx;
-            p.y = p.ty;
-            p.vx = 0;
-            p.vy = 0;
-            p.heat = 0;
+            // Pulled down beyond jump threshold: energetic upward lanyard rebound
+            idState.springMode = 'jump';
+            idState.vy = -(idState.y * 0.24 + 3.2);
+            idState.vx += (Math.random() - 0.5) * 1.8 - idState.x * 0.08;
+            idState.vAngle += (Math.random() - 0.5) * 2.2;
           }
+          startIdPhysicsLoop();
         }
 
-        rasterizePortrait();
-
-        if (activeCount > 0 || pointerInside || glitchActive) {
-          portraitRafId = requestAnimationFrame(stepPortraitPhysics);
-        } else {
-          portraitRafId = null;
-        }
+        idCardRig.addEventListener('pointerup', finishCardDrag);
+        idCardRig.addEventListener('pointercancel', finishCardDrag);
       }
 
-      function startPortraitLoop() {
-        if (portraitRafId !== null) return;
-        portraitRafId = requestAnimationFrame(stepPortraitPhysics);
+      if (REDUCED_MOTION) {
+        renderIdCardTransform(0, 0, 0);
+      } else {
+        renderIdCardTransform();
       }
-
-      function updatePortraitPointer(clientX, clientY) {
-        const rect = portraitPre.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-        pointerGridX = ((clientX - rect.left) / rect.width) * portraitCols;
-        pointerGridY = ((clientY - rect.top) / rect.height) * portraitRows;
-        pointerInside = true;
-        if (!REDUCED_MOTION) startPortraitLoop();
-      }
-
-      portraitStage.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'touch') {
-          triggerPortraitGlitch();
-        }
-      });
-      portraitStage.addEventListener('pointermove', (e) => {
-        updatePortraitPointer(e.clientX, e.clientY);
-        portraitStatus.textContent = 'MAGNETIC FIELD ACTIVE · SPRING RESTORING';
-      });
-      portraitStage.addEventListener('pointerdown', (e) => {
-        updatePortraitPointer(e.clientX, e.clientY);
-      });
-      portraitStage.addEventListener('pointerleave', () => {
-        pointerInside = false;
-        portraitStatus.textContent = 'INTERACTIVE · HOVER / TOUCH';
-      });
-      portraitStage.addEventListener(
-        'touchmove',
-        (e) => {
-          if (e.touches && e.touches.length > 0) {
-            updatePortraitPointer(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        },
-        { passive: true }
-      );
-      portraitStage.addEventListener('touchend', () => {
-        pointerInside = false;
-      });
-
-      rampBtn.addEventListener('click', () => {
-        modeIndex = (modeIndex + 1) % PORTRAIT_MODES.length;
-        currentMode = PORTRAIT_MODES[modeIndex];
-        const label = currentMode.toUpperCase();
-        rampBtn.textContent = `[ MODE: ${label} ]`;
-        portraitModeTag.textContent = label;
-        rampBtn.setAttribute('aria-pressed', modeIndex > 0 ? 'true' : 'false');
-        sampleCanvasToParticles(false);
-      });
-
-      reassembleBtn.addEventListener('click', () => {
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          const angle = Math.random() * Math.PI * 2;
-          const dist = 8 + Math.random() * 26;
-          p.x = p.tx + Math.cos(angle) * dist;
-          p.y = p.ty + Math.sin(angle) * dist * 0.58;
-          p.heat = 0.9;
-        }
-        if (!REDUCED_MOTION) startPortraitLoop();
-      });
-
-      exportBtn.addEventListener('click', () => {
-        const txt = getPlainAsciiText();
-        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `mohan-rathod-${currentMode}.txt`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        exportBtn.textContent = '[ SAVED ✓ ]';
-        setTimeout(() => {
-          exportBtn.textContent = '[ SAVE .TXT ]';
-        }, 1800);
-      });
 
       onThemeChangedCallback = () => {
-        if (particles.length > 0) {
-          sampleCanvasToParticles(false);
-        }
+        if (REDUCED_MOTION) drawBgDots(0);
       };
 
-      function loadPortraitImage(scatterOnReady) {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          portraitImage = img;
-          portraitLoadedFromImg = true;
-          sampleCanvasToParticles(scatterOnReady);
-        };
-        img.onerror = () => {
-          portraitLoadedFromImg = false;
-          sampleCanvasToParticles(scatterOnReady);
-        };
-        img.src = PORTRAIT_SRC;
+      async function bootIdCardPhoto() {
+        if (!idPhotoImg) return;
+        await new Promise((resolve) => {
+          if (idPhotoImg.complete && idPhotoImg.naturalWidth > 0) {
+            resolve();
+            return;
+          }
+          const done = () => resolve();
+          idPhotoImg.addEventListener('load', done, { once: true });
+          idPhotoImg.addEventListener('error', done, { once: true });
+          setTimeout(done, 1500);
+          if (!idPhotoImg.getAttribute('src')) {
+            idPhotoImg.src = PORTRAIT_SRC;
+          }
+        });
       }
 
       /* =======================================================================
-         BACKGROUND DOT-GRID CANVAS (FLOW WAVE + CURSOR BRIGHTEN)
+         BACKGROUND DOT-GRID CANVAS (FLOW WAVE + DISPLACEMENT + CLICK RIPPLES)
          ======================================================================= */
       const bgCanvas = document.getElementById('bg-dot-canvas');
       const bgCtx = bgCanvas.getContext('2d');
@@ -3381,6 +4401,7 @@
       let bgMouseX = -9999;
       let bgMouseY = -9999;
       let bgRafId = null;
+      const bgRipples = [];
 
       function resizeBgCanvas() {
         const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -3401,17 +4422,19 @@
         const accRgb = styles.getPropertyValue('--dot-accent-rgb').trim() || '198, 255, 61';
 
         const spacing = 30;
-        const influenceRadius = 155;
+        const influenceRadius = 185;
         const influenceSq = influenceRadius * influenceRadius;
+        const maxPush = 20;
 
         for (let y = spacing * 0.5; y < bgHeight; y += spacing) {
           for (let x = spacing * 0.5; x < bgWidth; x += spacing) {
-            // Smooth multi-octave wave field
             const wave =
               Math.sin(x * 0.011 + t) * Math.cos(y * 0.011 - t * 0.85) +
               Math.sin((x + y) * 0.007 + t * 0.65) * 0.5;
             const normWave = (wave + 1.5) / 3;
 
+            let drawX = x;
+            let drawY = y;
             let radius = 0.7 + normWave * 0.85;
             let alpha = 0.09 + normWave * 0.14;
             let rgb = baseRgb;
@@ -3419,26 +4442,65 @@
             const dx = x - bgMouseX;
             const dy = y - bgMouseY;
             const d2 = dx * dx + dy * dy;
-            if (d2 < influenceSq) {
-              const proximity = 1 - Math.sqrt(d2) / influenceRadius;
-              radius += proximity * 1.9;
-              alpha = Math.min(0.82, alpha + proximity * 0.55);
-              if (proximity > 0.25) rgb = accRgb;
+            if (d2 < influenceSq && d2 > 0.01) {
+              const dist = Math.sqrt(d2);
+              const proximity = 1 - dist / influenceRadius;
+              const push = Math.pow(proximity, 1.45) * maxPush;
+              drawX += (dx / dist) * push;
+              drawY += (dy / dist) * push;
+              radius += proximity * 2.25;
+              alpha = Math.min(0.88, alpha + proximity * 0.6);
+              if (proximity > 0.22) rgb = accRgb;
             }
 
             bgCtx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
             bgCtx.beginPath();
-            bgCtx.arc(x, y, radius, 0, Math.PI * 2);
+            bgCtx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+        }
+
+        // Click dot-ring ripples (monochrome/accent discrete dot rings, ~420ms fade)
+        for (let rIdx = bgRipples.length - 1; rIdx >= 0; rIdx--) {
+          const rip = bgRipples[rIdx];
+          const progress = (timeMs - rip.start) / rip.duration;
+          if (progress >= 1) {
+            bgRipples.splice(rIdx, 1);
+            continue;
+          }
+          if (progress < 0) continue;
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const ringRadius = 10 + eased * 116;
+          const dotCount = 24;
+          const dotAlpha = (1 - progress) * 0.85;
+          const dotSize = 1.0 + (1 - progress) * 1.45;
+          const ripRgb = progress < 0.45 ? accRgb : baseRgb;
+
+          bgCtx.fillStyle = `rgba(${ripRgb}, ${dotAlpha.toFixed(3)})`;
+          for (let d = 0; d < dotCount; d++) {
+            const angle = (d / dotCount) * Math.PI * 2 + progress * 0.55;
+            const rx = rip.x + Math.cos(angle) * ringRadius;
+            const ry = rip.y + Math.sin(angle) * ringRadius;
+            bgCtx.beginPath();
+            bgCtx.arc(rx, ry, dotSize, 0, Math.PI * 2);
             bgCtx.fill();
           }
         }
       }
 
       function animateBgDots(now) {
-        if (!document.hidden && !REDUCED_MOTION) {
+        if (REDUCED_MOTION || isBridgePaused) {
+          bgRafId = null;
+          return;
+        }
+        if (!document.hidden) {
           drawBgDots(now);
         }
-        if (!REDUCED_MOTION) {
+        bgRafId = requestAnimationFrame(animateBgDots);
+      }
+
+      function startBgAnimation() {
+        if (!REDUCED_MOTION && !isBridgePaused && bgRafId === null) {
           bgRafId = requestAnimationFrame(animateBgDots);
         }
       }
@@ -3447,22 +4509,72 @@
       if (REDUCED_MOTION) {
         drawBgDots(0);
       } else {
-        bgRafId = requestAnimationFrame(animateBgDots);
+        startBgAnimation();
+        window.addEventListener(
+          'pointerdown',
+          (e) => {
+            if (isBridgePaused) return;
+            if (bgRipples.length >= 8) bgRipples.shift();
+            bgRipples.push({
+              x: e.clientX,
+              y: e.clientY,
+              start: performance.now(),
+              duration: 420
+            });
+          },
+          { passive: true }
+        );
       }
 
       /* =======================================================================
-         CUSTOM ASCII DOT-RING CURSOR
+         PRECISION DOT-CROSSHAIR RETICLE CURSOR + SUBTLE DOT TRAIL
          ======================================================================= */
       const dotCursor = document.getElementById('dot-cursor');
       const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       let cursorTargetX = -100;
       let cursorTargetY = -100;
-      let cursorX = -100;
-      let cursorY = -100;
       let cursorActive = false;
 
       if (isFinePointer && !REDUCED_MOTION) {
         document.body.classList.add('has-custom-cursor');
+        const frag = document.createDocumentFragment();
+
+        const reticleHead = document.createElement('div');
+        reticleHead.className = 'reticle-head';
+        reticleHead.innerHTML =
+          '<svg class="reticle-svg" viewBox="0 0 34 34" fill="none" aria-hidden="true">' +
+          '<circle class="reticle-ring" cx="17" cy="17" r="10.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />' +
+          '<g class="reticle-ticks" stroke-width="1.35" stroke-linecap="round">' +
+          '<line x1="17" y1="2.5" x2="17" y2="7" />' +
+          '<line x1="17" y1="27" x2="17" y2="31.5" />' +
+          '<line x1="2.5" y1="17" x2="7" y2="17" />' +
+          '<line x1="27" y1="17" x2="31.5" y2="17" />' +
+          '</g>' +
+          '<circle class="reticle-center" cx="17" cy="17" r="2.3" />' +
+          '</svg>';
+        frag.appendChild(reticleHead);
+
+        const TRAIL_COUNT = 10;
+        const trailDots = [];
+        for (let i = 0; i < TRAIL_COUNT; i++) {
+          const span = document.createElement('span');
+          span.className = 'reticle-trail-dot';
+          span.textContent = i < 4 ? '•' : '·';
+          span.style.fontSize = `${Math.max(5.5, 9 - i * 0.35).toFixed(1)}px`;
+          span.style.opacity = Math.max(0.14, 0.62 - i * 0.05).toFixed(2);
+          frag.appendChild(span);
+
+          trailDots.push({
+            el: span,
+            x: window.innerWidth * 0.5,
+            y: window.innerHeight * 0.5,
+            vx: 0,
+            vy: 0,
+            lag: 0.38 - (i / TRAIL_COUNT) * 0.14
+          });
+        }
+        dotCursor.appendChild(frag);
+
         window.addEventListener(
           'mousemove',
           (e) => {
@@ -3471,8 +4583,12 @@
             bgMouseX = e.clientX;
             bgMouseY = e.clientY;
             if (!cursorActive) {
-              cursorX = e.clientX;
-              cursorY = e.clientY;
+              for (let i = 0; i < trailDots.length; i++) {
+                trailDots[i].x = e.clientX;
+                trailDots[i].y = e.clientY;
+                trailDots[i].vx = 0;
+                trailDots[i].vy = 0;
+              }
               cursorActive = true;
               dotCursor.classList.add('is-visible');
             }
@@ -3488,22 +4604,34 @@
         });
 
         document.addEventListener('mouseover', (e) => {
-          if (e.target.closest('a, button, input, textarea, [role="button"]')) {
-            dotCursor.classList.add('is-hover');
-          } else {
-            dotCursor.classList.remove('is-hover');
-          }
+          const overCard = e.target.closest('[data-id-grab]');
+          const overControl = e.target.closest('a, button, input, textarea, [role="button"]');
+          dotCursor.classList.toggle('is-grab', Boolean(overCard) && !overControl);
+          dotCursor.classList.toggle('is-hover', Boolean(overControl));
         });
 
-        function tickCursor() {
-          if (!document.hidden && cursorActive) {
-            cursorX += (cursorTargetX - cursorX) * 0.22;
-            cursorY += (cursorTargetY - cursorY) * 0.22;
-            dotCursor.style.transform = `translate3d(${cursorX.toFixed(1)}px, ${cursorY.toFixed(1)}px, 0)`;
+        function tickReticle() {
+          if (!document.hidden && !isBridgePaused && cursorActive) {
+            reticleHead.style.transform = `translate3d(${cursorTargetX.toFixed(1)}px, ${cursorTargetY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+
+            let tx = cursorTargetX;
+            let ty = cursorTargetY;
+            for (let i = 0; i < trailDots.length; i++) {
+              const d = trailDots[i];
+              d.vx += (tx - d.x) * d.lag;
+              d.vy += (ty - d.y) * d.lag;
+              d.vx *= 0.64;
+              d.vy *= 0.64;
+              d.x += d.vx;
+              d.y += d.vy;
+              tx = d.x;
+              ty = d.y;
+              d.el.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+            }
           }
-          requestAnimationFrame(tickCursor);
+          requestAnimationFrame(tickReticle);
         }
-        requestAnimationFrame(tickCursor);
+        requestAnimationFrame(tickReticle);
       } else {
         window.addEventListener(
           'mousemove',
@@ -3608,8 +4736,166 @@
       trackedSections.forEach((sec) => navObserver.observe(sec));
 
       /* =======================================================================
-         SCROLL REVEALS (STAGGERED DOTS RESOLVING INTO TEXT)
+         MAGNETIC PER-LETTER HEADER NAVIGATION LINKS
          ======================================================================= */
+      if (isFinePointer && !REDUCED_MOTION) {
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          const cleanLabel = link.textContent.replace(/\s+/g, ' ').trim();
+          link.setAttribute('aria-label', cleanLabel);
+          const charSpans = [];
+
+          Array.from(link.childNodes).forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const txt = node.textContent.replace(/\s+/g, ' ').trim();
+              if (!txt) return;
+              const wrap = document.createElement('span');
+              wrap.setAttribute('aria-hidden', 'true');
+              for (const ch of txt) {
+                const sp = document.createElement('span');
+                sp.className = ch === ' ' ? 'mag-char is-space' : 'mag-char';
+                sp.textContent = ch === ' ' ? '\u00A0' : ch;
+                wrap.appendChild(sp);
+                if (ch !== ' ') charSpans.push(sp);
+              }
+              link.replaceChild(wrap, node);
+            }
+          });
+
+          link.addEventListener('mousemove', (e) => {
+            const mx = e.clientX;
+            const my = e.clientY;
+            for (let i = 0; i < charSpans.length; i++) {
+              const sp = charSpans[i];
+              const rect = sp.getBoundingClientRect();
+              const cx = rect.left + rect.width * 0.5;
+              const cy = rect.top + rect.height * 0.5;
+              const dx = mx - cx;
+              const dy = my - cy;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 64) {
+                const pull = (1 - dist / 64) * 0.34;
+                const tx = Math.max(-5, Math.min(5, dx * pull));
+                const ty = Math.max(-5, Math.min(5, dy * pull));
+                sp.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+              } else {
+                sp.style.transform = '';
+              }
+            }
+          });
+
+          link.addEventListener('mouseleave', () => {
+            for (let i = 0; i < charSpans.length; i++) {
+              charSpans[i].style.transform = '';
+            }
+          });
+        });
+      }
+
+      /* =======================================================================
+         SCROLL REVEALS (STAGGERED GLITCH HEADINGS & SCANLINE DIVIDERS)
+         ======================================================================= */
+      function staggerGlitchReveal(el, finalText) {
+        if (!el) return;
+        if (REDUCED_MOTION) {
+          el.textContent = finalText;
+          return;
+        }
+        const len = finalText.length;
+        const perCharMs = Math.min(20, Math.max(10, 520 / Math.max(1, len)));
+        const glitchWindowMs = 58;
+        const totalDuration = len * perCharMs + glitchWindowMs + 20;
+        let start = null;
+
+        function step(now) {
+          if (start === null) start = now;
+          const elapsed = now - start;
+          let html = '';
+          for (let i = 0; i < len; i++) {
+            const ch = finalText[i];
+            if (ch === ' ') {
+              html += ' ';
+              continue;
+            }
+            const cStart = i * perCharMs;
+            if (elapsed < cStart) {
+              html += '·';
+            } else if (elapsed < cStart + glitchWindowMs) {
+              const g = SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
+              html += `<span class="glitch-char">${escapeHtml(g)}</span>`;
+            } else {
+              html += escapeHtml(ch);
+            }
+          }
+          el.innerHTML = html;
+          if (elapsed < totalDuration) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = finalText;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function getDividerCols(el) {
+        return Math.max(22, Math.floor((Math.max(240, el.clientWidth) - 8) / 11.6));
+      }
+
+      function renderStaticDivider(el) {
+        const inner = Math.max(4, getDividerCols(el) - 4);
+        el.textContent = '+ ' + '·'.repeat(inner) + ' +';
+      }
+
+      function animateDividerScanline(el) {
+        el.dataset.revealed = '1';
+        if (REDUCED_MOTION) {
+          renderStaticDivider(el);
+          return;
+        }
+        const cols = getDividerCols(el);
+        const innerTotal = Math.max(4, cols - 4);
+        const duration = 480;
+        let start = null;
+
+        function step(now) {
+          if (start === null) start = now;
+          const t = Math.max(0, Math.min(1, (now - start) / duration));
+          const eased = 1 - Math.pow(1 - t, 2);
+          const filled = Math.max(0, Math.min(innerTotal, Math.floor(eased * innerTotal)));
+          if (t < 1) {
+            const trail = filled > 0 ? '·'.repeat(filled - 1) : '';
+            el.innerHTML = `+ ${trail}<span class="divider-crest">●:</span>`;
+            requestAnimationFrame(step);
+          } else {
+            renderStaticDivider(el);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      const dividerEls = document.querySelectorAll('.ascii-divider');
+      if (!REDUCED_MOTION) {
+        const dividerObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateDividerScanline(entry.target);
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        dividerEls.forEach((el) => {
+          el.textContent = '+ ';
+          dividerObserver.observe(el);
+        });
+      } else {
+        dividerEls.forEach((el) => {
+          el.dataset.revealed = '1';
+          renderStaticDivider(el);
+        });
+      }
+
       const revealEls = document.querySelectorAll('.reveal-line');
       if (!REDUCED_MOTION) {
         const revealObserver = new IntersectionObserver(
@@ -3624,7 +4910,7 @@
                   el.classList.add('is-revealed');
                   if (el.hasAttribute('data-reveal-text')) {
                     const finalTxt = el.textContent.trim();
-                    scrambleText(el, finalTxt, 560);
+                    staggerGlitchReveal(el, finalTxt);
                   }
                 }, delay);
                 obs.unobserve(el);
@@ -3654,8 +4940,9 @@
         return out;
       }
       const ditherPattern = buildDitherPattern();
+      let activeProjectFilter = 'all';
 
-      document.querySelectorAll('.project-card').forEach((card) => {
+      function bindProjectCard(card) {
         const ditherPre = card.querySelector('.card-dither');
         if (ditherPre) ditherPre.textContent = ditherPattern;
 
@@ -3669,22 +4956,26 @@
           const pid = card.getAttribute('data-project-id');
           openProjectModal(pid);
         });
-      });
+      }
+
+      document.querySelectorAll('.project-card').forEach(bindProjectCard);
+
+      function applyProjectFilter(filter) {
+        activeProjectFilter = filter || 'all';
+        document.querySelectorAll('[data-filter]').forEach((b) =>
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeProjectFilter ? 'true' : 'false')
+        );
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const show = activeProjectFilter === 'all' || cat === activeProjectFilter;
+          card.classList.toggle('is-hidden', !show);
+        });
+      }
 
       // Bento category filtering
-      const filterButtons = document.querySelectorAll('[data-filter]');
-      const projectCards = document.querySelectorAll('.project-card');
-      filterButtons.forEach((btn) => {
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          filterButtons.forEach((b) =>
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
-          );
-          projectCards.forEach((card) => {
-            const cat = card.getAttribute('data-category');
-            const show = filter === 'all' || cat === filter;
-            card.classList.toggle('is-hidden', !show);
-          });
+          applyProjectFilter(btn.getAttribute('data-filter'));
         });
       });
 
@@ -3708,7 +4999,7 @@
         modalTitle.textContent = data.title;
         modalDesc.textContent = data.desc;
         modalStack.textContent = data.stack;
-        modalLink.href = data.link;
+        modalLink.href = safeHttpUrl(data.link) || 'https://github.com/mohan-rathod-git';
         modalHighlights.innerHTML = '';
         data.highlights.forEach((item) => {
           const li = document.createElement('li');
@@ -3735,38 +5026,257 @@
       /* =======================================================================
          CONTACT ACTIONS: COPY EMAIL + DISPATCH FORM + BACK TO TOP
          ======================================================================= */
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-      copyEmailBtn.addEventListener('click', async () => {
-        const email = copyEmailBtn.dataset.email;
-        try {
-          await navigator.clipboard.writeText(email);
-          copyEmailBtn.textContent = '[ COPIED ✓ ]';
+      const contactChannelsEl = document.getElementById('contact-channels');
+      if (contactChannelsEl) {
+        contactChannelsEl.addEventListener('click', async (e) => {
+          const btn = e.target.closest('#copy-email-btn');
+          if (!btn) return;
+          const email = btn.dataset.email || activePortfolioState.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            btn.textContent = '[ COPIED ✓ ]';
+            setTimeout(() => {
+              btn.textContent = '[ COPY ]';
+            }, 2200);
+          } catch (_) {
+            btn.textContent = `[ ${email} ]`;
+          }
+        });
+      }
+
+      /* =======================================================================
+         FORMSPREE + ASCII SCRAMBLE CONTACT FORM (WITH MAILTO FALLBACK)
+         Replace YOUR_FORMSPREE_ID with your form ID from formspree.io/forms.
+         ======================================================================= */
+      (function initAsciiContactForm() {
+        const SCRAMBLE_POOL = '·▪░▒▓█▄▀■□▸◆●○▹▪·.,:;!?';
+        const SUCCESS_MSG = '[ MESSAGE RECEIVED ] — thanks, Mohan will be in touch.';
+
+        const form = document.getElementById('ascii-contact-form');
+        const submit = document.getElementById('cf-submit');
+        const status = document.getElementById('cf-status');
+        const fName = document.getElementById('cf-name');
+        const fEmail = document.getElementById('cf-email');
+        const fMsg = document.getElementById('cf-msg');
+        const fGotcha = document.getElementById('cf-gotcha');
+        const errName = document.getElementById('err-name');
+        const errEmail = document.getElementById('err-email');
+        const errMsg = document.getElementById('err-msg');
+
+        if (!form) return;
+
+        function clearErr(field, errEl) {
+          field.classList.remove('invalid');
+          errEl.textContent = '';
+        }
+
+        fName.addEventListener('input', () => clearErr(fName, errName));
+        fEmail.addEventListener('input', () => clearErr(fEmail, errEmail));
+        fMsg.addEventListener('input', () => clearErr(fMsg, errMsg));
+
+        function setErr(field, errEl, msg) {
+          field.classList.add('invalid');
+          errEl.textContent = msg;
+        }
+
+        function validate() {
+          let ok = true;
+          if (!fName.value.trim()) {
+            setErr(fName, errName, '▸ name required');
+            ok = false;
+          }
+          if (!fEmail.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value)) {
+            setErr(fEmail, errEmail, '▸ valid email required');
+            ok = false;
+          }
+          if (!fMsg.value.trim() || fMsg.value.trim().length < 10) {
+            setErr(fMsg, errMsg, '▸ message too short (min 10 chars)');
+            ok = false;
+          }
+          return ok;
+        }
+
+        function setStatus(text, cls) {
+          status.className = cls;
+          status.textContent = text;
+        }
+
+        function setSending() {
+          submit.disabled = true;
+          submit.textContent = '';
+
+          const label = document.createElement('span');
+          label.textContent = '[ SENDING';
+          submit.appendChild(label);
+          for (let i = 0; i < 4; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'cf-sending-dot';
+            dot.textContent = '.';
+            submit.appendChild(dot);
+          }
+          const close = document.createElement('span');
+          close.textContent = ']';
+          submit.appendChild(close);
+
+          setStatus('', '');
+        }
+
+        function resetSubmit() {
+          submit.disabled = false;
+          submit.textContent = '[ SEND MESSAGE ]';
+        }
+
+        function scrambleReveal(target, finalText, onDone) {
+          if (REDUCED_MOTION) {
+            target.textContent = finalText;
+            if (onDone) onDone();
+            return;
+          }
+
+          const chars = finalText.split('');
+          const total = chars.length;
+          const pool = SCRAMBLE_POOL;
+          const resolved = new Array(total).fill(false);
+          const DURATION = 1400;
+          let start = null;
+
+          target.textContent = chars
+            .map(() => pool[(Math.random() * pool.length) | 0])
+            .join('');
+
+          function tick(now) {
+            if (start === null) start = now;
+            const elapsed = now - start;
+            const progress = Math.max(0, Math.min(elapsed / DURATION, 1));
+            const reveal = Math.floor(progress * total);
+
+            for (let i = 0; i < reveal; i++) resolved[i] = true;
+
+            target.textContent = chars
+              .map((c, i) => (resolved[i] ? c : pool[(Math.random() * pool.length) | 0]))
+              .join('');
+
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              target.textContent = finalText;
+              if (onDone) onDone();
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        function showSuccess(customMsg = SUCCESS_MSG) {
+          resetSubmit();
+          submit.style.display = 'none';
+          status.className = 'success';
+          status.textContent = '';
+          scrambleReveal(status, customMsg);
+
           setTimeout(() => {
-            copyEmailBtn.textContent = '[ COPY ]';
+            form.reset();
+            [fName, fEmail, fMsg].forEach((f) => f.classList.remove('invalid'));
+            [errName, errEmail, errMsg].forEach((el) => {
+              el.textContent = '';
+            });
           }, 2200);
-        } catch (_) {
-          copyEmailBtn.textContent = `[ ${email} ]`;
-        }
-      });
 
-      const contactForm = document.getElementById('contact-form');
-      const formFeedback = document.getElementById('form-feedback');
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('msg-name').value.trim();
-        const email = document.getElementById('msg-email').value.trim();
-        const body = document.getElementById('msg-body').value.trim();
-
-        if (!name || !email || !body || !email.includes('@')) {
-          formFeedback.textContent = '· Please fill in a valid name, email, and message.';
-          return;
+          setTimeout(() => {
+            submit.style.display = '';
+          }, 4000);
         }
-        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-        const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${body}`);
-        formFeedback.textContent = '· Dispatch queued · opening your mail client...';
-        window.location.href = `mailto:mohan.rathod@sit.ac.in?subject=${subject}&body=${mailBody}`;
-        contactForm.reset();
-      });
+
+        function showError(msg) {
+          resetSubmit();
+          setStatus(msg || '▸ something went wrong — try emailing directly.', 'error');
+        }
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!validate()) return;
+
+          // Honeypot check: silently acknowledge without sending if filled by a bot
+          if (fGotcha && fGotcha.value.trim()) {
+            showSuccess();
+            return;
+          }
+
+          setSending();
+
+          const payload = {
+            name: fName.value.trim(),
+            email: fEmail.value.trim(),
+            message: fMsg.value.trim()
+          };
+
+          // Direct email delivery via FormSubmit to activeEmail, or custom Formspree ID if configured
+          const activeFsId = (activePortfolioState.formspreeId || '').trim();
+          const useFormspree = activeFsId && activeFsId !== 'YOUR_FORMSPREE_ID';
+          const activeEmail = (activePortfolioState.email || 'mohanrathod7486@gmail.com').replace(/[\r\n?#]/g, '');
+
+          try {
+            const endpoint = useFormspree
+              ? `https://formspree.io/f/${encodeURIComponent(activeFsId)}`
+              : `https://formsubmit.co/ajax/${encodeURIComponent(activeEmail)}`;
+            const requestBody = useFormspree
+              ? payload
+              : {
+                  name: payload.name,
+                  email: payload.email,
+                  message: payload.message,
+                  _subject: `Portfolio Inquiry from ${payload.name}`,
+                  _replyto: payload.email,
+                  _template: 'table'
+                };
+            const spinnerLabel = useFormspree
+              ? 'TRANSMITTING SIGNAL VIA FORMSPREE'
+              : `TRANSMITTING MAIL TO ${activeEmail.toUpperCase()}`;
+
+            const result = await withMatrixSpinner(
+              spinnerLabel,
+              async () => {
+                const res = await fetch(endpoint, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json'
+                  },
+                  body: JSON.stringify(requestBody)
+                });
+                const data = await res.json().catch(() => ({}));
+                return { ok: res.ok, data };
+              },
+              520
+            );
+
+            const delivered = useFormspree
+              ? result.ok
+              : result.ok &&
+                result.data &&
+                (result.data.success === true || result.data.success === 'true');
+
+            if (delivered) {
+              showSuccess(`[ SENT TO ${activeEmail.toUpperCase()} ] — thanks, Mohan will reply soon.`);
+            } else {
+              const rawMsg = result.data && typeof result.data.message === 'string' ? result.data.message : '';
+              if (!useFormspree && /activate/i.test(rawMsg)) {
+                showError(
+                  `▸ First-time FormSubmit activation sent to ${activeEmail} — open it once to receive inbox messages.`
+                );
+                return;
+              }
+              const detail =
+                result.data && result.data.errors
+                  ? result.data.errors.map((err) => err.message).join(' · ')
+                  : rawMsg || null;
+              showError(detail ? `▸ ${detail}` : null);
+            }
+          } catch (_) {
+            showError(`▸ network error — please email ${activeEmail} directly.`);
+          }
+        });
+      })();
 
       document.getElementById('back-to-top-btn').addEventListener('click', () => {
         triggerDotWipe('hero');
@@ -3804,7 +5314,7 @@
         terminalModal.classList.remove('is-open');
       }
 
-      function executeCommand(rawCmd) {
+      async function executeCommand(rawCmd) {
         const cmd = rawCmd.trim().toLowerCase();
         if (!cmd) return;
         appendTermLine(`$ ${cmd}`, 'terminal-line-accent');
@@ -3814,42 +5324,111 @@
             appendTermLine('COMMANDS:');
             appendTermLine('  about     -> bio, degree & SIT Tumkur background');
             appendTermLine('  projects  -> featured AI/ML & full-stack builds');
+            appendTermLine('  fetch     -> async fetch GitHub profile telemetry');
             appendTermLine('  skills    -> core technical stack');
             appendTermLine('  contact   -> email & social links');
-            appendTermLine('  theme     -> toggle dark / light palette');
-            appendTermLine('  portrait  -> re-assemble hero ASCII portrait');
+            appendTermLine('  theme     -> toggle dark / warm ivory-yellow palette');
+            appendTermLine('  bounce    -> pull & spring-jump the hanging ID badge');
+            appendTermLine('  flip      -> flip ID badge to inspect magnetic stripe');
+            appendTermLine('  print     -> open A4 PDF / print resume view');
+            appendTermLine('  admin     -> open private owner dashboard (/admin)');
             appendTermLine('  rain      -> launch ASCII dot-rain easter egg');
             appendTermLine('  clear     -> clear shell output');
             appendTermLine('  exit      -> close terminal');
             break;
           case 'about':
-            appendTermLine('Mohan Rathod — B.E. CSE (AI & ML) at Siddaganga Institute of Technology, Tumkur.');
-            appendTermLine('Focused on edge computer vision, multilingual RAG pipelines, and minimal web systems.');
+            appendTermLine(activePortfolioState.aboutSummary);
+            appendTermLine(activePortfolioState.aboutLine2);
             break;
           case 'projects':
             Object.values(PROJECT_DATA).forEach((p, idx) => {
               appendTermLine(`  0${idx + 1}. ${p.title} — ${p.stack}`);
             });
             break;
+          case 'fetch':
+          case 'github': {
+            appendTermLine('Requesting async telemetry via GitHub API...', 'terminal-line-muted');
+            const ghMatch = (activePortfolioState.githubUrl || '').match(/github\.com\/([^/?#]+)/i);
+            const ghHandle = ghMatch ? ghMatch[1] : 'mohan-rathod-git';
+            const res = await withMatrixSpinner(
+              'FETCHING GITHUB TELEMETRY',
+              async () => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3500);
+                try {
+                  const response = await fetch(`https://api.github.com/users/${encodeURIComponent(ghHandle)}`, {
+                    signal: controller.signal,
+                    headers: { Accept: 'application/vnd.github+json' }
+                  });
+                  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                  const data = await response.json();
+                  return { ok: true, data };
+                } catch (err) {
+                  return { ok: false, error: err && err.message ? err.message : 'Network unavailable' };
+                } finally {
+                  clearTimeout(timer);
+                }
+              },
+              520
+            );
+            if (res.ok && res.data) {
+              const d = res.data;
+              appendTermLine(`Handle  : @${d.login || ghHandle}`);
+              appendTermLine(`Name    : ${d.name || 'Mohan Rathod'}`);
+              appendTermLine(`Repos   : ${d.public_repos ?? 'N/A'} public · Followers: ${d.followers ?? 'N/A'}`);
+              if (d.bio) appendTermLine(`Bio     : ${d.bio}`);
+            } else {
+              appendTermLine(
+                `Remote feed unavailable (${res.error}) — displaying cached telemetry:`,
+                'terminal-line-muted'
+              );
+              appendTermLine(`Handle  : @${ghHandle} (SIT Tumkur · CSE AI & ML)`);
+              appendTermLine('Projects: NeuralSight Edge Vision, KisanRAG Advisory, PulseGrad Profiler (+3)');
+            }
+            break;
+          }
           case 'skills':
-            appendTermLine('AI/ML   : Python, PyTorch, TensorFlow, OpenCV, LangChain, FAISS, ONNX');
-            appendTermLine('SYSTEMS : TypeScript, React, Node.js, FastAPI, PostgreSQL, Docker, Linux');
+            appendTermLine(`AI/ML   : ${activePortfolioState.mlSkillsText}`);
+            appendTermLine(`SYSTEMS : ${activePortfolioState.sysSkillsText}`);
             break;
           case 'contact':
-            appendTermLine('Email   : mohan.rathod@sit.ac.in');
-            appendTermLine('GitHub  : https://github.com/mohanrathod');
-            appendTermLine('LinkedIn: https://linkedin.com/in/mohanrathod');
-            appendTermLine('X       : https://x.com/mohanrathod_ai');
+            appendTermLine(`Email   : ${activePortfolioState.email}`);
+            if (activePortfolioState.githubUrl) appendTermLine(`GitHub  : ${activePortfolioState.githubUrl}`);
+            if (activePortfolioState.linkedinUrl) appendTermLine(`LinkedIn: ${activePortfolioState.linkedinUrl}`);
+            if (activePortfolioState.youtubeUrl) appendTermLine(`YouTube : ${activePortfolioState.youtubeUrl}`);
             break;
+          case 'admin':
+            closeTerminal();
+            if (typeof window.__navigateApp === 'function') {
+              window.__navigateApp('/admin');
+            } else {
+              window.location.href = '/admin';
+            }
+            return;
           case 'theme': {
             const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
             applyTheme(next);
             appendTermLine(`Switched palette to ${next.toUpperCase()} mode.`);
             break;
           }
+          case 'bounce':
           case 'portrait':
-            reassembleBtn.click();
-            appendTermLine('Re-assembling ASCII portrait particles...');
+            appendTermLine('Launching ID badge lanyard spring jump...');
+            closeTerminal();
+            triggerCardBounce(80);
+            break;
+          case 'flip':
+          case 'badge':
+            toggleFlipIdCard();
+            appendTermLine(
+              `Flipped ID badge to ${idState.isFlipped ? 'MAGNETIC BACK' : 'FRONT BADGE'}.`
+            );
+            break;
+          case 'print':
+          case 'resume':
+            appendTermLine('Opening A4 print / PDF resume view...');
+            closeTerminal();
+            setTimeout(() => window.print(), 60);
             break;
           case 'rain':
             if (REDUCED_MOTION) {
@@ -3874,6 +5453,11 @@
             appendTermLine(`Command not found: "${cmd}". Type "help" for options.`, 'terminal-line-muted');
         }
         appendTermLine('');
+      }
+
+      const printResumeBtn = document.getElementById('print-resume-btn');
+      if (printResumeBtn) {
+        printResumeBtn.addEventListener('click', () => window.print());
       }
 
       openTerminalBtn.addEventListener('click', openTerminal);
@@ -3925,7 +5509,7 @@
         const accentColor = styles.getPropertyValue('--accent').trim() || '#c6ff3d';
         const textColor = styles.getPropertyValue('--text').trim() || '#e8e8e8';
         const isLight = getCurrentTheme() === 'light';
-        const fadeFill = isLight ? 'rgba(244, 244, 240, 0.16)' : 'rgba(10, 10, 10, 0.16)';
+        const fadeFill = isLight ? 'rgba(252, 250, 242, 0.16)' : 'rgba(10, 10, 10, 0.16)';
         const fontFamily = getComputedStyle(document.body).fontFamily;
 
         let startTime = null;
@@ -3977,6 +5561,13 @@
       let konamiIdx = 0;
 
       window.addEventListener('keydown', (e) => {
+        if (
+          typeof e.key !== 'string' ||
+          isBridgePaused ||
+          document.documentElement.classList.contains('is-admin-route')
+        ) {
+          return;
+        }
         if (e.key === 'Escape') {
           if (projectModal.classList.contains('is-open')) closeProjectModal();
           if (terminalModal.classList.contains('is-open')) closeTerminal();
@@ -4012,20 +5603,548 @@
       });
 
       /* =======================================================================
+         SAFE URL SANITIZATION & LIVE PORTFOLIO HYDRATION BRIDGE
+         ======================================================================= */
+      function safeHttpUrl(raw) {
+        if (typeof raw !== 'string') return '';
+        const trimmed = raw.trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return '';
+      }
+
+      function safePhotoUrl(raw) {
+        if (typeof raw !== 'string') return PORTRAIT_SRC;
+        const trimmed = raw.trim();
+        if (
+          /^https?:\/\//i.test(trimmed) ||
+          /^\/assets\/[a-zA-Z0-9_./-]+$/.test(trimmed) ||
+          /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(trimmed)
+        ) {
+          return trimmed;
+        }
+        return PORTRAIT_SRC;
+      }
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el && typeof val === 'string') {
+          el.textContent = val;
+        }
+      }
+
+      function makeDotsString(pct) {
+        const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+        const filled = Math.max(0, Math.min(10, Math.round(clamped / 10)));
+        return { filled, empty: 10 - filled, pct: clamped };
+      }
+
+      function renderSkillGroup(container, title, items) {
+        const group = document.createElement('div');
+        const heading = document.createElement('h3');
+        heading.className = 'skill-group-title';
+        heading.textContent = title;
+        group.appendChild(heading);
+
+        items.forEach((skill) => {
+          const row = document.createElement('div');
+          row.className = 'skill-row';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = skill.name;
+
+          const { filled, empty, pct } = makeDotsString(skill.pct);
+          const dotsSpan = document.createElement('span');
+          dotsSpan.className = 'skill-dots';
+          dotsSpan.setAttribute('aria-hidden', 'true');
+          dotsSpan.appendChild(document.createTextNode('●'.repeat(filled)));
+          if (empty > 0) {
+            const dimSpan = document.createElement('span');
+            dimSpan.className = 'skill-dots-dim';
+            dimSpan.textContent = '○'.repeat(empty);
+            dotsSpan.appendChild(dimSpan);
+          }
+
+          const pctSpan = document.createElement('span');
+          pctSpan.className = 'skill-pct';
+          pctSpan.textContent = `${pct}%`;
+
+          row.appendChild(nameSpan);
+          row.appendChild(dotsSpan);
+          row.appendChild(pctSpan);
+          group.appendChild(row);
+        });
+        container.appendChild(group);
+      }
+
+      function applyPublishedData(data, photoUrl) {
+        if (!data || typeof data !== 'object') return;
+        const p = data.profile || {};
+        const w = data.workSection || {};
+        const a = data.about || {};
+        const tSec = data.timelineSection || {};
+        const c = data.contact || {};
+        const r = data.resume || {};
+        const projects = Array.isArray(data.projects) ? data.projects : [];
+        const timeline = Array.isArray(data.timeline) ? data.timeline : [];
+
+        // Hero & Name
+        if (p.fullName) {
+          setText('hero-name-decode', p.fullName);
+          if (heroNameEl) heroNameEl.dataset.final = p.fullName;
+          setText('id-holder-name', p.fullName);
+          setText('id-spec-holder', p.fullName);
+          setText('print-name', p.fullName);
+        }
+        setText('hero-availability', p.availability);
+        setText('hero-location', p.location);
+        setText('hero-kicker', p.kicker);
+        setText('hero-role', p.role);
+        setText('hero-tagline', p.tagline);
+
+        // Selected Work Heading
+        if (w.kicker) setText('work-kicker', w.kicker);
+        if (w.title) setText('work-title', w.title);
+
+        // ID Card Front & Back
+        setText('id-holder-role', p.idRole);
+        setText('id-holder-inst-name', p.institution);
+        setText('id-holder-code', p.idCode);
+        setText('id-spec-degree', p.idDegree);
+        setText('id-spec-campus', p.idCampus);
+        setText('id-spec-validity', p.idValidity);
+        setText('id-spec-access', p.idAccess);
+
+        const cleanCode = String(p.idCode || '24AI061')
+          .replace(/^ID\s*\/\/\s*/i, '')
+          .replace(/[^A-Za-z0-9-]+/g, '')
+          .toUpperCase() || '24AI061';
+        const firstToken = String(p.fullName || 'MOHAN')
+          .trim()
+          .split(/\s+/)[0]
+          .replace(/[^A-Za-z0-9]+/g, '')
+          .toUpperCase() || 'MOHAN';
+        setText('id-barcode-code', `*SIT-${cleanCode}-${firstToken}*`);
+
+        if (idPhotoImg) {
+          const nextPhoto = safePhotoUrl(photoUrl);
+          if (idPhotoImg.getAttribute('src') !== nextPhoto) {
+            idPhotoImg.setAttribute('src', nextPhoto);
+          }
+          if (p.fullName) {
+            idPhotoImg.setAttribute('alt', `${p.fullName} — portrait`);
+          }
+        }
+
+        // Hero Metrics
+        const metricsEl = document.getElementById('hero-metrics');
+        if (metricsEl && Array.isArray(p.metrics) && p.metrics.length > 0) {
+          metricsEl.innerHTML = '';
+          p.metrics.forEach((m) => {
+            const cell = document.createElement('div');
+            cell.className = 'metric-cell';
+            const lbl = document.createElement('span');
+            lbl.className = 'metric-label';
+            lbl.textContent = m.label || '';
+            const val = document.createElement('span');
+            val.className = m.accent ? 'metric-value accent' : 'metric-value';
+            val.textContent = m.value || '';
+            cell.appendChild(lbl);
+            cell.appendChild(val);
+            metricsEl.appendChild(cell);
+          });
+        }
+
+        // Projects Bento + Inspector Modal Map + Filter Counters
+        if (projects.length > 0) {
+          const nextProjectMap = Object.create(null);
+          let aimlCount = 0;
+          let sysCount = 0;
+          const bentoEl = document.getElementById('bento-grid');
+          if (bentoEl) bentoEl.innerHTML = '';
+
+          projects.forEach((proj, idx) => {
+            const pid = String(proj.id || `project-${idx + 1}`);
+            const cat = proj.category === 'systems' ? 'systems' : 'aiml';
+            if (cat === 'systems') sysCount++;
+            else aimlCount++;
+
+            nextProjectMap[pid] = {
+              meta: proj.meta || `${String(idx + 1).padStart(2, '0')} · PROJECT`,
+              title: proj.title || 'Untitled Project',
+              desc: proj.desc || '',
+              highlights: Array.isArray(proj.highlights) ? proj.highlights : [],
+              stack: proj.stack || '',
+              link: safeHttpUrl(proj.link) || 'https://github.com/mohan-rathod-git'
+            };
+
+            if (bentoEl) {
+              const spanCls = proj.span === 'span-2' || proj.span === 'span-3' || proj.span === 'span-4'
+                ? proj.span
+                : 'span-3';
+              const card = document.createElement('button');
+              card.type = 'button';
+              card.className = `project-card ${spanCls} reveal-line is-revealed`;
+              card.setAttribute('data-category', cat);
+              card.setAttribute('data-project-id', pid);
+
+              const ditherPre = document.createElement('pre');
+              ditherPre.className = 'card-dither';
+              ditherPre.setAttribute('aria-hidden', 'true');
+              card.appendChild(ditherPre);
+
+              const contentDiv = document.createElement('div');
+              contentDiv.className = 'card-content';
+
+              const topDiv = document.createElement('div');
+              const metaDiv = document.createElement('div');
+              metaDiv.className = 'card-meta';
+              const metaSpan = document.createElement('span');
+              metaSpan.textContent = proj.meta || '';
+              const arrowSpan = document.createElement('span');
+              arrowSpan.className = 'card-arrow';
+              arrowSpan.setAttribute('aria-hidden', 'true');
+              arrowSpan.textContent = '->';
+              metaDiv.appendChild(metaSpan);
+              metaDiv.appendChild(arrowSpan);
+
+              const h3 = document.createElement('h3');
+              h3.className = 'card-title';
+              h3.setAttribute('data-scramble-hover', proj.title || '');
+              h3.textContent = proj.title || '';
+
+              const descP = document.createElement('p');
+              descP.className = 'card-desc';
+              descP.textContent = proj.desc || '';
+
+              topDiv.appendChild(metaDiv);
+              topDiv.appendChild(h3);
+              topDiv.appendChild(descP);
+
+              const footDiv = document.createElement('div');
+              footDiv.className = 'card-foot';
+              const stackSpan = document.createElement('span');
+              stackSpan.textContent = proj.stack || '';
+              const actionSpan = document.createElement('span');
+              actionSpan.className = 'card-action-label';
+              actionSpan.textContent = '[ INSPECT -> ]';
+              footDiv.appendChild(stackSpan);
+              footDiv.appendChild(actionSpan);
+
+              contentDiv.appendChild(topDiv);
+              contentDiv.appendChild(footDiv);
+              card.appendChild(contentDiv);
+
+              bentoEl.appendChild(card);
+              bindProjectCard(card);
+            }
+          });
+
+          PROJECT_DATA = nextProjectMap;
+          setText('filter-btn-all', `[ ALL · ${String(projects.length).padStart(2, '0')} ]`);
+          setText('filter-btn-aiml', `[ AI / ML · ${String(aimlCount).padStart(2, '0')} ]`);
+          setText('filter-btn-systems', `[ FULL-STACK · ${String(sysCount).padStart(2, '0')} ]`);
+          applyProjectFilter(activeProjectFilter);
+        }
+
+        // About & Skills
+        setText('about-kicker', a.kicker);
+        setText('about-title', a.title);
+        setText('about-subtitle', a.subtitle);
+
+        const proseEl = document.getElementById('about-prose');
+        if (proseEl && Array.isArray(a.paragraphs) && a.paragraphs.length > 0) {
+          proseEl.innerHTML = '';
+          a.paragraphs.forEach((para) => {
+            const pEl = document.createElement('p');
+            pEl.textContent = para;
+            proseEl.appendChild(pEl);
+          });
+        }
+
+        const detailsEl = document.getElementById('about-details-list');
+        if (detailsEl && Array.isArray(a.details)) {
+          detailsEl.innerHTML = '';
+          a.details.forEach((item) => {
+            const wrap = document.createElement('div');
+            const lbl = document.createElement('span');
+            lbl.className = 'detail-item-label';
+            lbl.textContent = item.label || '';
+            const val = document.createElement('span');
+            val.textContent = item.value || '';
+            wrap.appendChild(lbl);
+            wrap.appendChild(val);
+            detailsEl.appendChild(wrap);
+          });
+        }
+
+        const mlSkills = Array.isArray(a.mlSkills) ? a.mlSkills : [];
+        const sysSkills = Array.isArray(a.systemsSkills) ? a.systemsSkills : [];
+        const skillsEl = document.getElementById('skills-panel');
+        if (skillsEl && (mlSkills.length > 0 || sysSkills.length > 0)) {
+          skillsEl.innerHTML = '';
+          renderSkillGroup(skillsEl, a.mlSkillsTitle || '· MACHINE LEARNING & VISION', mlSkills);
+          renderSkillGroup(skillsEl, a.systemsSkillsTitle || '· FULL-STACK & SYSTEMS', sysSkills);
+        }
+
+        // Timeline Headings & Items
+        if (tSec.kicker) setText('timeline-kicker', tSec.kicker);
+        if (tSec.title) setText('timeline-title', tSec.title);
+        if (tSec.subtitle) setText('timeline-subtitle', tSec.subtitle);
+
+        const timelineEl = document.getElementById('timeline-list');
+        if (timelineEl && timeline.length > 0) {
+          timelineEl.innerHTML = '';
+          timeline.forEach((item, idx) => {
+            const art = document.createElement('article');
+            art.className = 'timeline-item reveal-line is-revealed';
+
+            const dateDiv = document.createElement('div');
+            dateDiv.className = 'timeline-date';
+            dateDiv.textContent = item.date || '';
+
+            const spineDiv = document.createElement('div');
+            spineDiv.className = 'timeline-spine';
+            spineDiv.setAttribute('aria-hidden', 'true');
+            const nodeSpan = document.createElement('span');
+            nodeSpan.className = 'timeline-node';
+            nodeSpan.textContent = item.node || '●';
+            const dotsSpan = document.createElement('span');
+            dotsSpan.className = 'timeline-dots';
+            dotsSpan.textContent = idx === timeline.length - 1 ? '····' : '··········';
+            spineDiv.appendChild(nodeSpan);
+            spineDiv.appendChild(dotsSpan);
+
+            const bodyDiv = document.createElement('div');
+            bodyDiv.className = 'timeline-body';
+            const roleH3 = document.createElement('h3');
+            roleH3.className = 'timeline-role';
+            roleH3.textContent = item.role || '';
+            const orgP = document.createElement('p');
+            orgP.className = 'timeline-org';
+            orgP.textContent = item.org || '';
+            const descP = document.createElement('p');
+            descP.className = 'timeline-desc';
+            descP.textContent = item.desc || '';
+            bodyDiv.appendChild(roleH3);
+            bodyDiv.appendChild(orgP);
+            bodyDiv.appendChild(descP);
+
+            art.appendChild(dateDiv);
+            art.appendChild(spineDiv);
+            art.appendChild(bodyDiv);
+            timelineEl.appendChild(art);
+          });
+        }
+
+        // Contact
+        setText('contact-kicker', c.kicker);
+        setText('contact-title', c.title);
+        setText('contact-subtitle', c.subtitle);
+
+        const cleanEmail = String(c.email || 'mohanrathod7486@gmail.com').replace(/[\r\n?#]/g, '');
+        const ghUrl = safeHttpUrl(c.githubUrl);
+        const liUrl = safeHttpUrl(c.linkedinUrl);
+        const ytUrl = safeHttpUrl(c.youtubeUrl);
+        const siteUrl = safeHttpUrl(c.portfolioUrl);
+
+        if (contactChannelsEl) {
+          contactChannelsEl.innerHTML = '';
+
+          const emailRow = document.createElement('div');
+          emailRow.className = 'channel-row';
+          const emailLabel = document.createElement('span');
+          emailLabel.className = 'channel-label';
+          emailLabel.textContent = 'EMAIL';
+          const emailLink = document.createElement('a');
+          emailLink.href = `mailto:${cleanEmail}`;
+          emailLink.className = 'channel-value';
+          emailLink.textContent = cleanEmail;
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'ascii-btn-sm';
+          copyBtn.id = 'copy-email-btn';
+          copyBtn.dataset.email = cleanEmail;
+          copyBtn.textContent = '[ COPY ]';
+          emailRow.appendChild(emailLabel);
+          emailRow.appendChild(emailLink);
+          emailRow.appendChild(copyBtn);
+          contactChannelsEl.appendChild(emailRow);
+
+          [
+            { label: 'GITHUB', url: ghUrl },
+            { label: 'LINKEDIN', url: liUrl },
+            { label: 'YOUTUBE', url: ytUrl }
+          ].forEach((entry) => {
+            if (!entry.url) return;
+            const row = document.createElement('a');
+            row.href = entry.url;
+            row.target = '_blank';
+            row.rel = 'noopener noreferrer';
+            row.className = 'channel-row';
+            const lbl = document.createElement('span');
+            lbl.className = 'channel-label';
+            lbl.textContent = entry.label;
+            const val = document.createElement('span');
+            val.className = 'channel-value';
+            val.textContent = entry.url.replace(/^https?:\/\/(www\.)?/i, '');
+            const act = document.createElement('span');
+            act.className = 'channel-action';
+            act.textContent = '->';
+            row.appendChild(lbl);
+            row.appendChild(val);
+            row.appendChild(act);
+            contactChannelsEl.appendChild(row);
+          });
+        }
+
+        // Update Footer & Terminal State
+        const footerName = String(p.fullName || 'MOHAN RATHOD').toUpperCase();
+        const footerInst = String(p.institution || 'SIDDAGANGA INSTITUTE OF TECHNOLOGY').toUpperCase();
+        setText('footer-copy', `© 2026 ${footerName} · ${p.idDegree || 'CSE (AI & ML)'} · ${footerInst}`);
+
+        activePortfolioState.formspreeId = c.formspreeId || 'YOUR_FORMSPREE_ID';
+        activePortfolioState.email = cleanEmail;
+        activePortfolioState.githubUrl = ghUrl;
+        activePortfolioState.linkedinUrl = liUrl;
+        activePortfolioState.youtubeUrl = ytUrl;
+        activePortfolioState.portfolioUrl = siteUrl;
+        activePortfolioState.aboutSummary = `${p.fullName || 'Mohan Rathod'} — ${p.kicker || ''}`;
+        activePortfolioState.aboutLine2 = a.subtitle || p.tagline || '';
+        activePortfolioState.mlSkillsText = mlSkills.map((s) => s.name).join(', ');
+        activePortfolioState.sysSkillsText = sysSkills.map((s) => s.name).join(', ');
+
+        // Print Resume
+        setText('print-tagline', r.tagline || p.role);
+        setText('print-availability', r.availability || `${p.availability} · ${p.location}`);
+        setText('print-bio', r.bioSummary || (Array.isArray(a.paragraphs) ? a.paragraphs.join(' ') : ''));
+
+        const printSkillsEl = document.getElementById('print-skills-grid');
+        if (printSkillsEl) {
+          printSkillsEl.innerHTML = '';
+          [...mlSkills, ...sysSkills].forEach((skill) => {
+            const { filled, empty, pct } = makeDotsString(skill.pct);
+            const row = document.createElement('div');
+            row.className = 'print-skill-row';
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'print-skill-name';
+            nameSpan.textContent = skill.name;
+            const barSpan = document.createElement('span');
+            barSpan.className = 'print-skill-bar';
+            barSpan.textContent = `${'●'.repeat(filled)}${'○'.repeat(empty)} ${pct}%`;
+            row.appendChild(nameSpan);
+            row.appendChild(barSpan);
+            printSkillsEl.appendChild(row);
+          });
+        }
+
+        const printTimelineEl = document.getElementById('print-timeline-list');
+        if (printTimelineEl && timeline.length > 0) {
+          printTimelineEl.innerHTML = '';
+          timeline.forEach((item) => {
+            const entry = document.createElement('div');
+            entry.className = 'print-timeline-entry';
+            const tTitle = document.createElement('div');
+            tTitle.className = 'print-timeline-title';
+            tTitle.textContent = item.role || '';
+            const tSub = document.createElement('div');
+            tSub.className = 'print-timeline-sub';
+            tSub.textContent = item.org || '';
+            const tDate = document.createElement('div');
+            tDate.className = 'print-timeline-date';
+            tDate.textContent = item.date || '';
+            const tDesc = document.createElement('div');
+            tDesc.className = 'print-timeline-desc';
+            tDesc.textContent = item.desc || '';
+            entry.appendChild(tTitle);
+            entry.appendChild(tSub);
+            entry.appendChild(tDate);
+            entry.appendChild(tDesc);
+            printTimelineEl.appendChild(entry);
+          });
+        }
+
+        const printContactEl = document.getElementById('print-contact');
+        if (printContactEl) {
+          printContactEl.innerHTML = '';
+          const links = [
+            { label: 'Email', href: `mailto:${cleanEmail}` },
+            { label: 'GitHub', href: ghUrl },
+            { label: 'LinkedIn', href: liUrl },
+            { label: 'YouTube', href: ytUrl },
+            { label: 'Portfolio', href: siteUrl }
+          ];
+          links.forEach((item) => {
+            if (!item.href) return;
+            const aEl = document.createElement('a');
+            aEl.href = item.href;
+            aEl.textContent = item.label;
+            printContactEl.appendChild(aEl);
+          });
+        }
+
+        const domainShort = siteUrl ? siteUrl.replace(/^https?:\/\//i, '') : 'mohanrathod.dev';
+        setText('print-footer', `${firstToken}.R · PORTFOLIO · ${domainShort} · ${p.idCampus || 'SIT TUMKUR'}`);
+      }
+
+      const footerAdminLink = document.getElementById('footer-admin-link');
+      if (footerAdminLink) {
+        footerAdminLink.addEventListener('click', (e) => {
+          if (typeof window.__navigateApp === 'function') {
+            e.preventDefault();
+            window.__navigateApp('/admin');
+          }
+        });
+      }
+
+      window.__mohanPortfolioBridge = {
+        applyPublishedData,
+        setPaused(paused) {
+          isBridgePaused = Boolean(paused);
+          if (isBridgePaused) {
+            if (bgRafId !== null) {
+              cancelAnimationFrame(bgRafId);
+              bgRafId = null;
+            }
+            if (idState.rafId !== null) {
+              cancelAnimationFrame(idState.rafId);
+              idState.rafId = null;
+            }
+          } else {
+            resizeBgCanvas();
+            startBgAnimation();
+            if (!heroStarted) {
+              finishBootSequence();
+            } else {
+              startIdPhysicsLoop();
+            }
+          }
+        }
+      };
+      if (typeof window.__onPortfolioBridgeReady === 'function') {
+        window.__onPortfolioBridgeReady();
+      }
+
+      /* =======================================================================
          THROTTLED RESIZE HANDLER & INITIAL BOOTSTRAP
          ======================================================================= */
       let resizeTimer = null;
       window.addEventListener('resize', () => {
+        if (isBridgePaused) return;
         if (resizeTimer) clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           resizeBgCanvas();
-          sampleCanvasToParticles(false);
+          if (idState.isNearNav) updateNavSnapAnchorX();
+          renderIdCardTransform();
+          dividerEls.forEach((el) => {
+            if (el.dataset.revealed === '1') renderStaticDivider(el);
+          });
         }, 160);
       });
 
-      // Boot sequence: preloader -> load & assemble interactive ASCII portrait
-      runPreloader(() => {
-        loadPortraitImage(true);
+      // Boot sequence: ASCII matrix spinner while preloading ID badge portrait
+      renderIdCardTransform();
+      runPreloader(async () => {
+        await bootIdCardPhoto();
       });
     })();
   </script>

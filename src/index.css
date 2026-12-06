@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+/* Admin Studio Layout Helpers matching portfolio CSS variables */
+.admin-shell {
+  min-height: 100vh;
+  background-color: var(--bg, #0a0a0a);
+  color: var(--text, #e8e8e8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--bg, #0a0a0a);
+  border-bottom: 1px dotted var(--border-strong, #3a3a3a);
+}
+
+.admin-panel {
+  border: 1px dotted var(--border-strong, #3a3a3a);
+  background-color: var(--surface, #111111);
+}
+
+.admin-subcard {
+  border: 1px dotted var(--border, #262626);
+  background-color: var(--bg, #0a0a0a);
+}
+
+.admin-input,
+.admin-textarea,
+.admin-select {
+  width: 100%;
+  background-color: var(--bg, #0a0a0a);
+  border: 1px dotted var(--border-strong, #3a3a3a);
+  color: var(--text, #e8e8e8);
+  font-family: inherit;
+  font-size: 0.84rem;
+  padding: 9px 11px;
+  outline: none;
+  transition: border-color 0.16s ease;
+}
+
+.admin-input:focus,
+.admin-textarea:focus,
+.admin-select:focus {
+  border-color: var(--accent, #c6ff3d);
+}
+
+.admin-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted, #8e8e8e);
+  margin-bottom: 6px;
+}
