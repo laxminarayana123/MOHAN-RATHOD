@@ -54,3 +54,28 @@
   color: var(--text-muted, #8e8e8e);
   margin-bottom: 6px;
 }
+
+.admin-protected-root {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.admin-protected-root input,
+.admin-protected-root textarea,
+.admin-protected-root select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.admin-screen-masked > :not(.admin-privacy-curtain) {
+  filter: blur(18px);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media print {
+  html.is-admin-route body * {
+    display: none !important;
+  }
+}

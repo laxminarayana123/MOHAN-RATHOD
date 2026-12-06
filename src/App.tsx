@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { AdminPrivacyShield } from './components/AdminPrivacyShield';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { FirebaseProvider } from './contexts/FirebaseContext';
+import { FirebaseProvider, useFirebase } from './contexts/FirebaseContext';
 import { fetchPublishedPortfolio } from './lib/portfolioService';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
@@ -25,6 +26,7 @@ function normalizePath(pathname: string): string {
 }
 
 function RouterShell() {
+  const { signingIn } = useFirebase();
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const attr = document.documentElement.getAttribute('data-theme');
@@ -102,18 +104,22 @@ function RouterShell() {
 
   if (path === '/admin/login') {
     return (
-      <AdminLoginPage onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
+      <AdminPrivacyShield suppressFocusBlur={signingIn}>
+        <AdminLoginPage onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
+      </AdminPrivacyShield>
     );
   }
 
   if (path === '/admin') {
     return (
-      <AdminDashboardPage
-        onNavigate={navigate}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onPublishedChange={syncPublicPortfolio}
-      />
+      <AdminPrivacyShield suppressFocusBlur={signingIn}>
+        <AdminDashboardPage
+          onNavigate={navigate}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onPublishedChange={syncPublicPortfolio}
+        />
+      </AdminPrivacyShield>
     );
   }
 

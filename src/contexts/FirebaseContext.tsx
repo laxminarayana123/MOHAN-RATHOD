@@ -86,9 +86,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
           nextUser.emailVerified &&
           nextUser.email?.toLowerCase() === OWNER_EMAIL.toLowerCase();
         if (!matchesOwner) {
-          setAuthError(
-            `Access denied for ${nextUser.email || 'this account'}. Only ${OWNER_EMAIL} can manage this portfolio.`
-          );
+          setAuthError('Access denied. Only the authorized administrator can sign in.');
           setUser(null);
           setAuthReady(true);
           try {
@@ -124,9 +122,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
         signedUser.email?.toLowerCase() !== OWNER_EMAIL.toLowerCase()
       ) {
         await signOut(auth);
-        setAuthError(
-          `Access restricted to owner (${OWNER_EMAIL}). Signed out unauthorized account.`
-        );
+        setAuthError('Access denied. Only the authorized administrator can sign in.');
         return false;
       }
       await ensureAdminRecord(signedUser);
