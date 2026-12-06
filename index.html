@@ -579,7 +579,7 @@
     }
 
     .hero-kicker {
-      font-size: 0.78rem;
+      font-size: clamp(0.66rem, 0.58rem + 0.35vw, 0.78rem);
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
@@ -589,9 +589,9 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5.2vw, 4.45rem);
+      font-size: clamp(1.75rem, 1.1rem + 3.6vw, 4.45rem);
       font-weight: 700;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.03em;
       text-wrap: balance;
       margin-bottom: 18px;
@@ -610,7 +610,7 @@
     }
 
     .hero-role {
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-size: clamp(0.86rem, 0.78rem + 0.55vw, 1.15rem);
       color: var(--text);
       font-weight: 500;
       margin-bottom: 12px;
@@ -618,7 +618,7 @@
 
     .hero-tagline {
       max-width: 56ch;
-      font-size: 0.94rem;
+      font-size: clamp(0.84rem, 0.78rem + 0.25vw, 0.94rem);
       color: var(--text-muted);
       line-height: 1.7;
     }
@@ -687,9 +687,11 @@
     .portrait-pre {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: clamp(4.4px, 0.51vw, 6.7px);
-      line-height: 1.06;
-      letter-spacing: 0.03em;
+      font-size: clamp(3.8px, 0.43vw, 5.7px);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
       color: var(--text);
       white-space: pre;
       text-align: left;
@@ -764,7 +766,7 @@
         grid-template-columns: 1fr;
       }
       .portrait-pre {
-        font-size: clamp(4.8px, 1.05vw, 6.8px);
+        font-size: clamp(3.7px, 0.9vw, 5.8px);
       }
       .hero-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -856,7 +858,7 @@
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.45rem, 1rem + 2.4vw, 2.85rem);
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
@@ -901,9 +903,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
-      min-height: 270px;
-      padding: clamp(20px, 2.4vw, 30px);
+      gap: clamp(16px, 2vw, 24px);
+      min-height: clamp(220px, 30vw, 270px);
+      padding: clamp(18px, 2.4vw, 30px);
       background-color: var(--surface);
       border: 1px dotted var(--border-strong);
       text-align: left;
@@ -922,9 +924,11 @@
       margin: 0;
       padding: 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: clamp(9px, 0.7vw + 6px, 11px);
       line-height: 1.25;
       letter-spacing: 0.25em;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
       color: var(--accent);
       opacity: 0;
       pointer-events: none;
@@ -951,15 +955,15 @@
       flex-direction: column;
       height: 100%;
       justify-content: space-between;
-      gap: 20px;
+      gap: clamp(14px, 2vw, 20px);
     }
 
     .card-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.72rem;
+      gap: 10px;
+      font-size: clamp(0.64rem, 0.6rem + 0.18vw, 0.72rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -981,14 +985,14 @@
 
     .card-title {
       font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-size: clamp(1.08rem, 0.92rem + 1.1vw, 1.65rem);
       font-weight: 700;
       line-height: 1.2;
       color: var(--text);
       margin-bottom: 10px;
     }
     .card-desc {
-      font-size: 0.86rem;
+      font-size: clamp(0.8rem, 0.76rem + 0.2vw, 0.86rem);
       color: var(--text-muted);
       line-height: 1.6;
       max-width: 58ch;
@@ -1002,7 +1006,7 @@
       gap: 10px;
       padding-top: 14px;
       border-top: 1px dotted var(--border);
-      font-size: 0.74rem;
+      font-size: clamp(0.68rem, 0.64rem + 0.15vw, 0.74rem);
       color: var(--text-muted);
     }
     .card-action-label {
@@ -2418,11 +2422,11 @@
       const PORTRAIT_SRC = '/assets/aistudio/mohan_photo-40kb_d6d555d3.jpeg';
 
       const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const PORTRAIT_MODES = ['halftone', 'dots', 'contour'];
+      const PORTRAIT_MODES = ['halftone', 'dots', 'edges'];
       const RAMPS = {
         halftone: ' .·:-=+*#%@',
         dots: ' .·∙•°oO●',
-        contour: ' .·:+*#@'
+        edges: ' ·:+*#'
       };
 
       const PROJECT_DATA = {
@@ -2514,7 +2518,7 @@
         const len = finalText.length;
 
         function step(now) {
-          const progress = Math.min(1, (now - start) / duration);
+          const progress = Math.max(0, Math.min(1, (now - start) / duration));
           const resolvedCount = Math.floor(progress * len);
           let out = '';
           for (let i = 0; i < len; i++) {
@@ -2604,9 +2608,10 @@
       const heroNameEl = document.getElementById('hero-name-decode');
 
       function renderPreloaderMatrix(pct) {
+        const clampedPct = Math.max(0, Math.min(100, pct));
         const cols = 26;
         const rows = 4;
-        const threshold = pct / 100;
+        const threshold = clampedPct / 100;
         const glyphs = ['.', '·', ':', '•', '●'];
         let out = '';
         for (let r = 0; r < rows; r++) {
@@ -2624,9 +2629,10 @@
         preloaderMatrix.textContent = out;
 
         const barWidth = 24;
-        const filled = Math.round(threshold * barWidth);
+        const filled = Math.max(0, Math.min(barWidth, Math.round(threshold * barWidth)));
+        const empty = Math.max(0, barWidth - filled);
         preloaderBar.textContent =
-          '[ ' + '•'.repeat(filled) + '·'.repeat(barWidth - filled) + ' ]';
+          '[ ' + '•'.repeat(filled) + '·'.repeat(empty) + ' ]';
       }
 
       let heroStarted = false;
@@ -2648,11 +2654,12 @@
           return;
         }
         const duration = 950;
-        const start = performance.now();
+        let start = null;
         function frame(now) {
-          const t = Math.min(1, (now - start) / duration);
+          if (start === null) start = now;
+          const t = Math.max(0, Math.min(1, (now - start) / duration));
           const eased = 1 - Math.pow(1 - t, 3);
-          const pct = Math.round(eased * 100);
+          const pct = Math.max(0, Math.min(100, Math.round(eased * 100)));
           preloaderCounter.textContent = String(pct).padStart(3, '0') + '%';
           renderPreloaderMatrix(pct);
           if (t < 1) {
@@ -2691,6 +2698,11 @@
       let pointerGridX = -999;
       let pointerGridY = -999;
       let pointerInside = false;
+      let glitchUntil = 0;
+      let glitchSwapAt = 0;
+      let glitchPhase = 0;
+      let lastGlitchAt = -1000;
+      const glitchRows = new Map();
 
       function escapeHtml(ch) {
         if (ch === '&') return '&amp;';
@@ -2715,10 +2727,88 @@
       function computeGridSize(aspectRatio) {
         const stageWidth = Math.max(240, portraitStage.clientWidth - 12);
         const charW = measureCharWidth();
-        const cols = Math.max(54, Math.min(120, Math.floor(stageWidth / charW)));
+        const cols = Math.max(64, Math.min(142, Math.floor(stageWidth / charW)));
         // Monospace glyphs are ~2x taller than wide, so multiply by 0.48
-        const rows = Math.max(34, Math.min(68, Math.round(cols * aspectRatio * 0.48)));
+        const rows = Math.max(40, Math.min(82, Math.round(cols * aspectRatio * 0.48)));
         return { cols, rows };
+      }
+
+      // Balanced 3x3 isotropic sharpening pass for crisp eyes & glasses detail
+      function applySharpenPass(src, cols, rows, strength) {
+        const dst = new Float32Array(src.length);
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const i = y * cols + x;
+            if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) {
+              dst[i] = src[i];
+              continue;
+            }
+            const c = src[i];
+            const cardinal =
+              src[i - cols] + src[i + cols] + src[i - 1] + src[i + 1];
+            const diagonal =
+              src[i - cols - 1] +
+              src[i - cols + 1] +
+              src[i + cols - 1] +
+              src[i + cols + 1];
+            const lap = (4 * c - cardinal) * 0.72 + (4 * c - diagonal) * 0.28;
+            dst[i] = Math.max(0, Math.min(1, c + strength * lap));
+          }
+        }
+        return dst;
+      }
+
+      // O(1) 9x9 sliding-window local contrast boost via integral images for crisp facial topography
+      function applyLocalFacialContrast(src, cols, rows, radius = 4, strength = 0.16) {
+        const w1 = cols + 1;
+        const sat = new Float64Array((rows + 1) * w1);
+        const satSq = new Float64Array((rows + 1) * w1);
+
+        for (let y = 0; y < rows; y++) {
+          let rowSum = 0;
+          let rowSq = 0;
+          const rOff = y * cols;
+          const sCurr = (y + 1) * w1;
+          const sPrev = y * w1;
+          for (let x = 0; x < cols; x++) {
+            const v = src[rOff + x];
+            rowSum += v;
+            rowSq += v * v;
+            sat[sCurr + x + 1] = sat[sPrev + x + 1] + rowSum;
+            satSq[sCurr + x + 1] = satSq[sPrev + x + 1] + rowSq;
+          }
+        }
+
+        const dst = new Float32Array(src.length);
+        for (let y = 0; y < rows; y++) {
+          const y0 = Math.max(0, y - radius);
+          const y1 = Math.min(rows - 1, y + radius);
+          for (let x = 0; x < cols; x++) {
+            const x0 = Math.max(0, x - radius);
+            const x1 = Math.min(cols - 1, x + radius);
+            const area = (x1 - x0 + 1) * (y1 - y0 + 1);
+
+            const sum =
+              sat[(y1 + 1) * w1 + (x1 + 1)] -
+              sat[y0 * w1 + (x1 + 1)] -
+              sat[(y1 + 1) * w1 + x0] +
+              sat[y0 * w1 + x0];
+            const sumSq =
+              satSq[(y1 + 1) * w1 + (x1 + 1)] -
+              satSq[y0 * w1 + (x1 + 1)] -
+              satSq[(y1 + 1) * w1 + x0] +
+              satSq[y0 * w1 + x0];
+
+            const mean = sum / area;
+            const variance = Math.max(0, sumSq / area - mean * mean);
+            const std = Math.sqrt(variance);
+            const c = src[y * cols + x];
+            const z = (c - mean) / Math.max(0.085, std);
+            const boost = Math.tanh(z * 0.72) * strength;
+            dst[y * cols + x] = Math.max(0, Math.min(1, c + boost));
+          }
+        }
+        return dst;
       }
 
       function sampleCanvasToParticles(scatterOnBuild = true) {
@@ -2778,39 +2868,31 @@
         const total = portraitCols * portraitRows;
         const rawLuma = new Float32Array(total);
 
-        // Downsample 2x2 blocks to target cell grid
+        // Edge-preserving 2x2 downsample: retains dark eyewear frames & pupils on high-variance blocks
         for (let y = 0; y < portraitRows; y++) {
           for (let x = 0; x < portraitCols; x++) {
             let sum = 0;
+            let minVal = 1;
+            let maxVal = 0;
             for (let oy = 0; oy < 2; oy++) {
               for (let ox = 0; ox < 2; ox++) {
                 const p = ((y * 2 + oy) * ssW + (x * 2 + ox)) * 4;
-                sum += (0.299 * ssData[p] + 0.587 * ssData[p + 1] + 0.114 * ssData[p + 2]) / 255;
+                const v = (0.299 * ssData[p] + 0.587 * ssData[p + 1] + 0.114 * ssData[p + 2]) / 255;
+                sum += v;
+                if (v < minVal) minVal = v;
+                if (v > maxVal) maxVal = v;
               }
             }
-            rawLuma[y * portraitCols + x] = sum * 0.25;
+            const avg = sum * 0.25;
+            rawLuma[y * portraitCols + x] =
+              maxVal - minVal > 0.14 ? avg * 0.65 + minVal * 0.35 : avg;
           }
         }
 
-        // Unsharp mask for razor-sharp eyes, glasses frames, mustache & tie weave
-        const luma = new Float32Array(total);
-        for (let y = 0; y < portraitRows; y++) {
-          for (let x = 0; x < portraitCols; x++) {
-            const i = y * portraitCols + x;
-            if (x === 0 || y === 0 || x === portraitCols - 1 || y === portraitRows - 1) {
-              luma[i] = rawLuma[i];
-              continue;
-            }
-            const blur =
-              (rawLuma[i - portraitCols] +
-                rawLuma[i + portraitCols] +
-                rawLuma[i - 1] +
-                rawLuma[i + 1] +
-                rawLuma[i] * 2) /
-              6;
-            luma[i] = Math.max(0, Math.min(1, rawLuma[i] + 0.62 * (rawLuma[i] - blur)));
-          }
-        }
+        // Balanced 2-pass sharpening + 9x9 local facial contrast boost
+        const sharpPass1 = applySharpenPass(rawLuma, portraitCols, portraitRows, 0.28);
+        const sharpPass2 = applySharpenPass(sharpPass1, portraitCols, portraitRows, 0.18);
+        const luma = applyLocalFacialContrast(sharpPass2, portraitCols, portraitRows, 4, 0.16);
 
         // Sobel edge magnitude
         const edge = new Float32Array(total);
@@ -2831,6 +2913,23 @@
           }
         }
 
+        // 5x5 local high-pass filter for crisp facial & eyewear contour extraction
+        const highPass = new Float32Array(total);
+        for (let y = 2; y < portraitRows - 2; y++) {
+          for (let x = 2; x < portraitCols - 2; x++) {
+            let sum = 0;
+            for (let ky = -2; ky <= 2; ky++) {
+              const rowOffset = (y + ky) * portraitCols;
+              for (let kx = -2; kx <= 2; kx++) {
+                sum += luma[rowOffset + (x + kx)];
+              }
+            }
+            const idx = y * portraitCols + x;
+            const localMean = sum / 25;
+            highPass[idx] = Math.min(1, Math.abs(luma[idx] - localMean) * 2.8);
+          }
+        }
+
         // Flood-fill studio wall from outer top/side edges (preserves interior white collar!)
         const isBg = new Uint8Array(total);
         const queue = [];
@@ -2844,7 +2943,7 @@
         while (head < queue.length) {
           const idx = queue[head++];
           if (isBg[idx]) continue;
-          if (luma[idx] > 0.78 && edge[idx] < 0.13) {
+          if (luma[idx] > 0.78 && edge[idx] < 0.14) {
             isBg[idx] = 1;
             const x = idx % portraitCols;
             const y = (idx - x) / portraitCols;
@@ -2855,73 +2954,84 @@
           }
         }
 
-        // Compute normalized subject tone buffer for Floyd-Steinberg error-diffusion dithering
-        const tone = new Float32Array(total);
-        const tierGrid = new Uint8Array(total);
+        const charLevels = ramp.length - 1;
+        particles = [];
 
-        for (let i = 0; i < total; i++) {
-          if (isBg[i]) continue;
-          const lum = luma[i];
-          const ed = edge[i];
+        // Mode: 'edges' — high-pass + Sobel contour line-drawing in glowing electric lime
+        if (currentMode === 'edges') {
+          for (let y = 0; y < portraitRows; y++) {
+            for (let x = 0; x < portraitCols; x++) {
+              const idx = y * portraitCols + x;
+              if (isBg[idx]) continue;
 
-          let val;
-          let tier;
+              const contourVal = Math.min(1, edge[idx] * 0.62 + highPass[idx] * 0.58);
+              if (contourVal < 0.16) continue;
 
-          if (isLight) {
-            // Light mode: dark hair/glasses/suit = deep dense ink, skin = midtone, collar = light
-            val = (1 - lum) * 0.86 + ed * 0.42;
-            tier = lum < 0.25 ? 4 : lum < 0.45 ? 3 : lum < 0.68 ? 2 : lum < 0.86 ? 1 : 0;
-            if (ed > 0.36) tier = Math.min(4, tier + 1);
-          } else {
-            // Dark mode: authentic photographic luminance polarity + structural edge contour
-            // Hair & dark suit keep tactile low-tier dot texture while face & collar glow bright
-            if (currentMode === 'contour') {
-              val = lum * 0.45 + ed * 0.95;
-              tier = ed > 0.42 ? 4 : ed > 0.22 ? 3 : lum > 0.72 ? 2 : 1;
+              const norm = (contourVal - 0.16) / 0.84;
+              const qIdx = Math.min(
+                charLevels,
+                Math.max(1, Math.round(norm * charLevels))
+              );
+              const tier = norm >= 0.28 ? 5 : norm >= 0.12 ? 3 : 1;
+              particles.push(createParticle(x, y, ramp[qIdx], tier, scatterOnBuild));
+            }
+          }
+        } else {
+          // Modes: 'halftone' and 'dots' — Floyd-Steinberg dithered tonal rendering
+          const tone = new Float32Array(total);
+          const tierGrid = new Uint8Array(total);
+
+          for (let i = 0; i < total; i++) {
+            if (isBg[i]) continue;
+            const lum = luma[i];
+            const ed = edge[i];
+
+            let val;
+            let tier;
+
+            if (isLight) {
+              val = (1 - lum) * 0.86 + ed * 0.42;
+              tier = lum < 0.25 ? 4 : lum < 0.45 ? 3 : lum < 0.68 ? 2 : lum < 0.86 ? 1 : 0;
+              if (ed > 0.36) tier = Math.min(4, tier + 1);
             } else {
               val = 0.16 + lum * 0.74 + ed * 0.32;
               tier = lum > 0.82 ? 4 : lum > 0.6 ? 3 : lum > 0.38 ? 2 : 1;
               if (ed > 0.35 && tier < 3) tier = 3;
             }
+
+            tone[i] = Math.max(0.06, Math.min(1, val));
+            tierGrid[i] = tier;
           }
 
-          tone[i] = Math.max(0.06, Math.min(1, val));
-          tierGrid[i] = tier;
-        }
+          const ditherStrength = 0.35;
+          for (let y = 0; y < portraitRows; y++) {
+            for (let x = 0; x < portraitCols; x++) {
+              const idx = y * portraitCols + x;
 
-        // Apply subtle Floyd-Steinberg dithering (35% strength) across subject cells
-        const ditherStrength = currentMode === 'contour' ? 0.15 : 0.35;
-        const charLevels = ramp.length - 1;
-        particles = [];
-
-        for (let y = 0; y < portraitRows; y++) {
-          for (let x = 0; x < portraitCols; x++) {
-            const idx = y * portraitCols + x;
-
-            if (isBg[idx]) {
-              // Subtle sparse ambient frame dots around portrait
-              if ((x * 13 + y * 29) % 53 === 0) {
-                particles.push(createParticle(x, y, '·', 0, scatterOnBuild));
+              if (isBg[idx]) {
+                if ((x * 13 + y * 29) % 53 === 0) {
+                  particles.push(createParticle(x, y, '·', 0, scatterOnBuild));
+                }
+                continue;
               }
-              continue;
+
+              const oldVal = tone[idx];
+              const qIdx = Math.min(
+                charLevels,
+                Math.max(1, Math.round(oldVal * charLevels))
+              );
+              const quantVal = qIdx / charLevels;
+              const err = (oldVal - quantVal) * ditherStrength;
+
+              if (x + 1 < portraitCols && !isBg[idx + 1]) tone[idx + 1] += err * 0.4375;
+              if (y + 1 < portraitRows) {
+                if (x > 0 && !isBg[idx + portraitCols - 1]) tone[idx + portraitCols - 1] += err * 0.1875;
+                if (!isBg[idx + portraitCols]) tone[idx + portraitCols] += err * 0.3125;
+                if (x + 1 < portraitCols && !isBg[idx + portraitCols + 1]) tone[idx + portraitCols + 1] += err * 0.0625;
+              }
+
+              particles.push(createParticle(x, y, ramp[qIdx], tierGrid[idx], scatterOnBuild));
             }
-
-            const oldVal = tone[idx];
-            const qIdx = Math.min(
-              charLevels,
-              Math.max(1, Math.round(oldVal * charLevels))
-            );
-            const quantVal = qIdx / charLevels;
-            const err = (oldVal - quantVal) * ditherStrength;
-
-            if (x + 1 < portraitCols && !isBg[idx + 1]) tone[idx + 1] += err * 0.4375;
-            if (y + 1 < portraitRows) {
-              if (x > 0 && !isBg[idx + portraitCols - 1]) tone[idx + portraitCols - 1] += err * 0.1875;
-              if (!isBg[idx + portraitCols]) tone[idx + portraitCols] += err * 0.3125;
-              if (x + 1 < portraitCols && !isBg[idx + portraitCols + 1]) tone[idx + portraitCols + 1] += err * 0.0625;
-            }
-
-            particles.push(createParticle(x, y, ramp[qIdx], tierGrid[idx], scatterOnBuild));
           }
         }
 
@@ -2991,17 +3101,34 @@
 
         const tierClasses = ['t0', 't1', 't2', 't3', 't4', 'ta'];
         const rowsHtml = [];
+        const hasGlitch = glitchRows.size > 0;
 
         for (let y = 0; y < portraitRows; y++) {
           let rowStr = '';
           let runTier = -2;
           let runText = '';
           const rowBase = y * portraitCols;
+          const rowGlitch = hasGlitch ? glitchRows.get(y) : null;
+          const shift = rowGlitch ? rowGlitch.shift : 0;
 
           for (let x = 0; x < portraitCols; x++) {
-            const cellIdx = rowBase + x;
-            const t = tierBuf[cellIdx];
-            const ch = escapeHtml(charBuf[cellIdx]);
+            const srcX = x - shift;
+            let rawChar = ' ';
+            let t = -1;
+
+            if (srcX >= 0 && srcX < portraitCols) {
+              const cellIdx = rowBase + srcX;
+              rawChar = charBuf[cellIdx];
+              t = tierBuf[cellIdx];
+              if (rowGlitch && rawChar !== ' ' && ((x + y * 3) % 9 === 0)) {
+                t = 5;
+              }
+            } else if (rowGlitch && (srcX === -1 || srcX === portraitCols)) {
+              rawChar = '·';
+              t = 5;
+            }
+
+            const ch = escapeHtml(rawChar);
             if (t === runTier) {
               runText += ch;
             } else {
@@ -3037,11 +3164,52 @@
         return out.join('\n');
       }
 
-      function stepPortraitPhysics() {
+      function populateGlitchRows(bandCount, maxShift) {
+        glitchRows.clear();
+        if (portraitRows < 6) return;
+        for (let b = 0; b < bandCount; b++) {
+          const startY = Math.floor(Math.random() * (portraitRows - 2));
+          const bandHeight = Math.random() > 0.45 ? 2 : 1;
+          const mag = 2 + Math.floor(Math.random() * Math.max(1, maxShift - 1));
+          const shift = Math.random() > 0.5 ? mag : -mag;
+          for (let dy = 0; dy < bandHeight; dy++) {
+            const ry = startY + dy;
+            if (ry >= 0 && ry < portraitRows) {
+              glitchRows.set(ry, { shift });
+            }
+          }
+        }
+      }
+
+      function triggerPortraitGlitch() {
+        if (REDUCED_MOTION || portraitRows < 6) return;
+        const now = performance.now();
+        if (now - lastGlitchAt < 340) return;
+        lastGlitchAt = now;
+        glitchPhase = 0;
+        glitchSwapAt = now + 75;
+        glitchUntil = now + 155;
+        populateGlitchRows(4, 5);
+        startPortraitLoop();
+      }
+
+      function stepPortraitPhysics(now) {
         if (document.hidden) {
           portraitRafId = requestAnimationFrame(stepPortraitPhysics);
           return;
         }
+
+        const nowTs = typeof now === 'number' ? now : performance.now();
+        if (glitchUntil > 0) {
+          if (nowTs >= glitchUntil) {
+            glitchUntil = 0;
+            glitchRows.clear();
+          } else if (glitchPhase === 0 && nowTs >= glitchSwapAt) {
+            glitchPhase = 1;
+            populateGlitchRows(3, 4);
+          }
+        }
+        const glitchActive = glitchUntil > 0;
 
         const stiffness = 0.14;
         const damping = 0.74;
@@ -3093,7 +3261,7 @@
 
         rasterizePortrait();
 
-        if (activeCount > 0 || pointerInside) {
+        if (activeCount > 0 || pointerInside || glitchActive) {
           portraitRafId = requestAnimationFrame(stepPortraitPhysics);
         } else {
           portraitRafId = null;
@@ -3114,6 +3282,11 @@
         if (!REDUCED_MOTION) startPortraitLoop();
       }
 
+      portraitStage.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') {
+          triggerPortraitGlitch();
+        }
+      });
       portraitStage.addEventListener('pointermove', (e) => {
         updatePortraitPointer(e.clientX, e.clientY);
         portraitStatus.textContent = 'MAGNETIC FIELD ACTIVE · SPRING RESTORING';
@@ -3365,11 +3538,12 @@
         const rows = Math.max(24, Math.ceil(window.innerHeight / 16));
         const glyphs = ['·', ':', '•', '°', '●'];
         const duration = 360;
-        const start = performance.now();
+        let start = null;
         let scrolled = false;
 
         function frame(now) {
-          const t = Math.min(1, (now - start) / duration);
+          if (start === null) start = now;
+          const t = Math.max(0, Math.min(1, (now - start) / duration));
           // Sweep columns left-to-right across 0..0.5, scroll at midpoint, sweep out 0.5..1
           let text = '';
           for (let r = 0; r < rows; r++) {
@@ -3678,8 +3852,16 @@
             appendTermLine('Re-assembling ASCII portrait particles...');
             break;
           case 'rain':
-            closeTerminal();
-            triggerDotRain();
+            if (REDUCED_MOTION) {
+              appendTermLine(
+                'Dot-rain animation is disabled while prefers-reduced-motion is active.',
+                'terminal-line-muted'
+              );
+            } else {
+              appendTermLine('Launching ASCII dot-rain (click anywhere or press ESC to exit)...');
+              closeTerminal();
+              triggerDotRain();
+            }
             break;
           case 'clear':
             terminalOutput.innerHTML = '';
@@ -3709,7 +3891,7 @@
       });
 
       /* =======================================================================
-         EASTER EGG 2: KONAMI CODE -> ASCII DOT-RAIN ANIMATION
+         EASTER EGG 2: KONAMI CODE / TERMINAL 'rain' -> ASCII DOT-RAIN ANIMATION
          ======================================================================= */
       const rainCanvas = document.getElementById('dot-rain-canvas');
       const rainCtx = rainCanvas.getContext('2d');
@@ -3736,38 +3918,47 @@
 
         const cellSize = 18;
         const cols = Math.ceil(w / cellSize);
-        const drops = Array.from({ length: cols }, () => Math.random() * -40);
+        const drops = Array.from({ length: cols }, () => Math.random() * -36);
+        const speeds = Array.from({ length: cols }, (_, i) => 0.65 + (i % 4) * 0.14 + Math.random() * 0.25);
         const glyphs = ['.', '·', '•', '°', '○', '◎', '●'];
-        const accentColor = getComputedStyle(document.documentElement)
-          .getPropertyValue('--accent')
-          .trim() || '#c6ff3d';
-        const bgColor = getCurrentTheme() === 'light'
-          ? 'rgba(244, 244, 240, 0.14)'
-          : 'rgba(10, 10, 10, 0.14)';
+        const styles = getComputedStyle(document.documentElement);
+        const accentColor = styles.getPropertyValue('--accent').trim() || '#c6ff3d';
+        const textColor = styles.getPropertyValue('--text').trim() || '#e8e8e8';
+        const isLight = getCurrentTheme() === 'light';
+        const fadeFill = isLight ? 'rgba(244, 244, 240, 0.16)' : 'rgba(10, 10, 10, 0.16)';
+        const fontFamily = getComputedStyle(document.body).fontFamily;
 
-        const startTime = performance.now();
+        let startTime = null;
         function frame(now) {
           if (!rainActive) return;
-          if (now - startTime > 6000) {
+          if (startTime === null) startTime = now;
+          if (now - startTime > 7000) {
             stopDotRain();
             return;
           }
           if (!document.hidden) {
-            rainCtx.fillStyle = bgColor;
+            rainCtx.fillStyle = fadeFill;
             rainCtx.fillRect(0, 0, w, h);
-            rainCtx.font = `15px ${getComputedStyle(document.body).fontFamily}`;
-            rainCtx.fillStyle = accentColor;
+            rainCtx.font = `15px ${fontFamily}`;
 
             for (let i = 0; i < cols; i++) {
               const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
               const x = i * cellSize;
               const y = drops[i] * cellSize;
+              rainCtx.fillStyle = glyph === '●' || glyph === '◎' ? textColor : accentColor;
               rainCtx.fillText(glyph, x, y);
-              drops[i] += 0.72 + (i % 3) * 0.14;
+              drops[i] += speeds[i];
               if (y > h && Math.random() > 0.96) {
                 drops[i] = 0;
               }
             }
+
+            // Subtle exit prompt centered near bottom edge
+            rainCtx.font = `11px ${fontFamily}`;
+            rainCtx.fillStyle = textColor;
+            rainCtx.textAlign = 'center';
+            rainCtx.fillText('[ CLICK OR PRESS ESC TO EXIT DOT RAIN ]', w / 2, h - 22);
+            rainCtx.textAlign = 'start';
           }
           rainRafId = requestAnimationFrame(frame);
         }
